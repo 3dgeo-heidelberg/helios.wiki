@@ -1,6 +1,6 @@
-##Welcome to the HELIOS++ Wiki
+## Welcome to the HELIOS++ Wiki
 
-[Click here to start](index)
+### [Click here to start](index)
 
 ![026](uploads/a40ef1386f1dcefa55b8769e905a6b08/026.png)
 
