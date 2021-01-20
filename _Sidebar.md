@@ -1,6 +1,6 @@
 # Overview   
 
- [First steps](First steps)
+ [First steps](First-steps)
 
  [Survey](Survey)
 
@@ -14,7 +14,7 @@
 
  [Output](Output)
 
- [Error sources and randomness control](Error sources and randomness control)
+ [Error sources and randomness control](Error-sources-and-randomness-control)
 
  [Python bindings](Python-bindings)
 
@@ -22,6 +22,6 @@
 
  [Research using HELIOS or HELIOS++](Research-using-HELIOS-or-HELIOS--)
 
- [Change log](Change log)
+ [Change log](Change-log)
 
  [Supplementary Tools](Supplementary-Tools)
