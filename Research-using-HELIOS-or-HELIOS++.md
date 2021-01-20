@@ -1,0 +1,31 @@
+Li, L., Mu, X., Soma, M., Wan, P., Qi, J., Hu, R., Zhang, W., Tong, Y. & Yan, G. (2020): An Iterative-Mode Scan Design of Terrestrial Laser Scanning in Forests for Minimizing Occlusion Effects. In: IEEE Transactions on Geoscience and Remote Sensing. DOI: [10.1109/TGRS.2020.3018643](https://doi.org/10.1109/TGRS.2020.3018643).  
+
+Park, M., Baek, Y., Dinare, M., Lee, D., Park, K.-H., Ahn, J., Kim, D., Medina, J., Choi, W.-J., Kim, S., Zhou, C., Heo, J. & Lee, K. (2020): Hetero-integration enables fast switching time-of-flight sensors for light detection and ranging. In: Sci Rep 10, 2764 (2020), pp. 1-8. DOI: [10.1038/s41598-020-59677-x](https://doi.org/10.1038/s41598-020-59677-x).
+
+Wang, D. (2020): Unsupervised semantic and instance segmentation of forest point clouds. In: ISPRS Journal of Photogrammetry and Remote Sensing 165 (2020), pp. 86-97. DOI: [10.1016/j.isprsjprs.2020.04.020](https://doi.org/10.1016/j.isprsjprs.2020.04.020).
+
+Wang, D., Schraik, D., Hovi, A. & Rautiainen, M. (2020): Direct estimation of photon recollision probability using terrestrial laser scanning. In: Remote Sensing of Environment 247 (2020), pp. 1-12. DOI: [10.1016/j.rse.2020.111932](https://doi.org/10.1016/j.rse.2020.111932).
+
+Zhu, X., Liu, J., Skidmore, A.K., Premier, J. & Heurich, M. (2020): A voxel matching method for effective leaf area index estimation in temperate deciduous forests from leaf-on and leaf-off airborne LiDAR data. In: Remote Sensing of Environment, 240. DOI: [10.1016/j.rse.2020.111696](https://doi.org/10.1016/j.rse.2020.111696).
+
+Li, L., Mu, X., Soma, M., Wan, P., Qi, J., Hu, R., Zhang, W., Tong, Y. & Yan, G. (2020): An Iterative-Mode Scan Design for Terrestrial Laser Scanning in FOrests for Minimizing Occlusion Effects. In: IEE Transactions on Geoscience and Remote Sensing. DOI: [10.1109/TGRS.2020.3018643](https://doi.org/10.1109/TGRS.2020.3018643)
+
+Lin, C.-H. & Wang, C.-K. (2019): [Point Density Simulation for ALS Survey](https://www.geog.uni-heidelberg.de/md/chemgeo/geog/gis/mmt2019-lin_and_wang_compr.pdf). In: Proceedings of the 11th International Conference on Mobile Mapping Technology (MMT2019), Shenzhen, China. pp. 157-160.
+
+Liu, J., Skidmore, A.K., Wang, T., Zhu, X., Premier, J., Heurich, M., Beudert, B. & Jones, S. (2019): Variation of leaf angle distribution quantified by terrestrial LiDAR in natural European beech forest. In: ISPRS Journal of Photogrammetry and Remote Sensing, 148, pp. 208-220. DOI: [10.1016/j.isprsjprs.2019.01.005](https://doi.org/10.1016/j.isprsjprs.2019.01.005).
+
+Liu, J., Wang, T., Skidmore, A.K., Jones, S., Heurich, M., Beudert, B. & Premier, J. (2019): Comparison of terrestrial LiDAR and digital hemispherical photography for estimating leaf angle distribution in European broadleaf beech forests. In: ISPRS Journal of Photogrammetry and Remote Sensing, 158, pp. 76-89. DOI: [10.1016/j.isprsjprs.2019.09.015](https://doi.org/10.1016/j.isprsjprs.2019.09.015).
+
+Martínez Sánchez, J., Váquez Álvarez, Á., López Vilariño, D., Fernández Rivera, F., Cabaleiro Domínguez, J.C. & Fernández Pena, T. (2019): Fast Ground Filtering of Airborne LiDAR Data Based on Iterative Scan-Line Spline Interpolation. In: Remote Sensing, 11(19), pp. 23 (2256). DOI: [10.3390/rs11192256](https://doi.org/10.3390/rs11192256).
+
+Previtali, M., Díaz-Vilariño, L., Scaioni, M. & Frías Nores, E. (2019): [Evaluation of the Expected Data Quality in Laser Scanning Surveying of Archaeological Sites](https://re.public.polimi.it/handle/11311/1124569#.XyXKYTXgo2w). In: 4th International Conference on Metrology for Archaeology and Cultural Heritage, Florence, Italy, 4-6 December 2019, pp. 19-24.
+
+Xiao, W., Zaforemska, A., Smigaj, M., Wang, Y. & Gaulton, R. (2019): Mean Shift Segmentation Assessment for Individual Forest Tree Delineation from Airborne Lidar Data. In: Remote Sensing, 11(11), pp. 19 (1263). DOI: [10.3390/rs11111263](https://doi.org/10.3390/rs11111263).
+
+Zhang, Z., Li, J., Guo, Y., Yang, C., & Wang, C. (2019): 3D Highway Curve Reconstruction From Mobile Laser Scanning Point Clouds. In: IEEE Transactions on Intelligent Transportation Systems. DOI: [10.1109/TITS.2019.2946259](https://doi.org/10.1109/TITS.2019.2946259).
+
+Hämmerle, M., Lukač, N., Chen, K.-C., Koma, Zs., Wang, C.-K., Anders, K., & Höfle, B. (2017): Simulating Various Terrestrial and UAV LiDAR Scanning Configurations for Understory Forest Structure Modelling. In: ISPRS Ann. Photogramm. Remote Sens. Spatial Inf. Sci., IV-2/W4, pp. 59-65. DOI: [10.5194/isprs-annals-IV-2-W4-59-2017](https://doi.org/10.5194/isprs-annals-IV-2-W4-59-2017).
+
+Rebolj, D., Pučko, Z., Babič, N.Č., Bizjak, M. & Mongus, D. (2017): Point cloud quality requirements for Scan-vs-BIM based automated construction progress monitoring. In: Automation in Construction, 84, pp. 323-334. DOI: [10.1016/j.autcon.2017.09.021](https://doi.org/10.1016/j.autcon.2017.09.021).
+
+Bechtold, S., Hämmerle, M. & Höfle, B. (2016): [Simulated full-waveform laser scanning of outcrops for development of point cloud analysis algorithms and survey planning: An application for the HELIOS lidar simulation framework](https://lvisa.geog.uni-heidelberg.de/papers/2016/Bechtold_et_al_2016.pdf). In: Proceedings of the 2nd Virtual Geoscience Conference, Bergen, Norway, 21-23 September 2016, pp. 57-58.
