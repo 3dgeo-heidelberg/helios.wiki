@@ -11,10 +11,39 @@ Linking to the different components is done by specifying the absolute or relati
         scene="data/scenes/toyblocks/toyblocks_scene.xml#toyblocks_scene">
 ```
 
-Optionally, a `seed` can be specified in the `<survey>`-tag to control random numbers. This is explained in detail on the page on [error sources and randomness control](Error-sources-and-randomness-control).
+Optionally, a `seed` can be specified in the `<survey>`-tag to control random numbers. This is explained in detail on the page [error sources and randomness control](Error-sources-and-randomness-control).
 
 ## Scanner settings
+Scanner settings are defined at the document level **before** the `<survey>`-tag and/or within the `<leg>`-tags.
+Setting one or profiles with defined scanner settings at the beginning of the file enables the reuse of these settings for the different legs. Within the `<scannerSettings>` in the `<leg>` tag, the globally defined scanner settings profile can be referenced by the ID using the `template` parameter.
+Alternatively, all scanner settings can be given explicitly in the `<scannerSettings>` of the `<leg>`. Templates can also be combined with single values. In this case, the explicitly defined values will override the one specified in the template.
 
+```xml
+<?xml version="1.0"?>
+<document>
+        <scannerSettings id="profile1" active="true" pulseFreq_hz="100000" scanAngle_deg="90" scanFreq_hz="50"/>
+	<survey name="toyblocks_uls_stopturn" platform="data/platforms.xml#quadcopter" scanner="data/scanners_als.xml#riegl_vux-1uav" scene="data/scenes/toyblocks/toyblocks_scene.xml#toyblocks_scene">
+	<!-- platform: quadcopter, deflector: rotating, stop and turn-mode -->
+		<leg>
+			<platformSettings  x="-80.0" y="-50.0" z="35.000" onGround="false" movePerSec_m="5" stopAndTurn="true"/>
+			<scannerSettings template="profile1" trajectoryTimeInterval_s="0.05"/>
+		</leg>
+		<leg>
+			<platformSettings  x="80.0" y="-50.0" z="35.000" onGround="false" movePerSec_m="5" stopAndTurn="true"/>
+			<scannerSettings template="profile1" trajectoryTimeInterval_s="0.05"/>
+		</leg>
+		<leg>
+			<platformSettings  x="-80.0" y="50.0" z="35.000" onGround="false" movePerSec_m="5" stopAndTurn="true"/>
+			<scannerSettings template="profile1" pulseFreq_hz="300000" trajectoryTimeInterval_s="0.05"/>
+		</leg>
+		<leg>
+			<platformSettings  x="80.0" y="50.0" z="35.000" onGround="false" movePerSec_m="5"/>
+			<scannerSettings  active="false"/>
+		</leg>
+	</survey>
+</document>
+```
+In this example, "profile1" is used for all flight lines (legs), but for the last flight line, the pulse frequency is increased to 300 kHz (all other settings as defined in the `<scannerSettings>` template "profile1").
 
 ## Fullwave settings
 The `FWFSettings`-tag is used to configure the discretization of the full waveform in space and time and the window size for the peak detection. The parameters are explained in detail on the pages on [scanners](Scanners#full-waveform-simulation) and [fullwave processing](Fullwave).
@@ -22,47 +51,16 @@ The `FWFSettings`-tag is used to configure the discretization of the full wavefo
 ## Leg definition
 For each scan position or waypoint, a `<leg>` is defined. Within this tag, platform position is provided in the tag `<platformSettings>`. For dynamic platforms, at least two legs have to be defined corresponding to the start and stop way point and the speed between two waypoints is set with the parameter `movePerSec_m`. The direction of movement is determined by the position of the next waypoint. The `onGround` parameter is useful for terrestrial surveys. It is "false" by default, but when set to "true", the platform is automatically placed onto the ground regardless of the specified z-coordinate. The ground is determined as the lowest z-coordinate in the data at the xy-position of the leg. Specifically for the copter-platform, a turn mode can be specific (`smoothTurn` or `stopAndTurn`), which is explained and visualized in [Platforms](Platforms).
 
-Scanner settings for each leg are defined in the `<scannerSettings>`-tag. This includes the scanner activity, pulse frequency, scan angle, scan frequency, head rotation and trajectory output. The settings are explained on the page on [scanner settings](Scanners#scanner-settings).
+Scanner settings for each leg are defined in the `<scannerSettings>`-tag. This includes the scanner activity, pulse frequency, scan angle, scan frequency, head rotation and trajectory output. They can also be loaded from a template, which is defined in the beginning of the `<document>` **before** the `<survey>`-tag. The settings are explained on the page [scanner settings](Scanners#scanner-settings).
 
 The full survey file may look like this (`data/surveys/demo/als_hd_demo_tiff.xml`):
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<document>
-    <survey name="als_hd_demo" scene="data/scenes/demo/hd_demo.xml#hd_demo" platform="data/platforms.xml#sr22" scanner="data/scanners_als.xml#leica_als50-ii">
-    <!-- platform: Plane, deflector: oscillating -->
-    <FWFSettings beamSampleQuality="3" binSize_ns="0.25" winSize_ns="1"/>
-
-	<leg>
-		<platformSettings  x="474500" y="5474500" z="1500.000" onGround="false" movePerSec_m="150"/>
-		<scannerSettings  active="true" pulseFreq_hz="150000" scanAngle_deg="60" scanFreq_hz="50" trajectoryTimeInterval_s="0.05"/>
-	</leg>
-		
-	<leg>
-		<platformSettings  x="490000" y="5474500" z="1500.000" onGround="false" movePerSec_m="150"/>
-		<scannerSettings  active="false" pulseFreq_hz="150000" scanAngle_deg="60" scanFreq_hz="50" trajectoryTimeInterval_s="0.05"/>
-	</leg>
-
-	<leg>
-		<platformSettings  x="474500" y="5473500" z="1500.000" onGround="false" movePerSec_m="150"/>
-		<scannerSettings  active="true" pulseFreq_hz="150000" scanAngle_deg="60" scanFreq_hz="50" trajectoryTimeInterval_s="0.05"/>
-	</leg>
-		
-	<leg>
-		<platformSettings  x="490000" y="5473500" z="1500.000" onGround="false" movePerSec_m="150"/>
-		<scannerSettings  active="false" pulseFreq_hz="150000" scanAngle_deg="60" scanFreq_hz="50"  trajectoryTimeInterval_s="0.05"/>
-	</leg>
-
-    </survey>
-</document>
-```
 
 ## XML Tag and Parameter Summary
 
 ### `<scannerSettings [...]>` tag
 | Attribute | Default value | Comment |
 | ------ | ------ | ------ |
-| `id` | - | ID by which the settings can be called by the individual legs, **REQUIRED**  |
+| `id` | - | ID by which the settings can be loaded for the individual legs, **REQUIRED**  |
 | `active` | true | Boolean |
 | `pulseFreq_hz` | 0  | |
 | `scanFreq_hz` | 0 | |
