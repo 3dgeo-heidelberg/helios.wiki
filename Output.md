@@ -14,7 +14,7 @@ By default, the point clouds of each leg are written to separate ASCII XYZ files
 
 The echo width is only computed if the command line attribute `--calcEchowidth` is set, otherwise it will be set to `0.000` for all points. 
 
-`returnNumber` corresponds to the number of the current hit in a single pulse and `numberOfReturns` to the total number of hits in the pulse. In complex scenes, it may be highly influenced by the quality of the [fullwave simulation](Fullwave.md) - especially when using the [diffuse voxel model](Scene.md#detailedvoxels).
+`returnNumber` corresponds to the number of the current hit in a single pulse and `numberOfReturns` to the total number of hits in the pulse. In complex scenes, it may be highly influenced by the quality of the [fullwave simulation](Fullwave) - especially when using the [diffuse voxel model](Scene#detailedvoxels).
 
 `fullwaveIndex` is an index that corresponds to the line index in the `fullwave.txt` output file, if such a file was generated. It is the same as a pulse ID, so echos from the same pulse have the same `fullwaveIndex`. Use it to look up the exact waveform of specific points in the simulated point cloud. For example, consider the following highlighted lines (entry 107 starts a line earlier on the right side, and only the fullwave data is highlighted. See section [ASCII FWF](#ascii-fwf-format) for details.):
 
@@ -24,7 +24,7 @@ Here, the pulse with `fullwaveIndex=107` created two returns, and the waveform a
 
 The `hitObjectId` is the ID of the respective object in the scene starting with ´0´ and corresponding to the order of objects as stored in the scene. More precisely, it is unique for every `<part>` tag in the **scene XML** file.
 
-The `class` is taken from the primitive material, which is specified through the `helios_classification` field in a material MTL file (see page [Scene](Scene.md#materials-intensity-modelling)).
+The `class` is taken from the primitive material, which is specified through the `helios_classification` field in a material MTL file (see page [Scene](Scene#materials-intensity-modelling)).
 
 Finally, `gpsTime` relates the point to the trajectory, if it is exported. It represents the timestamp at which the pulse is sent out in seconds after the beginning of the GPS week (which starts on Sunday, 0:00 A.M.) + 300,000. The simulation start date is taken from the system clock and thereafter continued using the *simulation time* (i.e. rotation/flight speeds from the XML files) rather than *real time*.
 
@@ -40,7 +40,7 @@ If a `trajectoryTimeInterval_s` attribute is defined in the **survey XML** file 
 
     X Y Z gpsTime roll pitch yaw
 
-`gpsTime` is given in seconds after the beginning of GPS week + 300,000 and corresponds to the `gpsTime` in the point cloud output. The angles around the aircraft principal axes are provided in degrees, the position and attitude is related to the origin and axes of the `platform` in the global reference frame, and **does not** necessarily show the position and orientation of the scanner. This position/orientation may be changed in the **survey** or **platform XML** by supplying lever arm and misalignment as mounting parameters (see [Platforms](Platforms.md))
+`gpsTime` is given in seconds after the beginning of GPS week + 300,000 and corresponds to the `gpsTime` in the point cloud output. The angles around the aircraft principal axes are provided in degrees, the position and attitude is related to the origin and axes of the `platform` in the global reference frame, and **does not** necessarily show the position and orientation of the scanner. This position/orientation may be changed in the **survey** or **platform XML** by supplying lever arm and misalignment as mounting parameters (see [Platforms](Platforms))
 
 ## ASCII FWF format
 
@@ -54,7 +54,7 @@ Here, the `beamOrigin` is in the global coordinate system, and represents (in co
 
 `gpsTime` is the same as for the point cloud and trajectory files, and is added for completeness.
 
-The `FWFIntensities` is a vector of (sampled) amplitudes. For details on the simulation, see [fullwave](Fullwave.md). Every value represents a bin of size `binSize_ns` (set in the **survey XML** `<FWFSettings [...]/>` tag) in nanoseconds. These bins are summed up amplitude values from the individual subrays.
+The `FWFIntensities` is a vector of (sampled) amplitudes. For details on the simulation, see [fullwave](Fullwave). Every value represents a bin of size `binSize_ns` (set in the **survey XML** `<FWFSettings [...]/>` tag) in nanoseconds. These bins are summed up amplitude values from the individual subrays.
 
 For example, the waveform from the highlighted example above (`fullwaveIndex=107`) looks like this:
 
