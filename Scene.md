@@ -422,18 +422,6 @@ helios_reflectance 50
 helios_isGround true
 ```
 
-wood material (default for detailedVoxels):
-```
-newmtl wood
-Ka 0.5 0.5 0.5
-Kd 0.5 0.5 0.5
-Ks 0.5 0.5 0.5
-helios_spectra wood
-helios_reflectance 0.5
-helios_classification 1
-helios_isGround false
-```
-
 ### `<rot [...]>` tag within `<param>` tag
 
 | Attribute | Default value | Comment |
