@@ -51,11 +51,11 @@ Emitter:
 
 * `beamDivergence_rad`: the $`1/e^2`$ beam divergence full-angle [rad] (default: 0.0003). If a technical sheet gives the beam divergence at the $`1/e`$ power points or at 50% peak intensity (full width half maximum/FWHM), it has to be converted:  
 
-<img src="https://render.githubusercontent.com/render/math?math=\theta_{1/e^2} = \sqrt{2} \theta_{1/e}">    
+<img src="https://render.githubusercontent.com/render/math?math=\theta_{1/e^2} = \sqrt{2} \theta_{1/e}" height="30">    
+<br/>
 
-
-<img src="https://render.githubusercontent.com/render/math?math=\theta_{1/e^2} = \frac{2 FWHM}{\sqrt{2 \ln 2}}">    
-
+<img src="https://render.githubusercontent.com/render/math?math=\theta_{1/e^2} = \frac{2 FWHM}{\sqrt{2 \ln 2}}" height="30">    
+<br/>
 
 * `pulseFreqs_Hz`: List of supported pulse frequency or frequencies [Hz].
 * `pulseLength_ns`: Laser pulse length/duration [ns] (default: 4.0).
@@ -74,7 +74,6 @@ Deflector:
     * **(d)** conic mirror (`conic`)
 
 <img src="https://user-images.githubusercontent.com/41050948/105337171-632fb080-5bda-11eb-919f-3566fe43fc89.png" width="800">    
-
 
 *Figure: Different scan patterns supported by HELIOS++.*   
 
@@ -206,8 +205,8 @@ numFullwaveBin = floor[min(maxHitTime_ns - minHitTime_ns, maxFullwaveRange_ns) /
 * `beamSampleQuality`: Quality of spatial discretization of the subrays (higher value = more subrays within the laser cone). (default: 3 ( = 19 subrays)). For details, see the page on [Fullwave processing](Fullwave). The number of subrays can be calculated as follows:
 
 
-<img src="https://render.githubusercontent.com/render/math?math=n_{Rays} = 1+ \sum_{i=1}^{bSQ} \lfloor 2 \pi i \rfloor">    
-
+<img src="https://render.githubusercontent.com/render/math?math=n_{Rays} = 1+ \sum_{i=1}^{bSQ} \lfloor 2 \pi i \rfloor" height="30">    
+<br/>
 
 <img src="uploads/660ffa38c8755dfb744f92bdc9256ad3/beamDivergence_assembled.png" width="400">   
 
