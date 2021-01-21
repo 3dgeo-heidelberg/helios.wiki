@@ -38,6 +38,7 @@ List of fixed bugs is without claim to completeness. Use of `HELIOS++`is recomme
 
 | Tag | HELIOS (Java) | HELIOS++ | Comment |
 | ------ | ------ | ------ | ------ |
+| `<survey>` / `<scannerSettings>` | `defaultScannerSettings` in `<survey>`-tag | `template` in `<scannerSettings>` of `<leg>`  | Global settings can be defined in the beginning and can then be called by their ID in the `<scannerSettings>` of each leg |
 | `<FWFSettings [...]>` | `numFullWaveBins` | `binSize_ns` and `maxFullwaveRange_ns` | replaced, see [Full Waveform Simulation](Scanners#full-waveform-simulation) |
 | `<scannerSettings>` | - | `trajectoryTimeInterval_s` | new |
 | `<platformSettings>` (multicopter only) | - | `stopAndTurn` and `smoothTurn` mode, `yawAtDeparture` | new, see [dynamic platforms](Platforms#dynamic-platforms) |
@@ -88,11 +89,11 @@ Java:
         <FWFSettings numFullwaveBins="200" />
         <leg>
             <platformSettings x="0.8566228596501162" y="25.587345982284987" z="-1.1102230246251565E-16" onGround="true" />
-            <scannerSettings template="profile1" headRotateStart_deg="128.91550582542592" headRotateStop_deg="223.45354343073828" />
+            <scannerSettings headRotateStart_deg="128.91550582542592" headRotateStop_deg="223.45354343073828" />
         </leg>
         <leg>
             <platformSettings x="1.8566228596501162" y="25.587345982284987" z="-1.1102230246251565E-16" onGround="true" />
-            <scannerSettings template="profile1" headRotateStart_deg="128.91550582542592" headRotateStop_deg="223.45354343073828" />
+            <scannerSettings headRotateStart_deg="128.91550582542592" headRotateStop_deg="223.45354343073828" />
         </leg>
     </survey>
 </document>
