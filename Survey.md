@@ -15,8 +15,8 @@ Optionally, a `seed` can be specified in the `<survey>`-tag to control random nu
 
 ## Scanner settings
 Scanner settings are defined at the document level **before** the `<survey>`-tag and/or within the `<leg>`-tags.
-Setting one or profiles with defined scanner settings at the beginning of the file enables the reuse of these settings for the different legs. Within the `<scannerSettings>` in the `<leg>` tag, the globally defined scanner settings profile can be referenced by the ID using the `template` parameter.
-Alternatively, all scanner settings can be given explicitly in the `<scannerSettings>` of the `<leg>`. Templates can also be combined with single values. In this case, the explicitly defined values will override the one specified in the template.
+Setting one or more templates with defined scanner settings at the beginning of the file enables the reuse of these settings for the different legs. Within the `<scannerSettings>` in each `<leg>`, the globally defined scanner settings can be referenced by an ID using the `template` parameter.
+Alternatively, all scanner settings can be given explicitly in the `<scannerSettings>` of the `<leg>`. Templates can also be combined with single values. In this case, the explicitly defined values will override the ones specified in the template.
 
 ```xml
 <?xml version="1.0"?>
