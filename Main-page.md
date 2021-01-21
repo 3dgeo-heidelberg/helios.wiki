@@ -30,26 +30,26 @@ DOI = {10.5194/isprs-annals-III-3-161-2016}
 
 ## Content
 
- [First steps](First-steps.md)
+ [First steps](First-steps)
 
- [Survey](Survey.md)
+ [Survey](Survey)
 
- [Scene](Scene.md)
+ [Scene](Scene)
 
- [Platforms](Platforms.md)
+ [Platforms](Platforms)
 
- [Scanners](Scanners.md)
+ [Scanners](Scanners)
 
- [Fullwave](Fullwave.md)
+ [Fullwave](Fullwave)
 
- [Output](Output.md)
+ [Output](Output)
 
- [Error sources and randomness control](Error-sources-and-randomness-control.md)
+ [Error sources and randomness control](Error-sources-and-randomness-control)
 
- [Python bindings](Python-bindings.md)
+ [Python bindings](Python-bindings)
 
- [References](References.md)
+ [References](References)
 
- [Research using HELIOS or HELIOS++](Research-using-HELIOS-or-HELIOS++.md)
+ [Research using HELIOS or HELIOS++](Research-using-HELIOS-or-HELIOS++)
 
- [Change log](Change-log.md)
+ [Change log](Change-log)
