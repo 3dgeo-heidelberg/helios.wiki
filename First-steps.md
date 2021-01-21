@@ -142,7 +142,7 @@ Currently, the following arguments are supported:
 
 The following figure provides a general overview of the main `HELIOS++` XML files, their content, and their connection:
 
-![helios++files](uploads/c61dcbce8867f92b8fcf85497dddd1ae/helios++files.png)
+<img src="https://user-images.githubusercontent.com/41050948/105335948-f4058c80-5bd8-11eb-8dd7-499653fae953.png" width="800">  
 
 In the **survey XML**, scan positions or way points are configured and full waveform settings, platform settings, and scanner settings can be controlled.
 
