@@ -180,8 +180,8 @@ To become familiar with the inputs and outputs of `HELIOS++`, check out the vari
 
 | survey.xml | Scene | Input Geometry | Platform | Scanner | Comments |
 | ---------- | ----- | -------------- | -------- | ------- | -------- |
-| demo/als_hd_demo_tiff.xml | Heidelberg area | GeoTIFF (25 m resolution) | SR-22 Airplane | *LEICA* ALS50-II | Just a terrain model |
-| demo/tls_arbaro_demo.xml | Tree models on terrain (plane) | OBJ-models, geometric primitives | Tripod | *RIEGL* VZ-400 |  |
+| demo/als_hd_demo_tiff.xml | Heidelberg area | GeoTIFF (25 m resolution) | SR-22 Airplane | *LEICA* ALS50-II | Just a terrain model, demonstration how to define and use default scanner settings |
+| demo/tls_arbaro_demo.xml | Tree models on terrain (plane) | OBJ-models, geometric primitives | Tripod | *RIEGL* VZ-400 | demonstration how to define and use default scanner settings |
 | demo/mls_wheat_demo.xml | Wheat models on terrain (plane) | OBJ-models, geometric primitives | Tractor | *RIEGL* VZ-400 |  |
 | toyblocks/als_toyblocks.xml | Toyblocks on terrain (plane) | Geometric primitives | SR-22 Airplane | *RIEGL* VQ-880-G | |
 | toyblocks/uls_toyblocks_stop_and_turn.xml | Toyblocks on terrain (plane) | Geometric primitives | Quadcopter | *RIEGL* VUX 1-UAV | `stopAndTurn`-mode |
