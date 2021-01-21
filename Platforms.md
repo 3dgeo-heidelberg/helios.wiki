@@ -1,6 +1,6 @@
 # Platform definition
 
-`HELIOS++` supports static and dynamic as well as terrestrial and airborne platforms. All platforms are defined in `data/platforms.xml`. For an overview of all possible tags and parameters in this XML, go to [XML Tag and Parameter Summary](Platforms.md#xml-tag-and-parameter-summary) at the bottom of the page.
+`HELIOS++` supports static and dynamic as well as terrestrial and airborne platforms. All platforms are defined in `data/platforms.xml`. For an overview of all possible tags and parameters in this XML, go to [XML Tag and Parameter Summary](Platforms#xml-tag-and-parameter-summary) at the bottom of the page.
 
 The platform is assigned in the `<survey>` tag of the `survey.xml` together with the survey `name`, the `scene`, the `scanner` and optionally a `seed`. Referencing the different components is done by specifying the absolute or relative path of the XML file, followed by a hash (#) and the ID of the entry.
 
@@ -15,7 +15,7 @@ For each scan position or way point, a `<leg>` is defined in the `survey.xml`. W
 
 ## Static platforms
 
-Terrestrial laser scanning (**TLS**) simulations are conducted from the static platform tripod. Per default, it is mounted at a height of 1.5 m. Each leg is considered a single scan position. Defining the horizontal and vertical field of view is explained at [Scanner Settings](Scanners.md#scanner-settings).
+Terrestrial laser scanning (**TLS**) simulations are conducted from the static platform tripod. Per default, it is mounted at a height of 1.5 m. Each leg is considered a single scan position. Defining the horizontal and vertical field of view is explained at [Scanner Settings](Scanners#scanner-settings).
 
 ## Dynamic platforms
 
@@ -31,11 +31,11 @@ There are three types of platforms available.
 ![smoothTurn_c](uploads/c15bf931b854bbbaf5fdba268ba56180/smoothTurn_c.png)  
 *Figure: Trajectory output for a multicopter survey in `smoothTurn` mode, colored by the aircraft principal axis. The flight starts on the bottom right and ends at the top left.*   
 
-The multicopter has multiple parameters to control slowdown and speedup as well as roll and pitch angles. For an overview, go to [XML Tag and Parameter Summary](Platforms.md#xml-tag-and-parameter-summary).
+The multicopter has multiple parameters to control slowdown and speedup as well as roll and pitch angles. For an overview, go to [XML Tag and Parameter Summary](Platforms#xml-tag-and-parameter-summary).
 
 Mobile laser scanning (**MLS**) is simulated using a dynamic terrestrial platform, such as a car or tractor. Two tractor and two car platforms are currently implemented with different scanner mounts using either the `linearpath` or the `groundvehicle` platform type. 
 
-Note that for terrestrial (static or dynamic) surveys, the `onGround` parameter comes in handy which is set in the `<platformSettings`> tag in the [survey.xml](Survey.md). It forces the platform to be placed at the lowest scene point (i.e. the ground) and any specified z-value will be ignored.
+Note that for terrestrial (static or dynamic) surveys, the `onGround` parameter comes in handy which is set in the `<platformSettings`> tag in the [survey.xml](Survey). It forces the platform to be placed at the lowest scene point (i.e. the ground) and any specified z-value will be ignored.
 
 For dynamic simulations, at least two legs have to be defined, corresponding to the start and stop way point, and the `moveperSec_m` parameter controls the speed of the platform moving between the waypoints.
 
@@ -71,7 +71,7 @@ Additionally, rotations can be defined, for instance to specify that the scanner
 </platform>
 ```
 
-The scanner's coordinate system is defined as R-F-U, i.e. the first axis (X) is pointing to the right wingtip, the second axis (Y) is pointing towards the front of the platform and the third axis (Z) is pointing upwards, i.e. to zenith. For rotating mirror, fibre array and oscillating [scanners](Scanners.md), the scan plane is created by the second and the third axis, and the main scan direction is the Y-Axis (forward). Without rotation, this results in a scan pattern normal to the horizon:
+The scanner's coordinate system is defined as R-F-U, i.e. the first axis (X) is pointing to the right wingtip, the second axis (Y) is pointing towards the front of the platform and the third axis (Z) is pointing upwards, i.e. to zenith. For rotating mirror, fibre array and oscillating [scanners](Scanners), the scan plane is created by the second and the third axis, and the main scan direction is the Y-Axis (forward). Without rotation, this results in a scan pattern normal to the horizon:
 ![image](uploads/99526e7b4cafb1bd70b7b910a8fe01e6/image.png)
 
 
@@ -106,7 +106,7 @@ and for the local mode, this definition is correct:
 </scannerMount>
 ```
 
-Note that an **additional rotation** is applied in the [scanner's](Scanners.md) `beamOrigin` tag, which uses the same syntax. We suggest to use the `beamOrigin` rotation to point the scanner downwards and scan left-to-right (as this is the most common usecase) and the `scannerMount` (which is applied thereafter) for specialized mounts such as 23° off-nadir for airborne bathymetry (although this is usually solved by using a conical scan pattern with an opening angle of 46°).
+Note that an **additional rotation** is applied in the [scanner's](Scanners) `beamOrigin` tag, which uses the same syntax. We suggest to use the `beamOrigin` rotation to point the scanner downwards and scan left-to-right (as this is the most common usecase) and the `scannerMount` (which is applied thereafter) for specialized mounts such as 23° off-nadir for airborne bathymetry (although this is usually solved by using a conical scan pattern with an opening angle of 46°).
 
 ## XML Tag and Parameter Summary
 
@@ -164,7 +164,7 @@ Note that an **additional rotation** is applied in the [scanner's](Scanners.md) 
 | `clipEnabled` | "false" |  |
 | `clipMin` | 0.0 |  |
 | `clipMax` | 1.0 |  |
-| `fixedLifespan` | 1 | see [Error sources and randomness control](Error-sources-and-randomness-control.md) |
+| `fixedLifespan` | 1 | see [Error sources and randomness control](Error-sources-and-randomness-control) |
 
 ## References
 Airplane model CC-BY Emmanuel Baranger
