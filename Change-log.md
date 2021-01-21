@@ -38,7 +38,6 @@ List of fixed bugs is without claim to completeness. Use of `HELIOS++`is recomme
 
 | Tag | HELIOS (Java) | HELIOS++ | Comment |
 | ------ | ------ | ------ | ------ |
-| `<survey [...]>` | `defaultScannerSettings` | - | deprecated |
 | `<FWFSettings [...]>` | `numFullWaveBins` | `binSize_ns` and `maxFullwaveRange_ns` | replaced, see [Full Waveform Simulation](Scanners#full-waveform-simulation) |
 | `<scannerSettings>` | - | `trajectoryTimeInterval_s` | new |
 | `<platformSettings>` (multicopter only) | - | `stopAndTurn` and `smoothTurn` mode, `yawAtDeparture` | new, see [dynamic platforms](Platforms#dynamic-platforms) |
@@ -89,11 +88,11 @@ Java:
         <FWFSettings numFullwaveBins="200" />
         <leg>
             <platformSettings x="0.8566228596501162" y="25.587345982284987" z="-1.1102230246251565E-16" onGround="true" />
-            <scannerSettings active="true" pulseFreq_hz="100000" scanAngle_deg="50.0" scanFreq_hz="120" headRotatePerSec_deg="10.0" headRotateStart_deg="128.91550582542592" headRotateStop_deg="223.45354343073828" />
+            <scannerSettings template="profile1" headRotateStart_deg="128.91550582542592" headRotateStop_deg="223.45354343073828" />
         </leg>
         <leg>
             <platformSettings x="1.8566228596501162" y="25.587345982284987" z="-1.1102230246251565E-16" onGround="true" />
-            <scannerSettings active="true" pulseFreq_hz="100000" scanAngle_deg="50.0" scanFreq_hz="120" headRotatePerSec_deg="10.0" headRotateStart_deg="128.91550582542592" headRotateStop_deg="223.45354343073828" />
+            <scannerSettings template="profile1" headRotateStart_deg="128.91550582542592" headRotateStop_deg="223.45354343073828" />
         </leg>
     </survey>
 </document>
@@ -105,15 +104,17 @@ HELIOS++:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <document>
+    <!-- Default scanner settings: -->
+    <scannerSettings id="profile1" active="true" pulseFreq_hz="100000" scanAngle_deg="50.0" scanFreq_hz="120" headRotatePerSec_deg="10.0" headRotateStart_deg="0.0" headRotateStop_deg="0.0" />
     <survey name="Arbaro Demo" scene="data/scenes/demo/arbaro_demo.xml#arbaro_demo" platform="data/platforms.xml#tripod" scanner="data/scanners_tls.xml#riegl_vz400">
         <FWFSettings binSize_ns="0.25"/>
         <leg>
             <platformSettings x="0.8566228596501162" y="25.587345982284987" z="-1.1102230246251565E-16" onGround="true" />
-            <scannerSettings active="true" pulseFreq_hz="100000" scanAngle_deg="50.0" scanFreq_hz="120" headRotatePerSec_deg="10.0" headRotateStart_deg="128.91550582542592" headRotateStop_deg="223.45354343073828" />
+            <scannerSettings template="profile1" headRotateStart_deg="128.91550582542592" headRotateStop_deg="223.45354343073828" />
         </leg>
         <leg>
             <platformSettings x="1.8566228596501162" y="25.587345982284987" z="-1.1102230246251565E-16" onGround="true" />
-            <scannerSettings active="true" pulseFreq_hz="100000" scanAngle_deg="50.0" scanFreq_hz="120" headRotatePerSec_deg="10.0" headRotateStart_deg="128.91550582542592" headRotateStop_deg="223.45354343073828" />
+            <scannerSettings template="profile1" headRotateStart_deg="128.91550582542592" headRotateStop_deg="223.45354343073828" />
         </leg>
     </survey>
 </document>
