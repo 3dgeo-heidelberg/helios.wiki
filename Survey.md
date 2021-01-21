@@ -11,7 +11,7 @@ Linking to the different components is done by specifying the absolute or relati
         scene="data/scenes/toyblocks/toyblocks_scene.xml#toyblocks_scene">
 ```
 
-Optionally, a `seed` can be specified in the `<survey>`-tag to control random numbers. This is explained in detail on the page [error sources and randomness control](Error-sources-and-randomness-control).
+Optionally, a `seed` can be specified in the `<survey>`-tag to control random numbers. This is explained in detail on the page [Error sources and randomness control](Error-sources-and-randomness-control).
 
 ## Scanner settings
 Scanner settings are defined at the document level **before** the `<survey>`-tag and/or within the `<leg>`-tags.
@@ -46,12 +46,12 @@ Alternatively, all scanner settings can be given explicitly in the `<scannerSett
 In this example, "profile1" is used for all flight lines (legs), but for the last flight line, the pulse frequency is increased to 300 kHz (all other settings as defined in the `<scannerSettings>` template "profile1").
 
 ## Fullwave settings
-The `FWFSettings`-tag is used to configure the discretization of the full waveform in space and time and the window size for the peak detection. The parameters are explained in detail on the pages on [scanners](Scanners#full-waveform-simulation) and [fullwave processing](Fullwave).
+The `FWFSettings`-tag is used to configure the discretization of the full waveform in space and time and the window size for the peak detection. The parameters are explained in detail on the pages [Scanners](Scanners#full-waveform-simulation) and [Fullwave processing](Fullwave).
 
 ## Leg definition
 For each scan position or waypoint, a `<leg>` is defined. Within this tag, platform position is provided in the tag `<platformSettings>`. For dynamic platforms, at least two legs have to be defined corresponding to the start and stop way point and the speed between two waypoints is set with the parameter `movePerSec_m`. The direction of movement is determined by the position of the next waypoint. The `onGround` parameter is useful for terrestrial surveys. It is "false" by default, but when set to "true", the platform is automatically placed onto the ground regardless of the specified z-coordinate. The ground is determined as the lowest z-coordinate in the data at the xy-position of the leg. Specifically for the copter-platform, a turn mode can be specific (`smoothTurn` or `stopAndTurn`), which is explained and visualized in [Platforms](Platforms).
 
-Scanner settings for each leg are defined in the `<scannerSettings>`-tag. This includes the scanner activity, pulse frequency, scan angle, scan frequency, head rotation and trajectory output. They can also be loaded from a template, which is defined in the beginning of the `<document>` **before** the `<survey>`-tag. The settings are explained on the page [scanner settings](Scanners#scanner-settings).
+Scanner settings for each leg are defined in the `<scannerSettings>`-tag. This includes the scanner activity, pulse frequency, scan angle, scan frequency, head rotation and trajectory output. They can also be loaded from a template, which is defined in the beginning of the `<document>` **before** the `<survey>`-tag. The settings are explained on the page [Scanner settings](Scanners#scanner-settings).
 
 The full survey file may look like this (`data/surveys/demo/als_hd_demo_tiff.xml`):
 
