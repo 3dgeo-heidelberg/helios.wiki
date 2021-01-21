@@ -1,7 +1,7 @@
 # Version 1.0.0
 `HELIOS++`version 1.0 is the major release of the Heidelberg LiDAR Operations Simulator in C++ with Python Bindings, ported from the original Java implementation. The original implementation is still available [here](https://github.com/GIScience/helios).
 A guide to update existent surveys (XML files) for simulations in `HELIOS++` is given at the [bottom of this page](#conversion-between-helios-and-helios-xml-files).
-New features and improvements are listed below, detailed explanations on all functionalities can be found in the [Wiki documentation](index.md).
+New features and improvements are listed below, detailed explanations on all functionalities can be found in the [Wiki documentation](index).
 List of fixed bugs is without claim to completeness. Use of `HELIOS++`is recommended for all future simulations. The Java implementation is considered deprecated.
 
 ## New features
@@ -39,9 +39,9 @@ List of fixed bugs is without claim to completeness. Use of `HELIOS++`is recomme
 | Tag | HELIOS (Java) | HELIOS++ | Comment |
 | ------ | ------ | ------ | ------ |
 | `<survey [...]>` | `defaultScannerSettings` | - | deprecated |
-| `<FWFSettings [...]>` | `numFullWaveBins` | `binSize_ns` and `maxFullwaveRange_ns` | replaced, see [Full Waveform Simulation](Scanners.md#full-waveform-simulation) |
+| `<FWFSettings [...]>` | `numFullWaveBins` | `binSize_ns` and `maxFullwaveRange_ns` | replaced, see [Full Waveform Simulation](Scanners#full-waveform-simulation) |
 | `<scannerSettings>` | - | `trajectoryTimeInterval_s` | new |
-| `<platformSettings>` (multicopter only) | - | `stopAndTurn` and `smoothTurn` mode, `yawAtDeparture` | new, see [dynamic platforms](Platforms.md#dynamic-platforms) |
+| `<platformSettings>` (multicopter only) | - | `stopAndTurn` and `smoothTurn` mode, `yawAtDeparture` | new, see [dynamic platforms](Platforms#dynamic-platforms) |
 
 
 ## Scene parameters
@@ -50,29 +50,29 @@ List of fixed bugs is without claim to completeness. Use of `HELIOS++`is recomme
 | ------ | ------ | ------ | ------ |
 | `<scene>` | `<sunDir>`, `<skybox>` | - | deprecated |
 | `<param>` in objloader | `castShadows`, `receiveShadows`, `recomputeVertexNormals` | - | deprecated |
-| Rotation filter | `pitch`, `roll`, `yaw` | `x`, `y`, `z` | naming of axes replaced, see [Scene#Coordinate transformations](Scene.md#coordinate-transformations), **REQUIRED** |
-| `<param>` in xyzloader | - | `estimateNormals`, `snapNeighborNormal`, `matfile`, `matname`,  RGB and Normals index specifiers | new, see [XYZ Point Cloud Loader](Scene.md#xyz-point-cloud-loader)|
-| `<filter [...]>` | - | `detailedVoxels` | new voxel geometry loader with different modes, see [detailedVoxels](Scene.md#detailedvoxels) |
-| param of all loaders (objloader, xyzloader, detailedVoxels, geotiffloader) | - | `efilepath` | new option for loading multiple geometry files with the same configurations, see [Loaders](Scene.md#loaders) |
-| Rotation filter | - | `rotations="global"` (*default*) or `rotations="local"` | new modes of rotation, see [Scene#Coordinate transformations](Scene.md#coordinate-transformations) |
+| Rotation filter | `pitch`, `roll`, `yaw` | `x`, `y`, `z` | naming of axes replaced, see [Scene#Coordinate transformations](Scene#coordinate-transformations), **REQUIRED** |
+| `<param>` in xyzloader | - | `estimateNormals`, `snapNeighborNormal`, `matfile`, `matname`,  RGB and Normals index specifiers | new, see [XYZ Point Cloud Loader](Scene#xyz-point-cloud-loader)|
+| `<filter [...]>` | - | `detailedVoxels` | new voxel geometry loader with different modes, see [detailedVoxels](Scene#detailedvoxels) |
+| param of all loaders (objloader, xyzloader, detailedVoxels, geotiffloader) | - | `efilepath` | new option for loading multiple geometry files with the same configurations, see [Loaders](Scene#loaders) |
+| Rotation filter | - | `rotations="global"` (*default*) or `rotations="local"` | new modes of rotation, see [Scene#Coordinate transformations](Scene#coordinate-transformations) |
 
 ## Platform parameters
 
 
 | Tag | HELIOS (Java) | HELIOS++ | Comment |
 | ------ | ------ | ------ | ------ |
-| `<scannerMount>` | `pitch`, `roll`, `yaw` | `x`, `y`, `z` | naming of rotation axes replaced, see [Platforms#Rotations](Platforms.md#rotations), **REQUIRED** |
-| `<scannerMount>` | - | `rotations="global"` (*default*) or `rotations="local"` | new modes of rotation, see [Platforms#Rotations](Platforms.md#rotations) |
-| `<platform [...]>` (multicopter only) | -  | `engine_max_force`, `speedup_magnitude`, `slowdown_distance`, `base_pitch_deg`, `roll_speed_deg`, `pitch_speed_deg`, `yaw_speed_deg`, `roll_offset_deg`, `pitch_offset_deg` | new, see [dynamic platforms](Platforms.md#dynamic-platforms) |
-| `<platform>` | - | position and attitude noise tags, e.g. `<positionXNoise [...]>` | new, see [platform noise](Error-sources-and-randomness-control.md#platform-noise)
+| `<scannerMount>` | `pitch`, `roll`, `yaw` | `x`, `y`, `z` | naming of rotation axes replaced, see [Platforms#Rotations](Platforms#rotations), **REQUIRED** |
+| `<scannerMount>` | - | `rotations="global"` (*default*) or `rotations="local"` | new modes of rotation, see [Platforms#Rotations](Platforms#rotations) |
+| `<platform [...]>` (multicopter only) | -  | `engine_max_force`, `speedup_magnitude`, `slowdown_distance`, `base_pitch_deg`, `roll_speed_deg`, `pitch_speed_deg`, `yaw_speed_deg`, `roll_offset_deg`, `pitch_offset_deg` | new, see [dynamic platforms](Platforms#dynamic-platforms) |
+| `<platform>` | - | position and attitude noise tags, e.g. `<positionXNoise [...]>` | new, see [platform noise](Error-sources-and-randomness-control#platform-noise)
 
 ## Scanner parameters
 
 | Tag | HELIOS (Java) | HELIOS++ | Comment |
 | ------ | ------ | ------ | ------ |
-| `<scanner>` | - | `<FWFSettings [...]>` | new, possible parameters listed at [Fullwave](Fullwave.md) |
-| `<beamOrigin>` | `pitch`, `roll`, `yaw` | `x`, `y`, `z` | naming of rotation axes replaced, see [Platforms#Rotations](Platforms.md#rotations), **REQUIRED** |
-| `<beamOrigin>` | - | `rotations="global"` (*default*) or `rotations="local"` | new modes of rotation, see [Platforms#Rotations](Platforms.md#rotations) |
+| `<scanner>` | - | `<FWFSettings [...]>` | new, possible parameters listed at [Fullwave](Fullwave) |
+| `<beamOrigin>` | `pitch`, `roll`, `yaw` | `x`, `y`, `z` | naming of rotation axes replaced, see [Platforms#Rotations](Platforms#rotations), **REQUIRED** |
+| `<beamOrigin>` | - | `rotations="global"` (*default*) or `rotations="local"` | new modes of rotation, see [Platforms#Rotations](Platforms#rotations) |
 
 ## Example XMLs
 
