@@ -5,7 +5,7 @@ Additionally, *fullwave* noise adds noise to the bins of the fullwave measuremen
 
 ## Platform noise
 
-Platform noise concerns the position and the attitude, and is specified in the [platform XML](Platforms.md) file. It corresponds to lever arm and misalignment errors.
+Platform noise concerns the position and the attitude, and is specified in the [platform XML](Platforms) file. It corresponds to lever arm and misalignment errors.
 
 ```xml
 	<positionXNoise
@@ -38,7 +38,7 @@ To disable platform noise even if specified in the XML file, use the `--disableP
 
 ## Ranging noise
 
-Ranging measurements are subject to noise due to detector accuracy, resolution and sensitivity. The [scanner XML](Scanners.md) file supports the attribute `accuracy_m`, which corresponds to the standard deviation of the ranging measurement. If no `accuracy_m` is specified, a default value of `0.003 m` is used.
+Ranging measurements are subject to noise due to detector accuracy, resolution and sensitivity. The [scanner XML](Scanners) file supports the attribute `accuracy_m`, which corresponds to the standard deviation of the ranging measurement. If no `accuracy_m` is specified, a default value of `0.003 m` is used.
 
 ## Fullwave noise
 
