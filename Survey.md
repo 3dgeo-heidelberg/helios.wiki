@@ -13,6 +13,9 @@ Linking to the different components is done by specifying the absolute or relati
 
 Optionally, a `seed` can be specified in the `<survey>`-tag to control random numbers. This is explained in detail on the page on [error sources and randomness control](Error-sources-and-randomness-control).
 
+## Scanner settings
+
+
 ## Fullwave settings
 The `FWFSettings`-tag is used to configure the discretization of the full waveform in space and time and the window size for the peak detection. The parameters are explained in detail on the pages on [scanners](Scanners#full-waveform-simulation) and [fullwave processing](Fullwave).
 
@@ -56,6 +59,18 @@ The full survey file may look like this (`data/surveys/demo/als_hd_demo_tiff.xml
 
 ## XML Tag and Parameter Summary
 
+### `<scannerSettings [...]>` tag
+| Attribute | Default value | Comment |
+| ------ | ------ | ------ |
+| `id` | - | ID by which the settings can be called by the individual legs, **REQUIRED**  |
+| `active` | true | Boolean |
+| `pulseFreq_hz` | 0  | |
+| `scanFreq_hz` | 0 | |
+| `scanAngle_deg` | 0 | (Vertical) half scan angle, recommended for ALS surveys |
+| `headRotatePerSec_deg` | 0 | Recommended for TLS surveys |
+| `headRotateStart_deg` | 0 | Recommended for TLS surveys |
+| `headRotateStop_deg` | 0 | Recommended for TLS surveys |
+
 ### `<survey [...]>` tag
 
 | Attribute | Default value | Comment |
@@ -95,6 +110,7 @@ The full survey file may look like this (`data/surveys/demo/als_hd_demo_tiff.xml
 
 | Attribute | Default value | Comment |
 | ------ | ------ | ------ |
+| `template` | - | ID of the scanner settings which were globally defined in the beginning of the `<document>` |
 | `active` | true | Boolean |
 | `pulseFreq_hz` | 0  | |
 | `scanFreq_hz` | 0 | |
