@@ -42,7 +42,7 @@ Head:
 
 * `headRotatePerSecMax_deg`: Maximum speed of scanner head rotation [deg].
 * `<headRotateAxis >`: Axis around which the scanner head is rotated.
-* `<beamOrigin>`: Origin of the laser beam. The position (x,y,z coordinates) and the attitude (rotations about X,Y,Z) can be provided. The offset and rotations are defined in the same manner as for the `scannerMount` tag in the [Platforms](Platforms) XML. By default, the beam origin is assumed to be in the center of the scanner, and the axes of the beam to be aligned with the axes of the scanner. The rotation defined in `<beamOrigin>` is applied *before* the one of the `<scannerMount>` in the [Platforms](Platforms) XML. We suggest to use the `beamOrigin` rotation to point the scanner downwards and have it scan left-to-right (for airborne systems), as this is the default usecase. If no rotation is provided, the scanner looks to the front of the platform and scans up-down:
+* `<beamOrigin>`: Origin of the laser beam. The position (x,y,z coordinates) and the attitude (rotations about X,Y,Z) can be provided. The offset and rotations are defined in the same manner as for the `scannerMount` tag in the [Platforms](Platforms) XML. By default, the beam origin is assumed to be in the center of the scanner, and the axes of the beam to be aligned with the axes of the scanner. The rotation defined in `<beamOrigin>` is applied *before* the one of the `<scannerMount>` in the [Platforms](Platforms) XML. We suggest to use the `beamOrigin` rotation to point the scanner downwards and have it scan left-to-right (for airborne systems), as this is the default use case. If no rotation is provided, the scanner looks to the front of the platform and scans up-down:
 ![image](uploads/2852c9d5e0d2c6f34e88d3de59468792/image.png)
 
 The rotation can be given in `local` mode by setting `<beamOrigin [...] rotations="local">`, where axes are rotated. By default, axes are kept fixed in the `global` mode. Also see [rotations section](Platforms#rotations) of the page on platforms.
@@ -75,7 +75,8 @@ Deflector:
     * **(c)** oscillating mirror (`oscillating`) 
         * with the optional parameter `scanProduct`. The maximum scan product determines the maximum scanner velocity. It is the product of the maximum scan rate and maximum scan angle, which are inversely proportional to each other (Ussyshkin et al. 2008). 
     * **(d)** conic mirror (`conic`)
-![scan_patterns](https://user-images.githubusercontent.com/41050948/105337171-632fb080-5bda-11eb-919f-3566fe43fc89.png)  
+
+<img src="https://user-images.githubusercontent.com/41050948/105337171-632fb080-5bda-11eb-919f-3566fe43fc89.png" width="800">  
 
 *Figure: Different scan patterns supported by HELIOS++.*   
 
@@ -210,7 +211,9 @@ numFullwaveBin = floor[min(maxHitTime_ns - minHitTime_ns, maxFullwaveRange_ns) /
 n_{Rays} = 1+ \sum_{i=1}^{bSQ} \lfloor 2 \pi i \rfloor
 ```
 
-![beamDivergence_assembled](uploads/660ffa38c8755dfb744f92bdc9256ad3/beamDivergence_assembled.png)   
+![beamDivergence_assembled](uploads/660ffa38c8755dfb744f92bdc9256ad3/beamDivergence_assembled.png)  
+
+<img src="uploads/660ffa38c8755dfb744f92bdc9256ad3/beamDivergence_assembled.png" width="800">  
 *Figure: Figure of the simulation of beam divergence using mutliple subsampling rays. Each black dot represents one subsampling ray. For visualization purposes, the rays themselves are not shown and the illustration is not to scale. Reprinted from [Bechtold & Höfle 2016](https://doi.org/10.5194/isprs-annals-III-3-161-2016).*
 
 ## XML Tag and Parameter Summary
