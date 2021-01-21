@@ -30,7 +30,7 @@ The received amplitude is derived from the LiDAR equation, considering the follo
 
 1. **Transmitted energy**: The energy at a certain offset from the center ray is calculated as follows:
 
-$`w_0`$ ... beam waist radius (see explanation on the [Scanner](Scanners.md) page), 
+$`w_0`$ ... beam waist radius (see explanation on the [Scanner](Scanners) page), 
 
 $`\lambda`$ ... wavelength, 
 
@@ -62,7 +62,7 @@ I = I_0 \exp{-2r^2 / w^2}
 ```
 where $`I`$ is the power of the subray (Carlsson et al. 2001).
 
-2. **Material** - see different options and material definitions on the [Scene page](Scene.md), using Phong's Bi-Directional Reflection Distribution Function (BDRF)(Phong, 1975)
+2. **Material** - see different options and material definitions on the [Scene page](Scene), using Phong's Bi-Directional Reflection Distribution Function (BDRF)(Phong, 1975)
 3. **Target cross section**, using the area illuminated by the subray and the local incidence angle
 4. **Atmospheric and system efficiency**.
 
@@ -85,7 +85,7 @@ In the resulting waveform, maxima are detected using a window approach. A maximu
 ![image](uploads/531444748237b190f5408f8f2c2f6463/image.png)
 
 ## Output
-The point position, amplitude (as detected by the maximum search), echo width (if calculated) as well as information about the return number are written to the point output file (either LAS or ASCII). The signal strength levels of the individual bins are stored - along with the beam origin and the unit beam vector - in the fullwave output file. For details on these files, see the page on [Output](Output.md).
+The point position, amplitude (as detected by the maximum search), echo width (if calculated) as well as information about the return number are written to the point output file (either LAS or ASCII). The signal strength levels of the individual bins are stored - along with the beam origin and the unit beam vector - in the fullwave output file. For details on these files, see the page on [Output](Output).
 
 ## References
 Carlsson, T., Steinvall, O. & Letalick, D. (2001): Signature simulation and signal analysis for 3-D laser radar: scientific report. Linköping: Sensor Technology, Swedish Defence Research Agency (Sensorteknik, Totalförsvarets forskningsinstitut (FOI). [Online access](https://www.foi.se/rest-api/report/FOI-R--0163--SE).    
