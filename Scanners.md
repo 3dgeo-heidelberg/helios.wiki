@@ -211,9 +211,8 @@ numFullwaveBin = floor[min(maxHitTime_ns - minHitTime_ns, maxFullwaveRange_ns) /
 n_{Rays} = 1+ \sum_{i=1}^{bSQ} \lfloor 2 \pi i \rfloor
 ```
 
-![beamDivergence_assembled](uploads/660ffa38c8755dfb744f92bdc9256ad3/beamDivergence_assembled.png)  
+<img src="uploads/660ffa38c8755dfb744f92bdc9256ad3/beamDivergence_assembled.png" width="500">   
 
-<img src="uploads/660ffa38c8755dfb744f92bdc9256ad3/beamDivergence_assembled.png" width="800">  
 *Figure: Figure of the simulation of beam divergence using mutliple subsampling rays. Each black dot represents one subsampling ray. For visualization purposes, the rays themselves are not shown and the illustration is not to scale. Reprinted from [Bechtold & Höfle 2016](https://doi.org/10.5194/isprs-annals-III-3-161-2016).*
 
 ## XML Tag and Parameter Summary
