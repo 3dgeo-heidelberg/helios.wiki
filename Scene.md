@@ -9,7 +9,7 @@ The scene is referenced in the `<survey>` tag of the `survey.xml` together with 
         scene="data/scenes/toyblocks/toyblocks_scene.xml#toyblocks_scene">
 ```
 
-The **scene XML** then links to separate files, which hold the actual geometry data. The XML file defines how the raw data that is read from the files should be preprocessed and arranged to build the scene. For an overview of all possible tags and parameters in the survey XML, go to [XML Tag and Parameter Summary](Scene.md#xml-tag-and-parameter-summary) at the bottom of the page.
+The **scene XML** then links to separate files, which hold the actual geometry data. The XML file defines how the raw data that is read from the files should be preprocessed and arranged to build the scene. For an overview of all possible tags and parameters in the survey XML, go to [XML Tag and Parameter Summary](Scene#xml-tag-and-parameter-summary) at the bottom of the page.
 
 A scene XML file starts with a `<scene>` tag, containing the `id` and `name` of the scene.
 Any number of `<part>` tags can be specified inside the `<scene>` tag. Each of them contains one or more `<filter>` tags. There are four loaders for different geometry types and three filters for coordinate transformations.
@@ -211,30 +211,26 @@ There are three modes available for handling ray intersections with DetailedVoxe
 
 In transmittive mode, voxels are considered to be filled with transmittive turbid medium. Each voxel is filled with randomly distributed infinitely small sized leaf scatterers. Voxels are therefore defined by a leaf area density and a leaf angle distribution, from which the extinction coefficient is calculated (North 1996).
 
-```math
-\sigma = \frac{\mu_L}{2\pi} \int_0^{2\pi} g_L \left| \Omega' \cdot \Omega_L \right| d\Omega_L
-```
+<img src="https://render.githubusercontent.com/render/math?math=\sigma = \frac{\mu_L}{2\pi} \int_0^{2\pi} g_L \left| \Omega' \cdot \Omega_L \right| d\Omega_L">   
+
 
 If a ray intersects a voxel, the distance before collision $`s`$ within the voxel is simulated from a random number $`R`$ with uniform distribution in the range ($`0 < R < 1`$) (North 1996):
 
-```math
-s =  \frac{-\ln ( R)}{\sigma}
-```
+<img src="https://render.githubusercontent.com/render/math?math=s =  \frac{-\ln ( R)}{\sigma}">   
+
 
 If the distance $`s`$ is larger than the $`intersectionLength`$, the ray continues through the voxel without generating a return (and may create a return when intersecting another geometry later on). If $`s`$ is smaller than the $`intersectionLength`$, the return within the voxel is calculated as:
 
-```math
-IntersectionPoint = EntryPoint + s \cdot rayDirection
-```
+<img src="https://render.githubusercontent.com/render/math?math=IntersectionPoint = EntryPoint + s \cdot rayDirection">   
+
 
 
 **2. Scaled mode**
 
 In scaled mode, each voxel is considered to be solid (non-transmittive) and of a specific size determined by the leaf area density according to the equation (adapted from [AMAPVox](https://amap-dev.cirad.fr/projects/amapvox) OBJ export tool):
 
-```math
-voxelSize = voxelResolution \cdot \left( \frac{pad}{pad_{max}} \right)^\alpha
-```
+<img src="https://render.githubusercontent.com/render/math?math=voxelSize= voxelResolution \cdot \left( \frac{pad}{pad_{max}} \right)^\alpha">   
+
 
 where $`voxelResolution`$ and $`pad_{max}`$ are defined in header line 5, $`pad`$ is the value read from the column `PADBVTotal` and alpha is a scaling factor (default: 0.5). If a ray intersects a scaled voxel, the intersection point is returned. 
 
@@ -270,7 +266,7 @@ The python script [extra/voxelizer_write_vox.py](https://gitlab.gistools.geog.un
 
 ### Material definitions for voxels
 
-How to define materials for voxels is explained in the [Material files](Scene.md#material-files) section.
+How to define materials for voxels is explained in the [Material files](Scene#material-files) section.
 
 ## Coordinate Transformations
 
