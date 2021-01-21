@@ -8,7 +8,7 @@ The scanner is assigned in the `<survey>` tag of the `survey.xml` together with 
 
 ## Scanner system definitions
 
-Scanners are defined in the two XML files `data/scanners_als.xml` and `data/scanners_tls.xml`. For an overview of all possible tags and parameters in these XML files, go to [XML Tag and Parameter Summary](Scanners.md#xml-tag-and-parameter-summary) at the bottom of the page. Here is an example definition for the RIEGL VUX-1UAV:
+Scanners are defined in the two XML files `data/scanners_als.xml` and `data/scanners_tls.xml`. For an overview of all possible tags and parameters in these XML files, go to [XML Tag and Parameter Summary](Scanners#xml-tag-and-parameter-summary) at the bottom of the page. Here is an example definition for the RIEGL VUX-1UAV:
 
 ```xml
 	<!-- ##### BEGIN RIEGL VUX-1UAV ##### -->
@@ -42,10 +42,10 @@ Head:
 
 * `headRotatePerSecMax_deg`: Maximum speed of scanner head rotation [deg].
 * `<headRotateAxis >`: Axis around which the scanner head is rotated.
-* `<beamOrigin>`: Origin of the laser beam. The position (x,y,z coordinates) and the attitude (rotations about X,Y,Z) can be provided. The offset and rotations are defined in the same manner as for the `scannerMount` tag in the [Platforms](Platforms.md) XML. By default, the beam origin is assumed to be in the center of the scanner, and the axes of the beam to be aligned with the axes of the scanner. The rotation defined in `<beamOrigin>` is applied *before* the one of the `<scannerMount>` in the [Platforms](Platforms.md) XML. We suggest to use the `beamOrigin` rotation to point the scanner downwards and have it scan left-to-right (for airborne systems), as this is the default usecase. If no rotation is provided, the scanner looks to the front of the platform and scans up-down:
+* `<beamOrigin>`: Origin of the laser beam. The position (x,y,z coordinates) and the attitude (rotations about X,Y,Z) can be provided. The offset and rotations are defined in the same manner as for the `scannerMount` tag in the [Platforms](Platforms) XML. By default, the beam origin is assumed to be in the center of the scanner, and the axes of the beam to be aligned with the axes of the scanner. The rotation defined in `<beamOrigin>` is applied *before* the one of the `<scannerMount>` in the [Platforms](Platforms) XML. We suggest to use the `beamOrigin` rotation to point the scanner downwards and have it scan left-to-right (for airborne systems), as this is the default usecase. If no rotation is provided, the scanner looks to the front of the platform and scans up-down:
 ![image](uploads/2852c9d5e0d2c6f34e88d3de59468792/image.png)
 
-The rotation can be given in `local` mode by setting `<beamOrigin [...] rotations="local">`, where axes are rotated. By default, axes are kept fixed in the `global` mode. Also see [rotations section](Platforms.md#rotations) of the page on platforms.
+The rotation can be given in `local` mode by setting `<beamOrigin [...] rotations="local">`, where axes are rotated. By default, axes are kept fixed in the `global` mode. Also see [rotations section](Platforms#rotations) of the page on platforms.
 
 Emitter:
 
@@ -75,9 +75,9 @@ Deflector:
     * **(c)** oscillating mirror (`oscillating`) 
         * with the optional parameter `scanProduct`. The maximum scan product determines the maximum scanner velocity. It is the product of the maximum scan rate and maximum scan angle, which are inversely proportional to each other (Ussyshkin et al. 2008). 
     * **(d)** conic mirror (`conic`)
-![scan_patterns](uploads/5c42a3618d8c889e9683e2e806c4c16b/scan_patterns.jpg)  
+![scan_patterns](https://user-images.githubusercontent.com/41050948/105337171-632fb080-5bda-11eb-919f-3566fe43fc89.png)  
 
-*Figure: Different scan patterns supported by HELIOS++. Reprinted from [Bechtold & Höfle 2016](https://doi.org/10.5194/isprs-annals-III-3-161-2016).*   
+*Figure: Different scan patterns supported by HELIOS++.*   
 
 * `scanAngleMax_deg`: Maximum possible scan angle [deg]
 * `scanFreqMin_Hz` and `scanFreqMax_Hz`: Minimum and maximum values to define the possible scan frequency range [Hz]
@@ -89,7 +89,7 @@ Detector:
 
 Other parameters:
 
-* `<FWFSettings>`, see [Full Waveform Simulation](Scanners.md#full-waveform-simulation): 
+* `<FWFSettings>`, see [Full Waveform Simulation](Scanners#full-waveform-simulation): 
     * `beamSampleQuality`
     * `binSize_ns`
     * `maxFullwaveRange_ns`
@@ -204,7 +204,7 @@ numFullwaveBin = floor[min(maxHitTime_ns - minHitTime_ns, maxFullwaveRange_ns) /
 
 * `maxFullwaveRange_ns`: Maximum range of the full waveform [ns]. It is used to avoid negative influences on runtime in case of large ranges. Information after `minHitTime_ns`+`maxFullwaveRange` is discarded and a warning message is displayed. The `maxFullwaveRange_ns` is only applied if it is larger than 0. (default: 0).
 * `winSize_ns`: Number of neigbhoring samples to check (i.e. 1D window size) when finding local maxima for Gaussian decomposition. (default: `pulseLength_ns`/4, see Scanner definition (above))
-* `beamSampleQuality`: Quality of spatial discretization of the subrays (higher value = more subrays within the laser cone). (default: 3 ( = 19 subrays)). For details, see the page on [Fullwave processing](Fullwave.md). The number of subrays can be calculated as follows:
+* `beamSampleQuality`: Quality of spatial discretization of the subrays (higher value = more subrays within the laser cone). (default: 3 ( = 19 subrays)). For details, see the page on [Fullwave processing](Fullwave). The number of subrays can be calculated as follows:
 
 ```math
 n_{Rays} = 1+ \sum_{i=1}^{bSQ} \lfloor 2 \pi i \rfloor
