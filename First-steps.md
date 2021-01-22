@@ -172,7 +172,7 @@ which creates a reproducible simulation (because of fixed `seed`, cf. [Controlli
 
 ![image](uploads/79e6d88aa9415b6f744c00e04eb7027e/image.png)   
 
-If you want to export the trajectory, you can provide the `trajectoryTimeInterval_s="0.01"` attribute in the `<scannerSettings [...]>` tag in the **survey XML**. The position and attitude of the platform will then be written to an ASCII output file for each leg every `0.01` seconds (depending on the value of the attribute). For static platforms (TLS), this attribute is ignored. See the separate page on [output](Output) for details on the file formats.
+If you want to export the trajectory, you can provide the `trajectoryTimeInterval_s="0.01"` attribute in the `<scannerSettings [...]>` tag in the **survey XML**. The position and attitude of the platform will then be written to an ASCII output file for each leg every `0.01` seconds (depending on the value of the attribute). For static platforms (TLS), this attribute is ignored. See the separate page [Output](Output) for details on the file formats.
 
 ## Next steps
 
