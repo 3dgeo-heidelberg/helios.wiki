@@ -9,22 +9,23 @@ The first release was implemented as a Java library and is still available [here
 ## How to cite
 If you use `HELIOS` or `HELIOS++` in your research, please cite
 
-    Bechtold, S. & Höfle, B. (2016): HELIOS: A Multi-Purpose LiDAR Simulation Framework for Research, Planning and Training of Laser Scanning Operations with Airborne, Ground-Based Mobile and Stationary Platforms. ISPRS Annals of Photogrammetry, Remote Sensing and Spatial Information Sciences. Vol. III-3, pp. 161-168. DOI: 10.5194/isprs-annals-III-3-161-2016
+    Winiwarter, L., Esmorís Pena, A., Weiser, H., Anders, K., Martínez Sanchez, J., Searle, M., Höfle, B. (2021): **Virtual laser scanning with HELIOS++: A novel take on ray tracing-based simulation of topographic 3D laser scanning**. arXiv:2101.09154. **[cs.CV]**
 
 BibTeX Entry:
 
 ```bibtex
-@Article{isprs-annals-III-3-161-2016,
-AUTHOR = {Bechtold, S. and H\"ofle, B.},
-TITLE = {HELIOS: A MULTI-PURPOSE LIDAR SIMULATION FRAMEWORK FOR RESEARCH,
-PLANNING AND TRAINING OF LASER SCANNING OPERATIONS WITH AIRBORNE,
-GROUND-BASED MOBILE AND STATIONARY PLATFORMS},
-JOURNAL = {ISPRS Annals of Photogrammetry, Remote Sensing and Spatial Information Sciences},
-VOLUME = {III-3},
-YEAR = {2016},
-PAGES = {161--168},
-URL = {https://www.isprs-ann-photogramm-remote-sens-spatial-inf-sci.net/III-3/161/2016/},
-DOI = {10.5194/isprs-annals-III-3-161-2016}
+@misc{winiwarter2021virtual,
+      title={Virtual laser scanning with HELIOS++: 
+             A novel take on ray tracing-based simulation 
+             of topographic 3D laser scanning}, 
+      author={Lukas Winiwarter and Alberto Manuel Esmorís Pena 
+              and Hannah Weiser and Katharina Anders and 
+              Jorge Martínez Sanchez and Mark Searle 
+              and Bernhard Höfle},
+      year={2021},
+      eprint={2101.09154},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV}
 }
 ```
 
