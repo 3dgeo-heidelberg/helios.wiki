@@ -407,8 +407,8 @@ There are three `HELIOS`-specific parameters, that can be added to material file
 | `key="randomMaterials"` | no randomized materials, <br>use "default" material (xyzloader) or "wood" (detailedVoxels)* | specific to xyzloader and detailedVoxels, <br>e.g. `<param type="integer" key="randomMaterials" value="5" />` |
 | `key="randomRange"` | `value="1.0"` if randomized materials requested, <br>else no randomized materials, use "default" material (xyzloader) or "wood" (detailedVoxels)* | specific to xyzloader and detailedVoxels, <br>`<param type="double" key="randomRange" value="0.1" />` |
 | `key="offset"` | `value="0;0;0"`(no translation) | specific to the translate filter, <br>e.g. `<param type="vec3" key="offset" value="5.0;-12.5;0" />` |
-| `key="scale"` | `value="0"` (no scaling) | specific to the scale filter, <br>e.g. `<param type="double" key="scale" value="0.5" />` |
-| `key="rotation"` | `rotations="global"` | specific to the rotate filter, <br>i.e. `<param key="rotation" type="rotation"> rotation="global"`<br>possible values for `rotations`: "global", "local"<br>enclosed is one or multiple `<rot [...]>` tag |
+| `key="scale"` | `value="1"` (no scaling) | specific to the scale filter, <br>e.g. `<param type="double" key="scale" value="0.5" />` |
+| `key="rotation"` | `rotations="global"` | specific to the rotate filter, <br>i.e. `<param key="rotation" type="rotation" rotations="global">`<br>possible values for `rotations`: "global", "local"<br>enclosed is one or multiple `<rot [...]>` tag |
 
 *default material:   
 ```
