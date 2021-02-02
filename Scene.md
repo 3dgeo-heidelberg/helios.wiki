@@ -53,7 +53,7 @@ The loader filters are distinguished by their `type`. Within each loader filter,
 </filter>
 ```
 
-To load multiple files with the exact same settings, they can be specified with regular expressions using the "efilepath" key, e.g.
+To load multiple files with the exact same settings, the files can be specified with regular expressions using the "efilepath" key. This option is available for the `objloader`, the `xyzloader` and the `detailedVoxels`.
 
 ```xml
 <param type="string" key="efilepath" value="data/sceneparts/toyblocks/.*.obj" />
