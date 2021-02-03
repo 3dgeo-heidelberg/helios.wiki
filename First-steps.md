@@ -1,22 +1,22 @@
 # First steps
 ## Installation
 ### Pre-built binaries (Windows)
-`HELIOS++` is delivered to you as a zipped folder, including all the required libraries. Unzip the folder to a path where you have write permission. In the folder, you will find `helios.exe`, which is the main executable.
+`HELIOS++` is delivered to you as a zipped folder, including all the required libraries. Unzip the folder to a path where you have write permission. In the `run` subfolder, you will find `helios.exe`, which is the main executable.
 
-You will also find a `data` folder with a number of example surveys, scanners, platforms and scenes. They provide a good starting point for experimentation and are required to pass some of the [test cases](#running-test-cases).
+You will also find a `data` subfolder with a number of example surveys, scanners, platforms and scenes. They provide a good starting point for experimentation and are required to pass some of the [test cases](#running-test-cases).
 
 ### Compile from source (Windows, Linux)
-To compile `HELIOS++` from source, please follow the instructions given in the `README` file of the repository. Setting up the complete build chain from scratch should be possible in a few hours (including download times).
+To compile `HELIOS++` from source, please follow the instructions given in the `BUILDME` file of the repository. Setting up the complete build chain from scratch should be possible in a few hours (including download times).
 
 ## Running test cases
 To avoid unexpected behavior, we suggest to run the test cases after installation. To do this, open a Command Prompt or PowerShell Window (or another terminal application), navigate to the path where you have extracted `helios++`, and run
 
-    helios --test
+    run\helios --test
 
 The output should show that all tests are [PASSED]:
 
 ```
-> helios.exe --test
+> run\helios.exe --test
 TEST Randomness generation test                           [PASSED]
 TEST Noise sources test                                   [PASSED]
 TEST Voxel parsing test                                   [PASSED]
@@ -26,6 +26,7 @@ TEST Survey copy test                                     [PASSED]
 TEST Plane fitter test                                    [PASSED]
 TEST LadLut test                                          [PASSED]
 TEST Platform physics test                                [PASSED]
+TEST Scene part split test                                [PASSED]
 ```
 
 Be sure to also check if the return code is zero (environment variable ERRORLEVEL), e.g. on Windows:
@@ -44,14 +45,14 @@ Open a command prompt and navigate to the folder where you extracted `helios` to
 
 Type
 
-    helios [survey-file]
+    run\helios [survey-file]
 
 and hit the Enter button to start the simulation.
 
 The software has a modular architecture, where the simulation assets (i.e. platform, scene and scanner) are read from [XML files](#xml-file-structure) and linked scenepart files. `[survey-file]` is the absolute or relative path to a survey XML file. In this XML file, paths pointing to the scene XML, the platform XML and the scanner XML are provided. Sample scenes, platforms and scanners are provided in the `data` directory. For example, run
 
 ```
-helios data\surveys\demo\tls_arbaro_demo.xml
+run\helios data\surveys\demo\tls_arbaro_demo.xml
 ```
 
 which will run a simulation of a TLS scan of two trees from two scan positions. The output will be created in the `output/Survey Playback/Arbaro Demo` - folder under the timestamp of the simulation start. This point cloud can be visualized e.g. using [Cloud Compare](https://www.cloudcompare.org), and may look like this:
@@ -62,7 +63,7 @@ which will run a simulation of a TLS scan of two trees from two scan positions. 
 
 To print the `HELIOS++` help message, type:
 
-    helios -h
+    run\helios -h
 
 This gives you an overview of additional, optional arguments.
 Currently, the following arguments are supported:
@@ -165,7 +166,7 @@ The software loads the geometries and performs a simulation according to the spe
 Accordingly, a more elaborate example to start a simulation would be:
 
 ```
-helios data\surveys\demo\tls_arbaro_demo.xml --lasOutput --writeWaveform --seed 42 -j 1
+run\helios data\surveys\demo\tls_arbaro_demo.xml --lasOutput --writeWaveform --seed 42 -j 1
 ```
 
 which creates a reproducible simulation (because of fixed `seed`, cf. [Controlling Randomness](Error-sources-and-randomness-control)) , writes LAS output files and additionally writes the fullwave signal into ASCII files. The result folder will look like this:
