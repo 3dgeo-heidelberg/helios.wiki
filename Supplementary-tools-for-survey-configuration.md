@@ -21,7 +21,8 @@ scannerSettings = "template1"
 
 ```python
 waypoints, center_point = fp.compute_flight_lines(bbox, strip_spacing)
-### to create a rotated flight plan, e.g. by 15 degrees:
+
+# or to create a rotated flight plan, e.g. by 15 degrees:
 waypoints, center_point = fp.compute_flight_lines(bbox, strip_spacing, rotate_deg=15)
 ```
 
@@ -32,6 +33,11 @@ plot = fp.plot_flight_plan(waypoints)
 plot.show()
 ```
 
+Output:
+
+
+![Figure_1](https://user-images.githubusercontent.com/41050948/107242692-8c4e9e80-6a2c-11eb-937b-ff318bb3a4ce.png)
+
 ## 5 Export flight plan as string for XML survey file
 
 ```python
@@ -41,5 +47,43 @@ print(xml_string)
 
 Output:
 ```
+        <leg>
+            <platformSettings x="71.35772573141105" y="-120.05967257343623" z="1000" />
+            <scannerSettings template="template1" trajectoryTimeInterval_s="0.05" />
+        </leg>
 
+        <leg>
+            <platformSettings x="-121.8274395264026" y="-68.29586355293209" z="1000" />
+            <scannerSettings template="template1" active="false" trajectoryTimeInterval_s="0.05" />
+        </leg>
+
+        <leg>
+            <platformSettings x="-105.00420159473875" y="-5.510684844142645" z="1000" />
+            <scannerSettings template="template1" trajectoryTimeInterval_s="0.05" />
+        </leg>
+
+        <leg>
+            <platformSettings x="88.1809636630749" y="-57.27449386464679" z="1000" />
+            <scannerSettings template="template1" active="false" trajectoryTimeInterval_s="0.05" />
+        </leg>
+
+        <leg>
+            <platformSettings x="105.00420159473875" y="5.510684844142645" z="1000" />
+            <scannerSettings template="template1" trajectoryTimeInterval_s="0.05" />
+        </leg>
+
+        <leg>
+            <platformSettings x="-88.1809636630749" y="57.27449386464679" z="1000" />
+            <scannerSettings template="template1" active="false" trajectoryTimeInterval_s="0.05" />
+        </leg>
+
+        <leg>
+            <platformSettings x="-71.35772573141105" y="120.05967257343623" z="1000" />
+            <scannerSettings template="template1" trajectoryTimeInterval_s="0.05" />
+        </leg>
+
+        <leg>
+            <platformSettings x="121.8274395264026" y="68.29586355293209" z="1000" />
+            <scannerSettings template="template1" active="false" trajectoryTimeInterval_s="0.05" />
+        </leg>
 ```
