@@ -24,4 +24,4 @@
 
  [Change log](Change-log)
 
- [Supplementary Tools](Supplementary-Tools)
+ [Supplementary tools for scene generation](Supplementary-tools-for-scene-generation)
