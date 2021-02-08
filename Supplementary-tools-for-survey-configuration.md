@@ -20,7 +20,8 @@ scannerSettings = "template1"
 ## 3 Generate waypoints
 
 ```python
-waypoints, center_point = fp.compute_flight_lines(bbox, strip_spacing)
+# possible flight-patterns: x-parallel, y-parallel, cross-cross (default: x-parallel)
+waypoints, center_point = fp.compute_flight_lines(bbox, strip_spacing, flight_pattern="x-parallel") 
 
 # or to create a rotated flight plan, e.g. by 15 degrees:
 waypoints, center_point = fp.compute_flight_lines(bbox, strip_spacing, rotate_deg=15)
