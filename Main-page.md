@@ -54,3 +54,7 @@ BibTeX Entry:
  [Research using HELIOS or HELIOS++](Research-using-HELIOS-or-HELIOS++)
 
  [Change log](Change-log)
+
+ [Supplementary tools for scene generation](Supplementary-tools-for-scene-generation)
+
+ [Supplementary tools for survey configuration](Supplementary-tools-for-survey-configuration)
