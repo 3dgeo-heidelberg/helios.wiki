@@ -25,3 +25,5 @@
  [Change log](Change-log)
 
  [Supplementary tools for scene generation](Supplementary-tools-for-scene-generation)
+
+ [Supplementary tools for survey configuration](Supplementary-tools-for-survey-configuration)
