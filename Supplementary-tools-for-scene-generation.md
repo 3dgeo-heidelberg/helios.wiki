@@ -38,3 +38,23 @@ Note that OSM data lacks elevation data, so that the generated terrain will be f
 * Rerun OSM2World:    
     `java -jar OSM2World.jar -i map.osm -o map.obj --config config.properties`
 
+
+# HowTo 2: Create tree models with AdTree
+
+## Option 1: [AdTree](https://github.com/tudelft3d/adtree) (TU Delft)
+Examples:
+
+[[https://user-images.githubusercontent.com/41050948/107561710-29e9cf80-6bdf-11eb-9b70-fa801f741653.png|width=400px]]
+[[https://user-images.githubusercontent.com/41050948/107561708-29513900-6bdf-11eb-92b5-f8b1aeb49085.png|width=400px]]
+
+
+[[https://user-images.githubusercontent.com/41050948/107561808-48e86180-6bdf-11eb-9d1d-92b3392b7ad4.png|width=400px]]
+[[https://user-images.githubusercontent.com/41050948/107561806-484fcb00-6bdf-11eb-9cad-0f7413b79f75.png|width=400px]]
+
+
+[[https://user-images.githubusercontent.com/41050948/107561810-4980f800-6bdf-11eb-958b-3d532e02930b.png|width=400px]]
+[[https://user-images.githubusercontent.com/41050948/107561809-48e86180-6bdf-11eb-9150-5860855ff481.png|width=400px]]
+
+## Option 2: [TreeQSM](https://github.com/InverseTampere/TreeQSM)
+
+## Option 3: [SimpleForest](https://simpleforest.org/)
