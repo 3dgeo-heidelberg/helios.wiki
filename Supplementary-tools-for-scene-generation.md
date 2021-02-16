@@ -40,9 +40,16 @@ Note that OSM data lacks elevation data, so that the generated terrain will be f
 
 # HowTo 2: Export Blender scenes for HELIOS++
 
+<center>
+
+| ![Laquila_blender](https://user-images.githubusercontent.com/41050948/108045026-43f23a80-7043-11eb-80ce-f4bcaad9dbdd.png) | ![arrow](https://user-images.githubusercontent.com/41050948/108041952-8154c900-703f-11eb-8207-4a5f49a4a8a0.png) | ![Laquila_obj](https://user-images.githubusercontent.com/41050948/108041237-8cf3c000-703e-11eb-8b54-d0513554160e.png) | ![arrow](https://user-images.githubusercontent.com/41050948/108041952-8154c900-703f-11eb-8207-4a5f49a4a8a0.png) | ![Laquila_pointcloud](https://user-images.githubusercontent.com/41050948/108041245-8d8c5680-703e-11eb-89db-c1349f93d824.png)|
+| ------ | ------ | ------ | ------ | ------ |
+| **Blender Scene** | ![arrow](https://user-images.githubusercontent.com/41050948/108041952-8154c900-703f-11eb-8207-4a5f49a4a8a0.png) | **HELIOS++ Scene** | ![arrow](https://user-images.githubusercontent.com/41050948/108041952-8154c900-703f-11eb-8207-4a5f49a4a8a0.png) | **Simulated Point Cloud** |
+
+</center>
+
+
 ## 1 Install the Blender add-on [Blender2Helios](https://github.com/neumicha/Blender2Helios).
-
-
 
 Note: The add-on is still for the deprecated helios version. Until it is officially updated, a HELIOS++ compatible version can be found [here](https://github.com/han16nah/Blender2Helios/tree/development-helios-plusplus).
 Download the GitHub repository and install the file Blender2Helios.py as add-on in Blender. In the add-on preferences, choose the correct path to your HELIOS++ root directory.
