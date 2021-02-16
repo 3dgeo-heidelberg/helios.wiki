@@ -38,8 +38,29 @@ Note that OSM data lacks elevation data, so that the generated terrain will be f
 * Rerun OSM2World:    
     `java -jar OSM2World.jar -i map.osm -o map.obj --config config.properties`
 
+# HowTo 2: Export Blender scenes for HELIOS++
 
-# HowTo 2: Create tree models with AdTree
+## 1 Install the Blender add-on [Blender2Helios](https://github.com/neumicha/Blender2Helios).
+
+
+
+Note: The add-on is still for the deprecated helios version. Until it is officially updated, a HELIOS++ compatible version can be found [here](https://github.com/han16nah/Blender2Helios/tree/development-helios-plusplus).
+Download the GitHub repository and install the file Blender2Helios.py as add-on in Blender. In the add-on preferences, choose the correct path to your HELIOS++ root directory.
+
+## 2 Model your scene
+
+Model your scene in [Blender](https://www.blender.org/). Organize your objects in collections. Objects which shall be ignored can be placed in a collection called "Ignore".
+
+## 3 Export your scene
+
+Export your scene by selecting *Render -> Run Blender2Helios Export*. The objects will be written to separate folders in your HELIOS++ root directory for each collection and a corresponding scene-XML file will be written. 
+
+## 4 Detailed description
+
+For a detailed description of the add-on, check out the [Blender2Helios Wiki](https://github.com/neumicha/Blender2Helios/wiki).
+
+
+# HowTo 3: Create tree models with AdTree
 
 ## Option 1: [AdTree](https://github.com/tudelft3d/adtree) (TU Delft)
 Examples:
