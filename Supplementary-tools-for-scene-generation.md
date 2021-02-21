@@ -51,7 +51,6 @@ Note that OSM data lacks elevation data, so that the generated terrain will be f
 
 ## 1 Install the Blender add-on [Blender2Helios](https://github.com/neumicha/Blender2Helios).
 
-Note: The add-on is still for the deprecated helios version. Until it is officially updated, a HELIOS++ compatible version can be found [here](https://github.com/han16nah/Blender2Helios/tree/development-helios-plusplus).
 Download the GitHub repository and install the file Blender2Helios.py as add-on in Blender. In the add-on preferences, choose the correct path to your HELIOS++ root directory.
 
 ## 2 Model your scene
@@ -67,7 +66,7 @@ Export your scene by selecting *Render -> Run Blender2Helios Export*. The object
 For a detailed description of the add-on, check out the [Blender2Helios Wiki](https://github.com/neumicha/Blender2Helios/wiki).
 
 
-# HowTo 3: Create tree models with AdTree
+# HowTo 3: Create tree models from laser scanning point clouds
 
 ## Option 1: [AdTree](https://github.com/tudelft3d/adtree) (TU Delft)
 Examples:
@@ -86,3 +85,16 @@ Examples:
 ## Option 2: [TreeQSM](https://github.com/InverseTampere/TreeQSM)
 
 ## Option 3: [SimpleForest](https://simpleforest.org/)
+
+# HowTo 4: Obtain computer-generated tree models
+
+## Option 1: Arbaro (https://sourceforge.net/projects/arbaro)
+
+Reference:
+> Weber, J. & Penn, J. (1995): **Creation and rendering of realistic trees.** *In Proceedings of the 22nd annual conference on Computer graphics and interactive techniques (SIGGRAPH95)*, pp. 119-128. 
+
+## Option 2: AMAPStudio (http://amapstudio.cirad.fr/)
+
+## Option 3: OnyxTree (http://onyxtree.com/)
+
+## Option 4: Xfrog (http://xfrog.com/)
