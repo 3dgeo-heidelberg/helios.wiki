@@ -1,6 +1,8 @@
 # HowTo 1: Create scenes from OpenStreetMap
 
-## 1 Getting OpenStreetMap (OSM) data
+## Option 1: OSM2World
+
+### 1 Getting OpenStreetMap (OSM) data
 
 * Go to www.openstreetmap.org
 * Search for the desired place (e.g. Heidelberg)
@@ -11,7 +13,7 @@
 
 ![osm_export](uploads/d9edcbd125f65048929f8e3617c7c3db/osm_export.PNG)
 
-## 2 Converting OSM data into a 3D model
+### 2 Converting OSM data into a 3D model
 
 * Go to osm2world.org and download the latest build    
 Alternatively, get the last version from the [github repository](https://github.com/tordanik/OSM2World)
@@ -22,7 +24,7 @@ Alternatively, get the last version from the [github repository](https://github.
     This will generate the 3D model files *map.obj* and *map.obj.mtl*
 * For more instructions on how to use OSM2World, check the [wiki page](https://wiki.openstreetmap.org/wiki/OSM2World) 
 
-### 2.1 (Optional) Adding terrain elevation
+#### 2.1 (Optional) Adding terrain elevation
 
 Note that OSM data lacks elevation data, so that the generated terrain will be flat. However, it is possible to use elevation data from the Shuttle Radar Topography Mission (SRTM) (see wiki.openstreetmap.org/wiki/SRTM). The process is as follows:
 
@@ -37,6 +39,10 @@ Note that OSM data lacks elevation data, so that the generated terrain will be f
     Recommended source: [SRTMGL1 from USGS EROS Center](https://e4ftl01.cr.usgs.gov/MEASURES/SRTMGL1.003/) (requires account)
 * Rerun OSM2World:    
     `java -jar OSM2World.jar -i map.osm -o map.obj --config config.properties`
+
+## Option 2: Blender add-on [blender-osm](https://github.com/vvoovv/blender-osm)
+
+An extensive documentation of the add-on, available as a free base version or a premium version, can be found on the [GitHub repository](https://github.com/vvoovv/blender-osm/wiki/Documentation).
 
 # HowTo 2: Export Blender scenes for HELIOS++
 
@@ -86,15 +92,16 @@ Examples:
 
 ## Option 3: [SimpleForest](https://simpleforest.org/)
 
+
 # HowTo 4: Obtain computer-generated tree models
 
-## Option 1: Arbaro (https://sourceforge.net/projects/arbaro)
+## Option 1: [Arbaro](https://sourceforge.net/projects/arbaro)
 
 Reference:
 > Weber, J. & Penn, J. (1995): **Creation and rendering of realistic trees.** *In Proceedings of the 22nd annual conference on Computer graphics and interactive techniques (SIGGRAPH95)*, pp. 119-128. 
 
-## Option 2: AMAPStudio (http://amapstudio.cirad.fr/)
+## Option 2: [AMAPStudio](http://amapstudio.cirad.fr/)
 
-## Option 3: OnyxTree (http://onyxtree.com/)
+## Option 3: [OnyxTree](http://onyxtree.com/)
 
-## Option 4: Xfrog (http://xfrog.com/)
+## Option 4: [Xfrog](http://xfrog.com/)
