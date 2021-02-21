@@ -1,3 +1,5 @@
+For an overview of tools to obtain your virtual scene or individual sceneparts, check out the [Supplementary tools for scene generation](Supplementary-tools-for-scene-generation).
+
 # Scene definition
 
 The scene is referenced in the `<survey>` tag of the `survey.xml` together with the survey `name`, the `platform`, the `scanner` and optionally a `seed`. Referencing the different components is done by specifying the absolute or relative path of the XML files, followed by a hash (#) and the ID of the entry.
