@@ -23,10 +23,33 @@ Matplotlib
 
 ## Plot the resulting point cloud and trajectory after execution
 
-Polyscope
+With the optional argument `-ps`, the resulting point cloud and the trajectory are visualised after the simulation run using [Polyscope](https://polyscope.run/py/). This requires polyscope to be installed in the python environment.
+
+### Installing from PyPi:
+
+```console
+python -m pip install polyscope
+```
+
+
+### Installing from Conda:
+
+```console
+conda install -c conda-forge polyscope
+
+```
+
+### Example output for ALS toyblocks demo:
+
+```console
+python pyhelios_demo\pyhelios_script.py data\surveys\toyblocks\als_toyblocks.xml -ps
+```
+
+[[https://user-images.githubusercontent.com/41050948/108845210-694fed00-75dd-11eb-90ac-cc3d740f6b89.png|width=800px]]
+
 
 ## Plot the simulation and trajectory live
 
-Open3D
+With the optional argument `-o3d`, a new window opens, which shows the trajectory and the scanned points live using [Open3D](http://www.open3d.org/). 
 
-![Simulation2_2_cropped](https://user-images.githubusercontent.com/41050948/108779694-8e097d80-7567-11eb-8c63-2b30bb85a920.gif)
+![Simulation2_2_cropped](https://user-images.githubusercontent.com/41050948/108779694-8e097d80-7567-11eb-8c63-2b30bb85a920.gif|width=100px)
