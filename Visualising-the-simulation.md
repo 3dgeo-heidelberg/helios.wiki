@@ -45,7 +45,7 @@ conda install -c conda-forge polyscope
 python pyhelios_demo\pyhelios_script.py data\surveys\toyblocks\als_toyblocks.xml -ps
 ```
 
-[[https://user-images.githubusercontent.com/41050948/108845210-694fed00-75dd-11eb-90ac-cc3d740f6b89.png|width=800px]]
+[[https://user-images.githubusercontent.com/41050948/108845210-694fed00-75dd-11eb-90ac-cc3d740f6b89.png|width=600px]]
 
 
 ## Plot the simulation and trajectory live
