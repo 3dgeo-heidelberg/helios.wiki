@@ -52,4 +52,4 @@ python pyhelios_demo\pyhelios_script.py data\surveys\toyblocks\als_toyblocks.xml
 
 With the optional argument `-o3d`, a new window opens, which shows the trajectory and the scanned points live using [Open3D](http://www.open3d.org/). 
 
-![Simulation2_2_cropped](https://user-images.githubusercontent.com/41050948/108779694-8e097d80-7567-11eb-8c63-2b30bb85a920.gif|width=100px)
+![Simulation2_2_cropped](https://user-images.githubusercontent.com/41050948/108779694-8e097d80-7567-11eb-8c63-2b30bb85a920.gif)
