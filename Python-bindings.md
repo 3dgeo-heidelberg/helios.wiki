@@ -53,13 +53,19 @@ sim = pyhelios.Simulation(
     True,       # LAS output - False by default
     False,      # ZIP output - False by default
     )
+```
 
-# Enable final output.
+There are two flags to configure how the output is received. To start surveys from a python script, but then perform further analysis separately on the resulting XYZ or LAS files, we might set `sim.finalOutput = False` and `sim.exportToFile = True`. To directly process the output in the python file but not additionally export it to `output\Survey Playback`, we might set `sim.finalOutput = True` and `sim.exportToFile = False`
+
+By default, both flags are set tu `True`.
+```python
+# Enable final output from the python script
 sim.finalOutput = True    # True by default
+# Enable export to file
 sim.exportToFile = True   # True by default
 ```
 
-The simulation frequency... With a frequency of 0 (default), pausing and callbacks are not possible.
+Set the simulation frequency. With a frequency of 0 (default), pausing and callbacks are not possible.
 
 ```python
 sim.simFrequency = 100    # 0 by default
@@ -103,7 +109,7 @@ Output:
 Simulation has started!
 ```
 
-Simulations can be paused, resumed and stopped:
+Simulations can also be paused, resumed and stopped:
 - `sim.start()`
 - `sim.pause()`
 - `sim.stop()`
@@ -141,7 +147,7 @@ Simulation has finished.
 
 # Output handling
 
-The simulation output, i.e. measurement and trajectory points, can be accessed using `sim.join()`.
+The simulation output, i.e. measurement and trajectory points, can be accessed using `sim.join()`, if final output was enabled (`sim.finalOutput = True`).
 
 ```python
 # Create instance of PyHeliosOutputWrapper class using sim.join(). 
@@ -164,7 +170,7 @@ print('Trajectory end point : ({x}, {y}, {z})'.format(
     x=end_point.x, y=end_point.y, z=end_point.z))
 ```
 
-The package `pyheliostools` contains additional tools for output handling (`pyheliostools/output_handling.py`). These allow to convert the trajectory and point outputs to lists or numpy arrays.
+The package `pyheliostools` contains additional tools for output handling (`pyheliostools/output_handling.py`). These allow to convert the trajectory and point outputs to lists or numpy arrays. If not executing python from the helios root directory, the path to the helios root directory has to be added to the python path, so the package is found.
 
 ```python
 import pyheliostools as pht
@@ -187,7 +193,7 @@ Columns of the measurements list/array:
 [pos.x, pos.y, pos.z, gpsTime, roll, pitch, yaw]
 ```
 
-Hint: If you need the `hitObjectId` in your measurements array and you are using numerical scenepart IDs, you can change line 37 in `pyheliostools\output_handling´ to:
+Hint: If the `hitObjectId` should be included in the measurements array and numerical scenepart IDs are used, line 37 in `pyheliostools\output_handling` can be changed to:
 ```python
 int(meas.hitObjectId)
 ```
