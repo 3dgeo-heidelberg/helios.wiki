@@ -12,7 +12,7 @@ For the precompiled distribution, `pyhelios.pyd` is located in the `run`-folder.
 
 ```python
 # Change working directory to helios path and configure runpath within pyhelios.
-helios_path = 'H:/helios-plusplus-win'
+helios_path = '<your-path-here>/helios-plusplus-win'
 helios_run_path = 'run/'
 
 # Change working directory.
