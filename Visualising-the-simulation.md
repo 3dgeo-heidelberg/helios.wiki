@@ -1,9 +1,9 @@
 # Visualisation with `pyhelios_script.py`
 
-`Helios++` laser scanning simulations can be visualised with the python script `pyhelios_demo/pyhelios_script.py` using the python bindings.
+`Helios++` laser scanning simulations can be visualised with the python script located at `pyhelios_demo/pyhelios_script.py` using the python bindings. Copy `pyhelios_script.py` and `pyhelios_argparser.py` from the `pyhelios_demo`-folder to your helios root directory to run. 
 
-The script takes the same arguments as the `HELIOS++` command line call ([Optional arguments](First-steps#optional-arguments)) and three additional arguments specifying the type of visualisation.
-The example below shows how to execute the same survey with the standard command line call and using the python script:
+The script takes the same arguments as the `HELIOS++` command line call ([Optional arguments](First-steps#optional-arguments)), and three additional arguments specifying the type of visualisation.
+The example below shows how to execute the same survey with the standard command line call, and with the python script and live simulation visualisation. 
 
 **Command line**:
 
@@ -14,12 +14,12 @@ run\helios data\surveys\toyblocks\als_toyblocks.xml --lasOutput
 **Python**:
 
 ```console
-python pyhelios_demo\pyhelios_script data\surveys\toyblocks\als_toyblocks.xml --lasOutput -o3d
+python pyhelios_script data\surveys\toyblocks\als_toyblocks.xml --lasOutput -o3d
 ```
 
 ## Plot the trajectory live
 
-Matplotlib
+[...]
 
 ## Plot the resulting point cloud and trajectory after execution
 
