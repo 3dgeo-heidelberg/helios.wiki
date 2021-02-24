@@ -49,22 +49,84 @@ sim = pyhelios.Simulation(
     'data/surveys/' + survey_path, # surveyPath
     'assets/',                     # assetsPath
     'output/',                     # outputPath
-    0,          # Num Threads
-    True,       # LAS output
-    False,      # ZIP output
+    0,          # Num Threads - 0 by default
+    True,       # LAS output - False by default
+    False,      # ZIP output - False by default
     )
 
 # Enable final output.
-sim.finalOutput = True
+sim.finalOutput = True    # True by default
+sim.exportToFile = True   # True by default
 ```
 
 ```python
 sim.loadSurvey(
-        True,       # Leg Noise Disabled FLAG
-        True,       # Rebuild Scene FLAG
-        False,      # Write Waveform FLAG
-        False,      # Calc Echowidth FLAG
-        False,      # Full Wave Noise FLAG
-        True        # Platform Noise Disabled FLAG
+        True,       # Leg Noise Disabled FLAG      - False by default
+        True,       # Rebuild Scene FLAG           - False by default
+        False,      # Write Waveform FLAG          - False by default
+        False,      # Calc Echowidth FLAG          - False by default
+        False,      # Full Wave Noise FLAG         - False by default
+        True        # Platform Noise Disabled FLAG - True by default
     )
+```
+
+# Starting and pausing and simulation status
+
+A built simulation is started with
+
+```python
+sim.start()
+```
+
+With various functions, we can find out the simulation status.
+- `sim.isStarted()`
+- `sim.isRunning()`
+- `sim.isPaused()`
+- `sim.isStopped()`
+- `sim.isFinished()`
+
+Example:
+```python
+if sim.isStarted():
+    print('Simulation has started!')
+```
+Output:
+```
+Simulation has started!
+```
+
+Simulations can be paused, resumed and stopped:
+- `sim.start()`
+- `sim.pause()`
+- `sim.stop()`
+
+Example:
+```python
+import time
+
+time.sleep(10)
+sim.pause()
+
+if sim.isPaused():
+    print('Simulation is paused!')
+    
+if not sim.isRunning():
+    print('Simulation is not running.')
+    
+time.sleep(5)
+sim.resume()
+
+if sim.isRunning():
+    print('Simulation has resumed!')
+
+if sim.isFinished():
+    print('Simulation has finished.') 
+```
+
+Output:
+```
+Simulation is paused!
+Sim is not running.
+Simulation has resumed!
+Simulation has finished.
 ```
