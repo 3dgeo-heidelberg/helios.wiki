@@ -59,6 +59,14 @@ sim.finalOutput = True    # True by default
 sim.exportToFile = True   # True by default
 ```
 
+The simulation frequency... With a frequency of 0 (default), pausing and callbacks are not possible.
+
+```python
+sim.simFrequency = 100    # 0 by default
+```
+
+Load the survey:
+
 ```python
 sim.loadSurvey(
         True,       # Leg Noise Disabled FLAG      - False by default
@@ -129,4 +137,57 @@ Simulation is paused!
 Sim is not running.
 Simulation has resumed!
 Simulation has finished.
+```
+
+# Output handling
+
+The simulation output, i.e. measurement and trajectory points, can be accessed using `sim.join()`.
+
+```python
+# Create instance of PyHeliosOutputWrapper class using sim.join(). 
+# Contains attributes 'measurements' and 'trajectories' which are Python wrappers of classes that contain the output vectors.
+output = sim.join()
+
+# Create instances of vector classes by accessing 'measurements' and 'trajectories' attributes of output wrapper.
+measurements = output.measurements
+trajectories = output.trajectories
+
+# Each element of vectors contains a measurement point or point in trajectory respectively. Access through getPosition().
+starting_point = trajectories[0].getPosition()
+end_point = trajectories[len(trajectories) -1].getPosition()
+
+# Access individual x, y and z vals.
+print('Trajectory starting point : ({x}, {y}, {z})'.format(
+    x=starting_point.x, y=starting_point.y, z=starting_point.z))
+
+print('Trajectory end point : ({x}, {y}, {z})'.format(
+    x=end_point.x, y=end_point.y, z=end_point.z))
+```
+
+The package `pyheliostools` contains additional tools for output handling (`pyheliostools/output_handling.py`). These allow to convert the trajectory and point outputs to lists or numpy arrays.
+
+```python
+import pyheliostools as pht
+import numpy
+
+output = sim.join()
+measurements_list, trajectory_list = pht.outputToList(output)
+measurements_array, trajectory_array = pht.outputToNumpy(output)
+```
+
+Columns of the measurements list/array:
+```
+   0      1      2      3      4      5      6      7      8        9         10            11              12            13              14          15 
+[pos.x, pos.y, pos.z, ori.x, ori.y, ori.z, dir.x, dir.y, dir.z, intensity, echoWidth, NumberOfReturns, ReturnNumber, FullwaveIndex, classification, gpsTime]
+```
+
+Columns of the measurements list/array:
+```
+   0      1      2      3       4      5     6
+[pos.x, pos.y, pos.z, gpsTime, roll, pitch, yaw]
+```
+
+Hint: If you need the `hitObjectId` in your measurements array and you are using numerical scenepart IDs, you can change line 37 in `pyheliostools\output_handling´ to:
+```python
+int(meas.hitObjectId)
 ```
