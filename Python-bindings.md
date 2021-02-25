@@ -11,14 +11,12 @@ Until full documentation is provided, check out the `pyhelios` demos in the `ext
 For the precompiled distribution, `pyhelios.pyd` is located in the `run`-folder. To find and import the file in a python script, the run path has to be added to the python path.
 
 ```python
-# Change working directory to helios path and configure runpath within pyhelios.
-helios_path = '<your-path-here>/helios-plusplus-win'
+# adapt the following paths if necessary
+helios_path = '../helios-plusplus-win'
 helios_run_path = 'run/'
 
-# Change working directory.
-os.chdir(helios_path)
-
-# Add run path to python path.
+# Add paths to helios root directory and run directory to python path
+sys.path.append(helios_path)
 sys.path.append(helios_run_path)
 
 # PyHelios import
