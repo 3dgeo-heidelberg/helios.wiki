@@ -1,0 +1,228 @@
+Once we loaded a survey as shown in [python bindings](python-bindings), we have numerous options to obtain and change the characteristics of all components of our simulation.
+
+# The survey
+
+```python
+# obtain survey path, name
+survey_path = sim.getSurveyPath()
+survey = sim.getSurvey()
+survey_name = survey.name
+```
+
+We can also obtain the survey length, i.e. the distance through all waypoints. If the survey has not been running yet, `survey.getLength()` will return 0.0. We can calculate the length of a loaded survey of a simulation which was built but not started with `survey.calculateLength()`. 
+
+```python
+survey.calculateLength()
+length = survey.getLength()
+```
+
+If the survey was already started, the length will automatically be calculated and `survey.getLength()` returns the survey length. 
+
+# The Scanner
+
+```python
+scanner = sim.getScanner()
+# print scanner characteristics (device, average power, beam divergence, wavelength, atmospheric visibility)
+print(scanner.toString()
+```
+Example output:
+```console
+'Scanner: riegl_vq-880g Power: 4.000000 W Divergence: 0.300000 mrad Wavelength: 1064 nm Visibility: 23.000000 km'
+```
+They can also individually accessed:
+```python
+scanner.deviceId
+scanner.averagePower
+scanner.beamDivergence
+scanner.wavelength*1000000000 # has to be converted from m to nm
+scanner.visibility
+```
+
+Some more properties:
+```python
+scanner.numRays                              # number of subsampling rays
+scanner.pulseLength_ns
+list(scanner.getSupportedPulseFrequencies()) # supported pulse frequencies of the scanner
+```
+
+## Scanner head
+
+```python
+head = scanner.getScannerHead()
+# get scanner rotation speed and range (TLS)
+head.rotatePerSec
+head.rotateRange
+head.getMountRelativeAttitude().q0     # getMountRelativeAttitude() yields a pyhelios rotation (quaternion)
+head.getMountRelativeAttitude().q1
+head.getMountRelativeAttitude().q2
+head.getMountRelativeAttitude().q3
+head.getMountRelativeAttitude().getAngle()
+head.getMountRelativeAttitude().getAxis().x
+head.getMountRelativeAttitude().getAxis().y
+head.getMountRelativeAttitude().getAxis().z
+```
+
+## Beam deflector
+
+```python
+deflector = scanner.getBeamDeflector()
+```
+
+## Beam detector
+
+
+```python
+detector = scanner.getDetector()
+detector.accuracy
+detector.rangeMin
+```
+
+## Scanner fullwave settings
+
+Note, that these can be overwritten in the `scannerSettings` of a leg. 
+
+```python
+scanner.fwfSettings.binSize_ns
+scanner.fwfSettings.winSize_ns
+scanner.fwfSettings.beamSampleQuality
+```
+
+# Legs
+
+Each leg has scanner settings and platform settings, like in the XML file (see [XML tag and parameter summary](Survey#xml-tag-and-parameter-summary)), which can be accessed and changed with `pyhelios`.
+
+```python
+# get the first leg
+leg = sim.getLeg(0)
+# scanner settings
+leg.getScannerSettings().active        # boolean; True or False
+leg.getScannerSettings().pulseFreq
+leg.getScannerSettings().scanAngle
+leg.getScannerSettings().verticalAngleMin
+leg.getScannerSettings().verticalAngleMax
+leg.getScannerSettings().scanFreq
+leg.getScannerSettings().beamDivAngle
+leg.getScannerSettings().pulseLength
+leg.getScannerSettings().trajectoryTimeInterval
+leg.getScannerSettings().headRotateStart
+leg.getScannerSettings().headRotateStop
+leg.getScannerSettings().headRotatePerSec
+
+# platform settings
+leg.getPlatformSettings().onGround
+leg.getPlatformSettings().movePerSec
+leg.getPlatformSettings().stopAndTurn        # specific to copter platform 
+# position
+leg.getPlatformSettings().x
+leg.getPlatformSettings().y
+leg.getPlatformSettings().z
+```
+
+When loading a survey, a shift is applied to the scene and to each leg. We can obtain this shift:
+
+```python
+scene = sim.getScene()
+shift = scene.getShift()
+print('Shift = {x},{y},{z}'
+          .format(x=shift.x, 
+                  y=shift.y, 
+                  z=shift.z))
+```
+Example output for `data/toyblocks/als_toyblocks.xml`:
+```console
+Shift = -50.0,-70.0,-0.233912
+```
+
+Using a for-loop, we can get all leg positions. Note that we add the `shift` to obtain the coordinates as specified in the XML-file:
+```python
+for i in range(sim.getNumLegs()):
+    leg = sim.getLeg(i)
+    print('Leg {n}\tposition = {x},{y},{z}\tactive = {active}'
+          .format(n = i,
+                  x=leg.getPlatformSettings().x+shift.x, 
+                  y=leg.getPlatformSettings().y+shift.y, 
+                  z=leg.getPlatformSettings().z+shift.z,
+                  active=leg.getScannerSettings().active))
+```
+Example output for `data/toyblocks/als_toyblocks.xml`:
+```console
+Leg 0	position = -30.0,-50.0,100.0	active = True
+Leg 1	position = 70.0,-50.0,100.0	active = False
+Leg 2	position = 70.0,0.0,100.0	active = True
+Leg 3	position = -30.0,0.0,100.0	active = False
+Leg 4	position = -30.0,50.0,100.0	active = True
+Leg 5	position = 70.0,50.0,100.0	active = False
+```
+
+We can also use a for-loop to create new legs.
+Here an example, where we initiate a simulation with a survey with no legs and then create the legs in the python file.
+
+```python
+helios_path = '../helios-plusplus-win'
+helios_run_path = 'run/'
+
+# Add paths to helios root directory and run directory to python path
+sys.path.append(helios_path)
+sys.path.append(helios_run_path)
+
+# PyHelios import
+import pyhelios
+
+default_survey_path = 'data/surveys/default_survey.xml'
+
+# default survey (missing platform and scanner definition and not containing any legs)
+survey = """
+<?xml version="1.0" encoding="UTF-8"?>
+<document>
+    <survey name="scan_building" scene="data/scenes/toyblocks/toyblocks_scene.xml.xml#toyblocks_scene" platform="data/platforms.xml#sr22" scanner="data/scanners_als.xml#leica_als50">
+    </survey>
+</document>
+"""
+
+with open(os.path.join(helios_path, default_survey_path), "w") as f:
+    f.write(survey)
+
+sim = pyhelios.Simulation(
+    default_survey_path,
+    'assets/',
+    'output/',
+    0,  # Num Threads
+    True,  # LAS output FLAG
+    False  # Zip output FLAG
+)
+sim.simFrequency = 10
+sim.finalOutput = True
+sim.loadSurvey(
+    True,  # Leg Noise Disabled FLAG
+    True,  # Rebuild Scene FLAG
+    False,  # Write Waveform FLAG
+    False,  # Calc Echowidth FLAG
+    False,  # Full Wave Noise FLAG
+    True  # Platform Noise Disabled FLAG
+)
+
+waypoints = [
+ [ 100. -100.]
+ [-100. -100.]
+ [-100.  -50.]
+ [ 100.  -50.]
+ [ 100.    0.]
+ [-100.    0.]
+ [-100.   50.]
+ [ 100.   50.]
+ [ 100.  100.]
+ [-100.  100.]]
+altitude = 100
+speed = 150
+shift = sim.getScene().getShift()
+for j, wp in enumerate(waypoints):
+    leg = sim.newLeg(j)
+    leg.getPlatformSettings().x = wp[0]-shift.x
+    leg.getPlatformSettings().y = wp[1]-shift.y
+    leg.getPlatformSettings().z = altitude-shift.z
+    leg.getPlatformSettings().movePerSec = speed
+    if j % 2 != 0:
+        leg.getScannerSettings().active = False
+```
+
+Of course, you could set other scanner and platform settings in the for-loop as well!
