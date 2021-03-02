@@ -49,7 +49,7 @@ The rotation can be given in `local` mode by setting `<beamOrigin [...] rotation
 
 Emitter:
 
-* `beamDivergence_rad`: the $`1/e^2`$ beam divergence full-angle [rad] (default: 0.0003). If a technical sheet gives the beam divergence at the $`1/e`$ power points or at 50% peak intensity (full width half maximum/FWHM), it has to be converted:  
+* `beamDivergence_rad`: the ![formula](https://render.githubusercontent.com/render/math?math=$1/e^2$) beam divergence full-angle [rad] (default: 0.0003). If a technical sheet gives the beam divergence at the ![formula](https://render.githubusercontent.com/render/math?math=$1/e$) power points or at 50% peak intensity (full width half maximum/FWHM), it has to be converted:  
 ![formula](https://render.githubusercontent.com/render/math?math=\Large%20\theta_{1/e^2}%20=%20\sqrt{2}%20\theta_{1/e})   
 ![formula](https://render.githubusercontent.com/render/math?math=\Large%20\theta_{1/e^2}%20=%20\frac{2%20FWHM}{\sqrt{2%20\ln%202}})   
 
@@ -88,10 +88,10 @@ Other parameters:
     * `binSize_ns`
     * `maxFullwaveRange_ns`
     * `winSize_ns`
-* `beamQualityFactor`: How well the beam is focussed. The beam waist radius $`w_0`$ is calculated as $`w_0=\frac{beamQualityFactor \cdot \lambda}{\pi beamDivergence}`$ and is assumed at the minimum range as defined above. Do not confuse with the `beamSampleQuality`, which defines the number of subrays used. (default: 1.0)
-* `opticalEfficiency`: Efficiency of the scanner, i.e. $`\eta_{Sys}`$ in the LiDAR Equation (Höfle & Pfeifer 2007). (default: 0.99)
-* `atmosphericVisibility_km`: Used to calculate atmospheric attenuation, i.e. $`\eta_{Atm}`$ by Carlsson et al. (2001). The calculation depends on the wavelength. (default: 23.0 km)
-* `receiverDiameter_m`: Unused (default: 0.15 m)
+* `beamQualityFactor`: How well the beam is focussed. The beam waist radius ![formula](https://render.githubusercontent.com/render/math?math=$w_0$) is calculated as ![formula](https://render.githubusercontent.com/render/math?math=\Large%20$w_0=\frac{beamQualityFactor%20\cdot%20\lambda}{\pi%20beamDivergence}$) and is assumed at the minimum range as defined above. Do not confuse with the `beamSampleQuality`, which defines the number of subrays used (default: 1.0).
+* `opticalEfficiency`: Efficiency of the scanner, i.e. ![formula](https://render.githubusercontent.com/render/math?math=$\eta_{Sys}$) in the LiDAR Equation (Höfle & Pfeifer 2007) (default: 0.99).
+* `atmosphericVisibility_km`: Used to calculate atmospheric attenuation, i.e. ![formula](https://render.githubusercontent.com/render/math?math=$\eta_{Atm}$) by Carlsson et al. (2001). The calculation depends on the wavelength (default: 23.0 km).
+* `receiverDiameter_m`: Unused (default: 0.15 m).
 
 With these parameters, custom scanners can be defined from scanner datasheets. Furthermore, configurations can be specified. For instance, the following XML snippet defines a RIEGL VZ-400 terrestrial laser scanner with a 30° tilt mount:
 
@@ -192,12 +192,10 @@ There is a number of full waveform (FWF) settings that are specified in the `<FW
 
 * `binSize_ns`: Size of bins to discretize the entire temporal domain of the FWF signal [ns]. It determines the number of bins:
 
-numFullwaveBin = floor[min(maxHitTime_ns - minHitTime_ns, maxFullwaveRange_ns) / binSize_ns] 
+    numFullwaveBin = floor[min(maxHitTime_ns - minHitTime_ns, maxFullwaveRange_ns) / binSize_ns] (default: 0.25).
 
-(default: 0.25).
-
-* `maxFullwaveRange_ns`: Maximum range of the full waveform [ns]. It is used to avoid negative influences on runtime in case of large ranges. Information after `minHitTime_ns`+`maxFullwaveRange` is discarded and a warning message is displayed. The `maxFullwaveRange_ns` is only applied if it is larger than 0. (default: 0).
-* `winSize_ns`: Number of neigbhoring samples to check (i.e. 1D window size) when finding local maxima for Gaussian decomposition. (default: `pulseLength_ns`/4, see Scanner definition (above))
+* `maxFullwaveRange_ns`: Maximum range of the full waveform [ns]. It is used to avoid negative influences on runtime in case of large ranges. Information after `minHitTime_ns`+`maxFullwaveRange` is discarded and a warning message is displayed. The `maxFullwaveRange_ns` is only applied if it is larger than 0 (default: 0).
+* `winSize_ns`: Number of neigbhoring samples to check (i.e. 1D window size) when finding local maxima for Gaussian decomposition (default: `pulseLength_ns`/4, see Scanner definition (above)).
 * `beamSampleQuality`: Quality of spatial discretization of the subrays (higher value = more subrays within the laser cone). (default: 3 ( = 19 subrays)). For details, see the page on [Fullwave processing](Fullwave). The number of subrays can be calculated as follows:   
 ![formula](https://render.githubusercontent.com/render/math?math=\Large%20n_{Rays}%20=%201+%20\sum_{i=1}^{bSQ}%20\lfloor%202%20\pi%20i%20\rfloor)
 
