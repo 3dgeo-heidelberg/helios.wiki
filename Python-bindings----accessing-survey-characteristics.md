@@ -242,3 +242,47 @@ Of course, you could set other scanner and platform settings in the for-loop as 
 
 # The scene
 
+We already learned how to find out the scene shift. There are many more functions to investigate and manipulate the scene. 
+
+```python
+scene = sim.getScene()
+aabb = scene.getAABB()    # get the axis aligned bounding box
+# print AABB coordinates
+minpos = aabb.getMinVertex().getPosition()
+maxpos = aabb.getMaxVertex().getPosition()
+print('minpos = ({xmin}, {ymin}, {zmin}), maxpos = ({xmax}, {ymax}, {zmax})'
+          .format(xmin=minpos.x, ymin=minpos.y, zmin=minpos.z, xmax=maxpos.x, ymax=maxpos.y, zmax=maxpos.z))
+```
+
+For a given ray origin and ray direction vector, we can get the point of intersection with the scene.
+```python
+# define a beam origin - nadir ray emitted from a (e.g. UAV-borne) sensor from (10, 10, 100)
+ox, oy, oz = [10, 10, 100]
+dx, dy, dz = [0, 0, -1]
+intsc = scene.getIntersection(ox, oy, oz, dx, dy, dz, True) # the last parameter is a boolean, indicating if the intersection should be tested for ground only (True) or all scene parts (False)
+```
+
+We can also create new triangles and detailed voxels 
+
+```python
+# To do
+```
+
+
+# The primitive
+
+```python
+scene = sim.getScene()
+# access a primitive
+prim0 = scene.getPrimitive(0) # get first primitive
+# we can then access the centroid, the axis aligned bounding box (AABB), the material and more
+centr0 = prim0.getCentroid() # coordinates can then be accessed as centr0.x, centr0.y, centr0z
+prim0_aabb = prim0.getAABB() 
+n_vertices = prim0.getNumVertices()
+mat = prim0.getMaterial()
+```
+
+## The Material
+
+## The AABB
+
