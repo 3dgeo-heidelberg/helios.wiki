@@ -1,4 +1,4 @@
-Once we loaded a survey as shown in [python bindings](python-bindings), we have numerous options to obtain and change the characteristics of all components of our simulation.
+Once we loaded a survey as shown in [python bindings](https://github.com/3dgeo-heidelberg/helios/wiki/python-bindings), we have numerous options to obtain and change the characteristics of all components of our simulation.
 
 # The survey
 
@@ -89,11 +89,12 @@ scanner.fwfSettings.beamSampleQuality
 
 # Legs
 
-Each leg has scanner settings and platform settings, like in the XML file (see [XML tag and parameter summary](Survey#xml-tag-and-parameter-summary)), which can be accessed and changed with `pyhelios`.
+Each leg has scanner settings and platform settings, like in the XML file (see [XML tag and parameter summary](https://github.com/3dgeo-heidelberg/helios/wiki/Survey#xml-tag-and-parameter-summary)), which can be accessed and changed with `pyhelios`.
 
 ```python
 # get the first leg
 leg = sim.getLeg(0)
+
 # scanner settings
 leg.getScannerSettings().active        # boolean; True or False
 leg.getScannerSettings().pulseFreq
@@ -107,11 +108,23 @@ leg.getScannerSettings().trajectoryTimeInterval
 leg.getScannerSettings().headRotateStart
 leg.getScannerSettings().headRotateStop
 leg.getScannerSettings().headRotatePerSec
+```
+
+Scanner Settings may be defined through a template (see [Scanner settings](https://github.com/3dgeo-heidelberg/helios/wiki/Survey#scanner-settings)). The template can be accessed for a given ScannerSettings instance:
+
+```
+ss = leg.getScannerSettings()
+if ss.hasTemplate():
+    tmpl = ss.getTemplate()
+    print(tmpl.id) # Print the template's ID
+    # Do other stuff with tmpl here, e.g. modify tempate scanner settings
+```
 
 # platform settings
 leg.getPlatformSettings().onGround
 leg.getPlatformSettings().movePerSec
 leg.getPlatformSettings().stopAndTurn        # specific to copter platform 
+leg.getPlatformSettings().yawAtDeparture     # specific to copter platform
 # position
 leg.getPlatformSettings().x
 leg.getPlatformSettings().y
@@ -165,7 +178,7 @@ helios_run_path = 'run/'
 sys.path.append(helios_path)
 sys.path.append(helios_run_path)
 
-# PyHelios import
+# pyhelios import
 import pyhelios
 
 default_survey_path = 'data/surveys/default_survey.xml'
@@ -226,3 +239,6 @@ for j, wp in enumerate(waypoints):
 ```
 
 Of course, you could set other scanner and platform settings in the for-loop as well!
+
+# The scene
+
