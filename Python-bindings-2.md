@@ -1,8 +1,69 @@
-Once we loaded a survey as shown in [python bindings](https://github.com/3dgeo-heidelberg/helios/wiki/python-bindings), we have numerous options to obtain and change the characteristics of all components of our simulation.
+# Transformations
 
-# The survey
+With `pyhelios`, we can add coordinate transformation filters to the entire scene or to individual sceneparts. They have to be applied after building a simulation (with `pyhelios.Simulation()` and before loading a survey (with `sim.loadSurvey()`).
+
+## Rotate
+
+The `addRotateFilter()` function takes five arguments: the real term and the three imaginary terms of the rotation quaternion, and the ID of the scenepart to be rotated. If the entire scene should be rotated, an empty string can be provided.
+
+General rotation of the entire scene:
+```python
+from math import pi, cos, sin
+
+# 90 degree rotation about z axis
+q0 = cos(90/2)
+q1 = 0
+q2 = 0
+q3 = sin(90/2)
+sim.addRotateFilter(q0, q1, q2, q3, "") 
+```
+
+Rotation of a specific scenepart:
 
 ```python
+from math import pi, cos, sin
+
+q0 = cos(90/2)
+q1 = 0
+q2 = 0
+q3 = sin(90/2)
+sp_id = "1" # First element in the scene XML file or the element, for which <part id="1"> was explicitly defined
+sim.addRotateFilter(q0, q1, q2, q3, sp_id)
+```
+
+## Translate
+
+The `addTranslateFilter` function takes four arguments: The magnitude of translation in x, y and z direction, and the scenepart ID.
+
+```python
+t = [0, 0, 2] #translate upwards by two units
+sp_id = "1" # First element in the scene XML file or the element, for which <part id="1"> was explicitly defined
+sim.addTranslateFilter(t[0], t[1], t[2], sp_id)
+```
+
+## Scale
+
+The `addScaleFilter` function takes two arguments: The scaling factor and the scenepart ID.
+
+```python
+s = 5    # scale by factor 5
+sp_id = "1" # First element in the scene XML file or the element, for which <part id="1"> was explicitly defined
+sim.addScaleFilter(a, sp_id) 
+```
+
+# The survey
+Once we loaded a survey as shown in [python bindings](https://github.com/3dgeo-heidelberg/helios/wiki/python-bindings), we have numerous options to obtain and change the characteristics of all components of our simulation.
+
+```python
+sim.loadSurvey(
+        True,       # Leg Noise Disabled FLAG
+        True,       # Rebuild Scene FLAG
+        False,      # Write Waveform FLAG
+        False,      # Calc Echowidth FLAG
+        False,      # Full Wave Noise FLAG
+        True        # Platform Noise Disabled FLAG
+    )
+
 # obtain survey path and name
 survey_path = sim.getSurveyPath()
 survey = sim.getSurvey()
