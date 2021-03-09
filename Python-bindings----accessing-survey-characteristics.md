@@ -87,6 +87,8 @@ scanner.fwfSettings.winSize_ns
 scanner.fwfSettings.beamSampleQuality
 ```
 
+# The platform
+
 # Legs
 
 Each leg has scanner settings and platform settings, like in the XML file (see [XML tag and parameter summary](https://github.com/3dgeo-heidelberg/helios/wiki/Survey#xml-tag-and-parameter-summary)), which can be accessed and changed with `pyhelios`.
@@ -282,7 +284,18 @@ print('AABB of prim0:\n\tminpos = ({xmin}, {ymin}, {zmin}),\n\tmaxpos = ({xmax},
           .format(xmin=minpos_p0.x-shift.x, ymin=minpos_p0.y-shift.y, zmin=minpos_p0.z-shift.z,
                   xmax=maxpos_p0.x-shift.x, ymax=maxpos_p0.y-shift.y, zmax=maxpos_p0.z-shift.z))
 n_vertices = prim0.getNumVertices()
-print("Number of vertices: {}\n".format(n_vertices))
+print("Number of vertices: {}".format(n_vertices))
+# Each vertex has a position and a normal
+for i in range(n_vertices):
+    v = prim0.getVertex(i).getPosition()
+    n = prim0.getVertex(i).getNormal()
+    print("Position of \tvertex {n}:\t({x:.3f}, {y:.3f}, {z:.3f})\n"
+          "Normal of \tvertex {n}:\t({nx:.3f}, {ny:.3f}, {nz:.3f})"
+         .format(n=i,
+                 x=v.x-shift.x,y=v.y-shift.y,z=v.z-shift.z,
+                 nx=n.x,ny=n.y,nz=n.z))
+
+# To do: Update(), getIncidenceAngle(), getRayIntersection(), getRayIntersectionDistance()
 ```
 
 ## The Material
@@ -316,5 +329,6 @@ print('Material info:\n'
              kd0=mat.kd0, kd1=mat.kd1, kd2=mat.kd2, kd3=mat.kd3,
              ks0=mat.ks0, ks1=mat.ks1, ks2=mat.ks2, ks3=mat.ks3))
 ```
-## The AABB
+
+## The Scenepart
 
