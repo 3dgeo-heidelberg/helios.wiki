@@ -92,13 +92,16 @@ scanner.fwfSettings.beamSampleQuality
 Each leg has scanner settings and platform settings, like in the XML file (see [XML tag and parameter summary](https://github.com/3dgeo-heidelberg/helios/wiki/Survey#xml-tag-and-parameter-summary)), which can be accessed and changed with `pyhelios`.
 
 ```python
+import numpy as np
+
 # get the first leg
 leg = sim.getLeg(0)
 
 # scanner settings
 leg.getScannerSettings().active        # boolean; True or False
 leg.getScannerSettings().pulseFreq
-leg.getScannerSettings().scanAngle
+leg.getScannerSettings().scanAngle     # in radians
+scanAngle_deg = leg.getScannerSettings().scanAngle * 180 / np.pi
 leg.getScannerSettings().verticalAngleMin
 leg.getScannerSettings().verticalAngleMax
 leg.getScannerSettings().scanFreq
@@ -246,20 +249,13 @@ We already learned how to find out the scene shift. There are many more function
 
 ```python
 scene = sim.getScene()
+shift = scene.getShift()
 aabb = scene.getAABB()    # get the axis aligned bounding box
 # print AABB coordinates
 minpos = aabb.getMinVertex().getPosition()
 maxpos = aabb.getMaxVertex().getPosition()
 print('minpos = ({xmin}, {ymin}, {zmin}), maxpos = ({xmax}, {ymax}, {zmax})'
           .format(xmin=minpos.x, ymin=minpos.y, zmin=minpos.z, xmax=maxpos.x, ymax=maxpos.y, zmax=maxpos.z))
-```
-
-For a given ray origin and ray direction vector, we can get the point of intersection with the scene.
-```python
-# define a beam origin - nadir ray emitted from a (e.g. UAV-borne) sensor from (10, 10, 100)
-ox, oy, oz = [10, 10, 100]
-dx, dy, dz = [0, 0, -1]
-intsc = scene.getIntersection(ox, oy, oz, dx, dy, dz, True) # the last parameter is a boolean, indicating if the intersection should be tested for ground only (True) or all scene parts (False)
 ```
 
 We can also create new triangles and detailed voxels 
@@ -277,12 +273,48 @@ scene = sim.getScene()
 prim0 = scene.getPrimitive(0) # get first primitive
 # we can then access the centroid, the axis aligned bounding box (AABB), the material and more
 centr0 = prim0.getCentroid() # coordinates can then be accessed as centr0.x, centr0.y, centr0z
-prim0_aabb = prim0.getAABB() 
+print('prim0 centroid = ({x}, {y}, {z})\n'
+          .format(x=centr0.x-shift.x, y=centr0.y-shift.y, z=centr0.z-shift.z))
+prim0_aabb = prim0.getAABB()
+minpos_p0 = prim0_aabb.getMinVertex().getPosition()
+maxpos_p0 = prim0_aabb.getMaxVertex().getPosition()
+print('AABB of prim0:\n\tminpos = ({xmin}, {ymin}, {zmin}),\n\tmaxpos = ({xmax}, {ymax}, {zmax})\n'
+          .format(xmin=minpos_p0.x-shift.x, ymin=minpos_p0.y-shift.y, zmin=minpos_p0.z-shift.z,
+                  xmax=maxpos_p0.x-shift.x, ymax=maxpos_p0.y-shift.y, zmax=maxpos_p0.z-shift.z))
 n_vertices = prim0.getNumVertices()
-mat = prim0.getMaterial()
+print("Number of vertices: {}\n".format(n_vertices))
 ```
 
 ## The Material
 
+```python
+scene = sim.getScene()
+# access a primitive
+prim0 = scene.getPrimitive(0) # get first primitive
+mat0 = prim0.getMaterial()
+print('Material info:\n'
+      'name:\t\t{name}\n'
+      'isGround:\t{g}\n'
+      'filepath:\t{path}\n'
+      'reflectance:\t{ref}\n'
+      'specularity:\t{spec}\tspecular exponent:\t{s_e}\n'
+      'classification:\t{cl}\n'
+      'spectra:\t{spectra}\n'
+      'ka0: {ka0:.2f}\tkd0: {kd0:.2f}\tks0: {ks0:.2f}\n'
+      'ka1: {ka1:.2f}\tkd1: {kd1:.2f}\tks1: {ks1:.2f}\n'
+      'ka2: {ka2:.2f}\tkd2: {kd2:.2f}\tks2: {ks2:.2f}\n'
+      'ka3: {ka3:.2f}\tkd3: {kd3:.2f}\tks3: {ks3:.2f}\n'
+      .format(name=mat.name,
+             g=mat.isGround,
+             path=mat.matFilePath,
+             ref=mat.reflectance,
+             spec=mat.specularity,
+             s_e=mat.specularExponent,
+             cl=mat.classification,
+             spectra=mat.spectra,
+             ka0=mat.ka0, ka1=mat.ka1, ka2=mat.ka2, ka3=mat.ka3,
+             kd0=mat.kd0, kd1=mat.kd1, kd2=mat.kd2, kd3=mat.kd3,
+             ks0=mat.ks0, ks1=mat.ks1, ks2=mat.ks2, ks3=mat.ks3))
+```
 ## The AABB
 
