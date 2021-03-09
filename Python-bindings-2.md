@@ -84,7 +84,7 @@ If the survey was already started, the length will automatically be calculated a
 ```python
 scanner = sim.getScanner()
 # print scanner characteristics (device, average power, beam divergence, wavelength, atmospheric visibility)
-print(scanner.toString()
+print(scanner.toString())
 ```
 Example output:
 ```console
