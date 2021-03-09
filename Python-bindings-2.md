@@ -185,6 +185,7 @@ if ss.hasTemplate():
     # Do other stuff with tmpl here, e.g. modify tempate scanner settings
 ```
 
+```python
 # platform settings
 leg.getPlatformSettings().onGround
 leg.getPlatformSettings().movePerSec
