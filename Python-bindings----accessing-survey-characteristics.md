@@ -3,7 +3,7 @@ Once we loaded a survey as shown in [python bindings](https://github.com/3dgeo-h
 # The survey
 
 ```python
-# obtain survey path, name
+# obtain survey path and name
 survey_path = sim.getSurveyPath()
 survey = sim.getSurvey()
 survey_name = survey.name
@@ -87,7 +87,6 @@ scanner.fwfSettings.winSize_ns
 scanner.fwfSettings.beamSampleQuality
 ```
 
-# The platform
 
 # Legs
 
