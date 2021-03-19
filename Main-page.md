@@ -51,7 +51,7 @@ BibTeX Entry:
 
  [References](References)
 
- [Research using HELIOS or HELIOS++](Research-using-HELIOS-or-HELIOS++)
+ [Research using HELIOS or HELIOS++](Research-using-HELIOS)
 
  [Change log](Change-log)
 
