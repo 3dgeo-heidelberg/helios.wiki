@@ -1,4 +1,4 @@
-Reitmann, S., Neumann, L. & Jung, B.(2021): BLAINDER - A Blender AI Add-On for Generation of Semantically Labeled Depth-Sensing Data. In: Sensors 21, 2144. DOI: [10.3390/s21062144](https://doi.org/10.3390/s21062144).
+Reitmann, S., Neumann, L. & Jung, B.(2021): BLAINDER - A Blender AI Add-On for Generation of Semantically Labeled Depth-Sensing Data. In: Sensors 21(6), 2144. DOI: [10.3390/s21062144](https://doi.org/10.3390/s21062144).
 
 Li, L., Mu, X., Soma, M., Wan, P., Qi, J., Hu, R., Zhang, W., Tong, Y. & Yan, G. (2020): An Iterative-Mode Scan Design of Terrestrial Laser Scanning in Forests for Minimizing Occlusion Effects. In: IEEE Transactions on Geoscience and Remote Sensing. DOI: [10.1109/TGRS.2020.3018643](https://doi.org/10.1109/TGRS.2020.3018643).  
 
