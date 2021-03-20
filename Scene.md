@@ -114,7 +114,7 @@ This loader reads an ASCII XYZ point cloud file. It subdivides the space into a 
 
 The `separator` parameter defines the separator used in the ASCII file, e.g. space or comma.
 ```xml
-<param type="double" key="separator" value=" " />
+<param type="string" key="separator" value=" " />
 ```
 `HELIOS++` expects the columns in the ASCII file to have the following format: 
 
