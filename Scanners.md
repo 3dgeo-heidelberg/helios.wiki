@@ -80,6 +80,7 @@ Detector:
 
 * `rangeMin_m`: Minimum range in m
 * `accuracy_m`: Sensor accuracy in m
+* `maxNOR`: Maximum number of returns per pulse, e.g., if maxNOR equals 1, only the first return is recorded for each pulse. If maxNOR is 0 (default), the number of returns per pulse is not limited. 
 
 Other parameters:
 
@@ -218,6 +219,7 @@ There is a number of full waveform (FWF) settings that are specified in the `<FW
 | `pulseLength_ns` | 4.0 |  |
 | `wavelength_nm` | 1064 |  |
 | `averagePower_w` | 4.0 |  |
+| `maxNOR` | 0 | Maximum number of returns per pulse. If maxNOR = 0 (default), there is no limit to the number of returns per pulse. |
 | `rangeMin_m` | 0.0 |  |
 | `scanFreqMin_Hz` | 0.0 |  |
 | `scanFreqMax_Hz` | 0.0 |  |
