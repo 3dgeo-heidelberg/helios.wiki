@@ -68,8 +68,10 @@ Deflector:
     * **(c)** oscillating mirror (`oscillating`) 
         * with the optional parameter `scanProduct`. The maximum scan product determines the maximum scanner velocity. It is the product of the maximum scan rate and maximum scan angle, which are inversely proportional to each other (Ussyshkin et al. 2008). 
     * **(d)** conic mirror (`conic`)
+    * **(e)** risley prims (`risley`)
 
-<img src="https://user-images.githubusercontent.com/41050948/105337171-632fb080-5bda-11eb-919f-3566fe43fc89.png" width="800">    
+<img src="https://user-images.githubusercontent.com/41050948/105337171-632fb080-5bda-11eb-919f-3566fe43fc89.png" width="800">  
+<img src="https://user-images.githubusercontent.com/41050948/112554974-93a4ee00-8dc7-11eb-8a48-7d3eff133a61.png" width=800">
 
 *Figure: Different scan patterns supported by HELIOS++.*   
 
@@ -214,7 +216,7 @@ There is a number of full waveform (FWF) settings that are specified in the `<FW
 | `name` |  |  |
 | `accuracy_m` | 0.0 |  |
 | `beamDivergence_rad` | 0.0003 |  |
-| `optics` |  | **REQUIRED** <br>possible values: "rotating", "line", "oscillating", "conic" |
+| `optics` |  | **REQUIRED** <br>possible values: "rotating", "line", "oscillating", "conic", "risley" |
 | `pulseFreqs_Hz` |  | List of supported pulse frequencies |
 | `pulseLength_ns` | 4.0 |  |
 | `wavelength_nm` | 1064 |  |
