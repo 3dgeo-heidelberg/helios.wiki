@@ -69,9 +69,10 @@ Deflector:
         * with the optional parameter `scanProduct`. The maximum scan product determines the maximum scanner velocity. It is the product of the maximum scan rate and maximum scan angle, which are inversely proportional to each other (Ussyshkin et al. 2008). 
     * **(d)** conic mirror (`conic`)
     * **(e)** risley prims (`risley`)
+        * with the parameters `rotorFreq1_Hz` and `rotorFreq2_Hz`, i.e., the rotational speeds of the two prisms.
 
 <img src="https://user-images.githubusercontent.com/41050948/105337171-632fb080-5bda-11eb-919f-3566fe43fc89.png" width="800">  
-<img src="https://user-images.githubusercontent.com/41050948/112554974-93a4ee00-8dc7-11eb-8a48-7d3eff133a61.png" width=800">
+<img src="https://user-images.githubusercontent.com/41050948/112597112-fd93b680-8e0c-11eb-986a-59e4ecea6a82.png" width=800">
 
 *Figure: Different scan patterns supported by HELIOS++.*   
 
@@ -233,6 +234,8 @@ There is a number of full waveform (FWF) settings that are specified in the `<FW
 | `opticalEfficiency` | 0.99 |  |
 | `atmosphericVisibility_km` | 23.0 |  |
 | `headRotatePerSecMax_deg` | 0.0 |  |
+| `rotorFreq_1_Hz` | 7294 | specific to "risley" deflector |
+| `rotorFreq_2_Hz` | -4664 | specific to "risley" deflector |
 
 ### `<FWFSettings [...]>` tag within the `<scanner>` tag
 
