@@ -70,6 +70,7 @@ Deflector:
     * **(d)** conic mirror (`conic`)
     * **(e)** risley prims (`risley`)
         * with the parameters `rotorFreq1_Hz` and `rotorFreq2_Hz`, i.e., the rotational speeds of the two prisms.
+        * note that the parameter `scanFreq_Hz` is not used for this beam deflector!
 
 <img src="https://user-images.githubusercontent.com/41050948/105337171-632fb080-5bda-11eb-919f-3566fe43fc89.png" width="800">  
 <img src="https://user-images.githubusercontent.com/41050948/112597112-fd93b680-8e0c-11eb-986a-59e4ecea6a82.png" width=800">
