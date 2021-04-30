@@ -65,9 +65,13 @@ The full survey file may look like this (`data/surveys/demo/als_hd_demo_tiff.xml
 | `pulseFreq_hz` | 0  | |
 | `scanFreq_hz` | 0 | |
 | `scanAngle_deg` | 0 | (Vertical) half scan angle, recommended for ALS surveys |
+| `verticalAngleMin_deg` | 0 | Recommended for TLS surveys, see also [Scanner settings](Scanners#scanner-settings) |
+| `verticalAngleMax_deg` | 0 | Recommended for TLS surveys |
 | `headRotatePerSec_deg` | 0 | Recommended for TLS surveys |
 | `headRotateStart_deg` | 0 | Recommended for TLS surveys |
 | `headRotateStop_deg` | 0 | Recommended for TLS surveys |
+| `trajectoryTimeInterval_s` | 0.0 | 0 means no trajectory output |
+
 
 ### `<survey [...]>` tag
 
