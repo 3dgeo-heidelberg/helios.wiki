@@ -14,18 +14,19 @@ For parts of the scene, where no high detail is needed, consider using more simp
 ## Simplify your geometries
 
 It might be, that your OBJ object can be simplified, i.e., the amount of triangles can be reduced.
-[How to do this in blender]
-[How to do this with external tools]
-[add illustrations]
+- In Blender, this can be done with the [decimate modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html#:~:text=The%20Decimate%20modifier%20allows%20you,to%20correctly%20define%20the%20shape). A video guide can be found [here](https://www.youtube.com/watch?v=N4QY-1Vf6LM)
+- [How to do this with external tools]
+- [add illustrations]
 
 ## Lower the resolution, where possible
 
-- DTM with larger grid size
+- DTM (GeoTIFF format) with larger grid size
 - Voxel model with larger voxel size
 [add illustrations]
 
 ## Think about your use case
 Reflect if highest resolution really needed, e.g. [...]
+
 ## Workarounds
 
-- Simulate overlapping tiles? 
+- Tile your scenes and run the simulation in (overlapping - to avoid edge effects) tiles.
