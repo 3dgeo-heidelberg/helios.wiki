@@ -3,7 +3,7 @@ Many applications require airborne laser scanning simulations with large scenes.
 Memory requirements increase with the **number of primitives** in the scene. A primitive may be a triangle of an OBJ or a voxel. 
 There are different ways to lower the number of primitives, depending on the scene and the applications, which can also be combined.
 
-## Use more simple geometries
+## Use more simple geometry types
 
 For parts of the scene, where no high detail is needed, consider using more simple geometries, e.g.:
 - A simple ground plane instead of a DTM 
