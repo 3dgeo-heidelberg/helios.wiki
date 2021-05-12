@@ -13,7 +13,7 @@ You may also vary the level of detail as a function of the distance from the sca
 ## Use more simple geometry types
 
 Consider using more simple geometries, e.g.:
-- Instead of a DTM/DEM in GeoTIFF format (regular grid cells), use adaptive TIN refinement (e.g. [Mandlburger et al. 2008](https://hess.copernicus.org/articles/13/1453/2009/)
+- Instead of a DTM/DEM in GeoTIFF format (regular grid cells), use adaptive TIN refinement (e.g. [Mandlburger et al. 2008](https://hess.copernicus.org/articles/13/1453/2009/))
 - If the terrain is not relevant of the extent of the scene is small, you may even use a simple ground plane.
 - Low-poly tree models instead of detailed tree mesh models with many complex leaves
 - Voxelised trees instead of detailed tree mesh models
