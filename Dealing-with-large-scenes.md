@@ -26,7 +26,7 @@ Hint: When retrieving geometries from online sources, search for "low poly".
 Often, your OBJ object can be simplified, i.e., the amount of triangles can be reduced, without losing a lot of detail.
 - In Blender, this can be done with the [decimate modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html#:~:text=The%20Decimate%20modifier%20allows%20you,to%20correctly%20define%20the%20shape). A video guide can be found [here](https://www.youtube.com/watch?v=N4QY-1Vf6LM).
 - Other possible tools include:
-    - [Meshlab](https://www.meshlab.net/)- e.g. Simplification: Quadric Edge Collapse Decimation
+    - [Meshlab](https://www.meshlab.net/) e.g. Simplification: Quadric Edge Collapse Decimation
     - [Simplygon](https://www.simplygon.com/)
     - [3d-geometry-simplify](https://libraries.io/npm/3d-geometry-simplify)
     - [Skimp](https://skimp4sketchup.com/) (not for free!)
