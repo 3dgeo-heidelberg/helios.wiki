@@ -7,7 +7,7 @@ There are different ways to lower the number of primitives, depending on the sce
 
 How large your scene has to be and which parts of it require high resolution depends on your use case.
 
-Limit the reconstructed scene to your area of interest (AOI). Your AOI may depend on your platform and its positions/trajectory and on your scanner and its range. A larger scene with objects of lower resolution may be required for an airborne laser scanning (ALS) simulation. For a terestrial laser scanning (TLS) simulations, higher resolution models may be needed but in a smaller overall area. 
+Limit the reconstructed scene to your area of interest (AOI). Your AOI may depend on your platform and its positions/trajectory and on your scanner and its range. A larger scene with objects of lower resolution may be required for an airborne laser scanning (ALS) simulation. For a terrestrial laser scanning (TLS) simulations, higher resolution models may be needed but in a smaller overall area. 
 You may also vary the level of detail as a function of the distance from the scanner. Use high-resolution objects near the scanner, but low-poly models or voxel models further away.
 
 ## Use more simple geometry types
@@ -35,7 +35,16 @@ Often, your OBJ object can be simplified, i.e., the amount of triangles can be r
 
 ## Lower the resolution, where possible
 
-- DTM (GeoTIFF format) with larger grid size
+- Digital elevation models (DEMs; in GeoTIFF format) with larger grid size
+
+DEMs are triangulated within HELIOS++ when building the scene. Thus, two triangles are built for each cell. A 10 times higher resolution (grid size) increases the number of triangles by a factor of 10<sup>2</sup>. 
+
+| 0.5 m resolution | 5 m resolution | 10 m resolution | 25 m resolution | 
+| ------ | ------ | ------ | ------ | 
+| ![SwissTopo_DTM_0,5m_res](https://user-images.githubusercontent.com/41050948/118092486-75716c80-b3cc-11eb-9c3b-cae290471a8a.png) | ![SwissTopo_DTM_5m_res](https://user-images.githubusercontent.com/41050948/118092479-73a7a900-b3cc-11eb-8cbe-22ffc297210e.png) | ![SwissTopo_DTM_10m_res](https://user-images.githubusercontent.com/41050948/118092482-74d8d600-b3cc-11eb-86f4-0eef157b94a8.png) | ![SwissTopo_DTM_25m_res](https://user-images.githubusercontent.com/41050948/118092484-75716c80-b3cc-11eb-8385-9bb4df1e2ff8.png) | 
+| ![SwissTopo_DTM_zoom_0,5m_res](https://user-images.githubusercontent.com/41050948/118093933-655a8c80-b3ce-11eb-9ea3-f9bacf2dff48.png) | ![SwissTopo_DTM_zoom_5m_res](https://user-images.githubusercontent.com/41050948/118093928-64295f80-b3ce-11eb-8633-5e15268b393f.png) | ![SwissTopo_DTM_zoom_10m_res](https://user-images.githubusercontent.com/41050948/118093929-64c1f600-b3ce-11eb-95e3-f875bdf0a58c.png) | ![SwissTopo_DTM_zoom_25m_res](https://user-images.githubusercontent.com/41050948/118093931-655a8c80-b3ce-11eb-847d-a72991585ed4.png) | 
+| ~8,000,000 triangles | ~80,000 triangles  | ~19,600 triangles | ~3,000 triangles | 
+
 - Voxel model with larger voxel size
 
 [[https://user-images.githubusercontent.com/41050948/118051035-9e6c1000-b380-11eb-9a89-09152ef10846.png|height=400px]]
