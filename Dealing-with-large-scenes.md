@@ -45,6 +45,9 @@ DEMs are triangulated within HELIOS++ when building the scene. Thus, two triangl
 | ![SwissTopo_DTM_zoom_0,5m_res](https://user-images.githubusercontent.com/41050948/118093933-655a8c80-b3ce-11eb-9ea3-f9bacf2dff48.png) | ![SwissTopo_DTM_zoom_5m_res](https://user-images.githubusercontent.com/41050948/118093928-64295f80-b3ce-11eb-8633-5e15268b393f.png) | ![SwissTopo_DTM_zoom_10m_res](https://user-images.githubusercontent.com/41050948/118093929-64c1f600-b3ce-11eb-95e3-f875bdf0a58c.png) | ![SwissTopo_DTM_zoom_25m_res](https://user-images.githubusercontent.com/41050948/118093931-655a8c80-b3ce-11eb-847d-a72991585ed4.png) | 
 | ~8,000,000 triangles | ~80,000 triangles  | ~19,600 triangles | ~3,000 triangles | 
 
+DEM from: [swissALTI3D](https://www.swisstopo.admin.ch/en/geodata/height/alti3d.html), Open Government Data, [Federal Office of Topography swisstopo](https://www.swisstopo.admin.ch/en/home.html)
+
+
 - Voxel model with larger voxel size
 
 [[https://user-images.githubusercontent.com/41050948/118051035-9e6c1000-b380-11eb-9a89-09152ef10846.png|height=400px]]
