@@ -16,22 +16,19 @@ Consider using more simple geometries, e.g.:
 - Instead of a DTM/DEM in GeoTIFF format (regular grid cells), use adaptive TIN refinement (e.g. [Mandlburger et al. 2008](https://hess.copernicus.org/articles/13/1453/2009/))
 - If the terrain is not relevant of the extent of the scene is small, you may even use a simple ground plane.
 - Low-poly tree models instead of detailed tree mesh models with many complex leaves
-- Voxelised trees instead of detailed tree mesh models
-[add illustrations]
 
 Hint: When retrieving geometries from online sources, search for "low poly".
 
 ## Simplify your geometries
 
 Often, your OBJ object can be simplified, i.e., the amount of triangles can be reduced, without losing a lot of detail.
-- In Blender, this can be done with the [decimate modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html#:~:text=The%20Decimate%20modifier%20allows%20you,to%20correctly%20define%20the%20shape). A video guide can be found [here](https://www.youtube.com/watch?v=N4QY-1Vf6LM).
-- Other possible tools include:
+- In Blender, this can be done with the [decimate modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html#:~:text=The%20Decimate%20modifier%20allows%20you,to%20correctly%20define%20the%20shape). A video guide can be found [here](https://www.youtube.com/watch?v=N4QY-1Vf6LM). With [BlenderGIS](https://github.com/domlysz/BlenderGIS), also GeoTIFFs can be loaded into Blender, decimated and saved as an OBJ mesh. 
+- Other possible tools to simplify your geometry include:
     - [Meshlab](https://www.meshlab.net/) e.g. Simplification: Quadric Edge Collapse Decimation
     - [Simplygon](https://www.simplygon.com/)
     - [3d-geometry-simplify](https://libraries.io/npm/3d-geometry-simplify)
     - [Skimp](https://skimp4sketchup.com/) (not for free!)
     - and more
-- [add illustrations]
 
 ## Lower the resolution, where possible
 
@@ -57,4 +54,4 @@ a) res: 5 cm, 191,688 voxels          b) res: 25 cm, 6,385 voxels
 
 ## Workarounds
 
-- Tile your scenes and run the simulation in (overlapping - to avoid edge effects) tiles.
+- Tile your scene and then build the tiles and run the simulations on them separately. However, use overlapping tiles to avoid edge effects.
