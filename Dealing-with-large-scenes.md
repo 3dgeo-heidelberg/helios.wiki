@@ -22,7 +22,7 @@ Hint: When retrieving geometries from online sources, search for "low poly".
 ## Simplify your geometries
 
 Often, your OBJ object can be simplified, i.e., the amount of triangles can be reduced, without losing a lot of detail.
-- In Blender, this can be done with the [decimate modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html#:~:text=The%20Decimate%20modifier%20allows%20you,to%20correctly%20define%20the%20shape). A video guide can be found [here](https://www.youtube.com/watch?v=N4QY-1Vf6LM). With [BlenderGIS](https://github.com/domlysz/BlenderGIS), also GeoTIFFs can be loaded into Blender, decimated and saved as an OBJ mesh. 
+- In Blender, this can be done with the [decimate modifier](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html#:~:text=The%20Decimate%20modifier%20allows%20you,to%20correctly%20define%20the%20shape). A video guide can be found [here](https://www.youtube.com/watch?v=N4QY-1Vf6LM). With [BlenderGIS](https://github.com/domlysz/BlenderGIS), also GeoTIFFs can be loaded into Blender, decimated and saved as OBJ meshes. 
 - Other possible tools to simplify your geometry include:
     - [Meshlab](https://www.meshlab.net/) e.g. Simplification: Quadric Edge Collapse Decimation
     - [Simplygon](https://www.simplygon.com/)
