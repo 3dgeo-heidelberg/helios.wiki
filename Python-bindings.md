@@ -4,8 +4,6 @@ This page will give an introduction on using `HELIOS++` python bindings with `py
 * Launch one or multiple simulations from your python script
 * Read point measurements and process further in combination with other python modules
 
-Until full documentation is provided, check out the `pyhelios` demos in the `extra` directory.
-
 # Importing pyhelios
 
 For the precompiled distribution, `pyhelios.pyd` is located in the `run`-folder. To find and import the file in a python script, the run path has to be added to the python path.
