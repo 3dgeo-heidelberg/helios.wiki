@@ -49,6 +49,12 @@ BibTeX Entry:
 
  [Python bindings](Python-bindings)
 
+ [Python bindings II](Python-bindings-II)
+
+ [Dealing with large scenes](Dealing-with-large-scenes)
+
+ [Visualising the simulation](Visualising-the-simulation)
+
  [References](References)
 
  [Research using HELIOS or HELIOS++](Research-using-HELIOS)
