@@ -4,6 +4,7 @@
 
 The output point clouds and (optionally) the full waveform and the trajectory files are stored in  
 `[cwd]/output/Survey Playback/[name of survey as defined in survey.xml]/[time stamp of simulation start]/points/[number of scan position].[xyz|las]`
+
 e.g. `helios-plusplus/output/Survey Playback/TLS Arbaro/2016-09-28_15-17-52/points/leg000_points.xyz`
 
 ## ASCII point format
@@ -30,7 +31,7 @@ Finally, `gpsTime` relates the point to the trajectory, if it is exported. It re
 
 ## LAS point format
 
-With the parameter `--lasOutput`, point clouds can be written to [ASPRS LAS](https://www.asprs.org/divisions-committees/lidar-division/laser-las-file-format-exchange-activities) 1.0 format (Point Data Record Format 1; .las) instead of ASCII. `echo_width`, `fullwaveIndex` and `hitObjectId` are stored as extra bytes, the other fields in the respective fields of the LAS Format.
+With the parameter `--lasOutput`, point clouds can be written to [ASPRS LAS](https://www.asprs.org/divisions-committees/lidar-division/laser-las-file-format-exchange-activities) 1.4 format (Point Data Record Format 6; .las) instead of ASCII. `echo_width`, `fullwaveIndex` and `hitObjectId` are stored as extra bytes, the other fields in the respective fields of the LAS Format.
 
 The coordinates of the point cloud are shifted to the lower-left corner of the bounding box of the scene, and a scale is applied. By default, the scale is `0.0001` (corresponding to 1/10 mm resolution), but can be changed by using the `--lasScale` argument on the command line.
 
