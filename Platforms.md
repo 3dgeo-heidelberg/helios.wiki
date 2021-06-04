@@ -25,7 +25,22 @@ There are three types of platforms available.
 *  **groundvehicle**: This platform type performs different turns at the waypoints depending on the curve angles. For sharp turns with turn angles larger than 36°, the vehicle performs a two-point turn (1). For wide angle-turns, it performs a curved turn (2). 
 ![groundvehicle_trajectory](uploads/6a2761aec2a04c8078fc45204b4a58ae/groundvehicle_trajectory.png)
 *Figure: Trajectory output for a groundvehicle survey, coloured by GpsTime.*
-*  **multicopter**: This platform type simulates the behaviour of a multicopter by tilting into the movement direction and tilting backwards for slow-down. By default, the copter approaches the waypoint in a straight line, stops both movement and scanning, turns towards the next waypoint and then accelerates and starts scanning again (`stopAndTurn`). If the parameter `smoothTurn` is set to "true" instead, the copter turns smoothly at the waypoints while moving and scanning (so-called bank turns). Optionally, `yawAtDeparture` can be set explicitly if the copter is supposed to face in another direction than the next waypoint.
+
+**IMPORTANT NOTE**: There are several bugs with the multicopter platform, like legs not ending when using slowdownEnabled ([#22](https://github.com/3dgeo-heidelberg/helios/issues/22), [#37](https://github.com/3dgeo-heidelberg/helios/issues/37)) or the user-defined speed (`movePerSec_m`) not being used. We advise to use the `linearpath` platform instead. In the *platforms.xml*, this could look like that:
+
+```xml
+	<platform id="copter_linearpath" name="Quadrocopter UAV" type="linearpath">
+		<scannerMount x="0" y="0" z="0.2">
+			<rot axis="x" angle_deg="180" />
+			<rot axis="z" angle_deg="175" />
+		</scannerMount>
+	</platform>
+```
+
+This platform would be compatible with e.g., the `riegl_vux-1uav`. Using the rotations in the `scannerMount`, the copter pitch during forward movement is simulated.
+
+*  **multicopter**: 
+This platform type simulates the behaviour of a multicopter by tilting into the movement direction and tilting backwards for slow-down. By default, the copter approaches the waypoint in a straight line, stops both movement and scanning, turns towards the next waypoint and then accelerates and starts scanning again (`stopAndTurn`). If the parameter `smoothTurn` is set to "true" instead, the copter turns smoothly at the waypoints while moving and scanning (so-called bank turns). Optionally, `yawAtDeparture` can be set explicitly if the copter is supposed to face in another direction than the next waypoint.
 ![stopAndTurn_c](uploads/b0aea7b30870b38bdc73e9a20edc3c0e/stopAndTurn_c.png)  
 *Figure: Trajectory output for a multicopter survey in `stopAndTurn` mode, colored by the aircraft principal axis. The flight starts on the bottom right and ends at the top left.*  
 ![smoothTurn_c](uploads/c15bf931b854bbbaf5fdba268ba56180/smoothTurn_c.png)  
