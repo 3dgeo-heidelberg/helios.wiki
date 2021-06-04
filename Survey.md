@@ -53,7 +53,18 @@ For each scan position or waypoint, a `<leg>` is defined. Within this tag, platf
 
 Scanner settings for each leg are defined in the `<scannerSettings>`-tag. This includes the scanner activity, pulse frequency, scan angle, scan frequency, head rotation and trajectory output. They can also be loaded from a template, which is defined in the beginning of the `<document>` **before** the `<survey>`-tag. The settings are explained on the page [Scanner settings](Scanners#scanner-settings).
 
-The full survey file may look like this (`data/surveys/demo/als_hd_demo_tiff.xml`):
+**IMPORTANT NOTE**: There are several bugs with the multicopter platform, like legs not ending when using slowdownEnabled ([#22](https://github.com/3dgeo-heidelberg/helios/issues/22), [#37](https://github.com/3dgeo-heidelberg/helios/issues/37)) or the user-defined speed (`movePerSec_m`) not being used. We advise to use the `linearpath` platform instead. In the *platforms.xml*, this could look like that:
+
+```xml
+	<platform id="copter_linearpath" name="Quadrocopter UAV" type="linearpath">
+		<scannerMount x="0" y="0" z="0.2">
+			<rot axis="x" angle_deg="180" />
+			<rot axis="z" angle_deg="175" />
+		</scannerMount>
+	</platform>
+```
+
+This platform would be compatible with e.g., the `riegl_vux-1uav`. Using the rotations in the `scannerMount`, the copter pitch during forward movement is simulated.
 
 ## XML Tag and Parameter Summary
 
