@@ -30,6 +30,8 @@ Often, your OBJ object can be simplified, i.e., the amount of triangles can be r
     - [Skimp](https://skimp4sketchup.com/) (not for free!)
     - and more
 
+An investigation on a tree model showed that for certain use cases (here: flight plan validation), a reduction by a factor of 100 in the number of primitives and also in the file size has negilible impact on the resulting point distribution. Read more here: [tree-model-study.pdf](tree-model-study.pdf)
+
 ## Lower the resolution, where possible
 
 - Digital elevation models (DEMs; in GeoTIFF format) with larger grid size
