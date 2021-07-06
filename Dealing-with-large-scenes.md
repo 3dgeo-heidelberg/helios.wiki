@@ -30,7 +30,8 @@ Often, your OBJ object can be simplified, i.e., the amount of triangles can be r
     - [Skimp](https://skimp4sketchup.com/) (not for free!)
     - and more
 
-An investigation on a tree model showed that for certain use cases (here: flight plan validation), a reduction by a factor of 100 in the number of primitives and also in the file size has negligible impact on the resulting point distribution. Read more here: [tree-model-study.pdf](uploads/tree-model-study.pdf)
+An investigation on a tree model showed that for certain use cases (here: flight plan validation), a reduction by a factor of 100 in the number of primitives and also in the file size has negligible impact on the resulting point distribution. A comparison of three tree models (6 Mio. triangles, 4 Mio. triangles, 50,000 triangles) is shown below. Read more here: [tree-model-study.pdf](uploads/tree-model-study.pdf)
+![scion_trees](uploads/scion_trees.png)
 
 ## Lower the resolution, where possible
 
