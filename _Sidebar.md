@@ -16,9 +16,9 @@
 
  [Error sources and randomness control](Error-sources-and-randomness-control)
 
- [Python bindings](Python-bindings)
+ [Python bindings: Getting started](Python-bindings-🐍-Getting-started)
 
- [Python bindings II](Python-bindings-II)
+ [Python bindings: Scene manipulation](Python-bindings-🐍-Scene-manipulation)
 
  [Dealing with large scenes](Dealing-with-large-scenes)
 
