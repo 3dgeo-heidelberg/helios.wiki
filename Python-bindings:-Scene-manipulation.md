@@ -1,3 +1,5 @@
+If you are just getting started with `pyhelios`, we recommend to read the [pyhelios: Getting-Started](python-bindings:-getting-started) page first. In the following, we will explain how to manipulate [Scene](Scene) objects using the `Python` bindings.
+
 # Transformations
 
 With `pyhelios`, we can add coordinate transformation filters to the entire scene or to individual sceneparts. They have to be applied after building a simulation (with `pyhelios.Simulation()` and before loading a survey (with `sim.loadSurvey()`).
