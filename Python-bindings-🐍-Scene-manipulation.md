@@ -1,4 +1,4 @@
-If you are just getting started with `pyhelios`, we recommend to read the [pyhelios: Getting-Started](python-bindings:-getting-started) page first. In the following, we will explain how to manipulate [Scene](Scene) objects using the `Python` bindings.
+If you are just getting started with `pyhelios`, we recommend to read the [pyhelios: Getting-Started](Python-bindings-🐍-getting-started) page first. In the following, we will explain how to manipulate [Scene](Scene) objects using the `Python` bindings.
 
 # Transformations
 
