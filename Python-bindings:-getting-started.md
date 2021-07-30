@@ -193,3 +193,9 @@ Hint: If the `hitObjectId` should be included in the measurements array and nume
 ```python
 int(meas.hitObjectId)
 ```
+
+
+# Next steps
+
+To allow you to dive more into scene manipulation with `pyhelios`, we have compiled some information on a [separate page](python-bindings-scene-manipulation).
+
