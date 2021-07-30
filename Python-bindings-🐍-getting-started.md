@@ -197,5 +197,5 @@ int(meas.hitObjectId)
 
 # Next steps
 
-To allow you to dive more into scene manipulation with `pyhelios`, we have compiled some information on a [separate page](python-bindings:-scene-manipulation).
+To allow you to dive more into scene manipulation with `pyhelios`, we have compiled some information on a [separate page](Python-bindings-🐍-Scene-manipulation).
 
