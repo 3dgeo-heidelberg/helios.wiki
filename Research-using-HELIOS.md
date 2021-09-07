@@ -1,6 +1,6 @@
 Lecigne, B., Delagrange, S. &amp; Taugourdeau, O. (2021): Annual Shoot Segmentation and Physiological Age Classification from TLS Data in Trees with Acrotonic Growth. In: Forests 12(4). DOI: [10.3390/f12040391](https://doi.org/10.3390/f12040391).
 
-Noichel, F., Braun, A. &amp; Borrmann, A. (2021): BIM-to-Scan" for Scan-to-BIM: Generating Realistic Synthetic Ground Truth Point Clouds based on Industrial 3D Models</a>. 2021 European Conference on Computing in Construction, 27-28 July 2021, pp. 1-9. DOI: [10.35490/EC3.2021.166] (http://www.doi.org/10.35490/EC3.2021.166). Link to conference video: https://www.youtube.com/watch?v=X51HKfzFlQI&t=2s
+Noichel, F., Braun, A. &amp; Borrmann, A. (2021): BIM-to-Scan" for Scan-to-BIM: Generating Realistic Synthetic Ground Truth Point Clouds based on Industrial 3D Models</a>. 2021 European Conference on Computing in Construction, 27-28 July 2021, pp. 1-9. DOI: [10.35490/EC3.2021.166] (https://doi.org/10.35490/EC3.2021.166). [Link to conference video] (https://www.youtube.com/watch?v=X51HKfzFlQI&t=2s).
 
 Reitmann, S., Neumann, L. & Jung, B. (2021): BLAINDER - A Blender AI Add-On for Generation of Semantically Labeled Depth-Sensing Data. In: Sensors 21(6), 2144. DOI: [10.3390/s21062144](https://doi.org/10.3390/s21062144).
 
