@@ -265,9 +265,9 @@ Fixed mode is activated by passing the value `fixed` to `intersectionMode`:
 
 The python script [extra/voxelizer_write_vox.py](https://gitlab.gistools.geog.uni-heidelberg.de/giscience/3DGeo/helios-plusplus/-/blob/master/extra/voxelizer_write_vox.py) can be used to generate a simple .vox file which can be used for this mode. It voxelizes a point cloud with a given resolution and writes it into the `HELIOS++`-readable voxel file format.
 
-### Material definitions for voxels
+### Material definitions for voxels and GeoTIFFs
 
-How to define materials for voxels is explained in the [Material files](Scene#material-files) section.
+How to define materials for non-OBJ sceneparts is explained in the [Material files](Scene#material-files) section.
 
 ## Coordinate Transformations
 
