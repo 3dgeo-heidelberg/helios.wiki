@@ -280,13 +280,31 @@ Rotations and scaling are always about the origin, i.e. (0,0,0), of the **object
 
 ### Translate
 
-This filter applies a translation to the geometry which is given in the form of a 3D vector, separated by semicolons. The following tag shifts the geometry in x-direction by 5 m and in y-direction by -12.5 m.
+This filter applies a translation to the geometry which is given in the form of a 3D vector, separated by semicolons. The following tag shifts the geometry in x-direction by 5 units and in y-direction by -12.5 units.
 
 ```xml
 <filter type="translate">  
     <param type="vec3" key="offset" value="5.0;-12.5;0" />  
 </filter>
 ```
+
+In many cases, objects should be placed on the ground. HELIOS++ can perform this translation automatically with the `onGround`-parameter.
+
+```xml
+<filter type="translate">
+    <param type="integer" key="onGround" value="-1" />
+    <param type="vec3" key="offset" value="-120;225;0" />  
+</filter>
+```
+
+For this parameter to work, an object in the scene has to be labelled as ground in a corresponding material file by inserting the following line:
+`helios_isGround true` (see [Materials / Intensity Modelling](https://github.com/3dgeo-heidelberg/helios/wiki/Scene#materials--intensity-modelling)).
+The `onGround` parameter can take on the following values:
+- `0`: No usage.
+- `-1`: Find optimal ground translation.
+- `1`: Find quick ground translation.
+- `>1`: Specify a given depth for the search process.
+
 ### Rotate
 
 This filter applies a rotation to the geometry scenepart, using the axis-angle representation. The following example performs a rotation of 90° around the x-axis or unit vector (1,0,0).
@@ -361,7 +379,7 @@ There are three `HELIOS`-specific parameters, that can be added to material file
 * `helios_reflectance`: This parameter specifies the reflectance of the target surface using values in the range of [0, 100], e.g. `helios_reflectance 70.8`. (default: 50.0)
 * `helios_spectra`: Instead of setting reflectance values of the materials by hand, they can be retrieved from the [ECOSTRESS](https://speclib.jpl.nasa.gov/) spectral library (formally ASTER spectral library).  For each material, this library provides a file specifying its reflectance for different wavelengths in range [0, 100]. HELIOS includes a small set of these spectra in the *assets/spectra folder*, such as asphalt, grass, wood or gray and red shingles. More spectra can be downloaded from [NASA's JPL](https://speclib.jpl.nasa.gov/download). The spectra files contained in *assets/spectra* can be referenced by their name, e.g. `helios_spectra grass`. Now HELIOS++ will select the appropriate reflectance for the material given the wavelength of the laser. If the selected wavelength is not specified in the library (as they are discrete values) the reflectance will be interpolated. If no spectra is specified in the .mtl, the reflectance will be set to 50 by default and a warning will be displayed.
 * `helios_classification`: This parameter can be used to assign a classification to different sceneparts according the ASPRS Standard (see [LAS Specification](https://www.asprs.org/a/society/committees/standards/LAS_1_4_r13.pdf) p. 11), e.g. `helios_classification 2` for the ground. This classification will appear as an attribute of the respective simulated point reflected from that scenepart. (default: 0)
-* `helios_isGround`: Boolean parameter, which can have either values "false"/"0" or "true"/"1". If set to "true", geometries with this material are considered ground. This information is used e.g. for the `<leg>` platform parameter `onGround` provided in the survey XML. (default: "true") 
+* `helios_isGround`: Boolean parameter, which can have either values "false"/"0" or "true"/"1". If set to "true", geometries with this material are considered ground. This information is used for the `onGround` parameters, which can be used to translate sceneparts and platforms. (default: "true") 
 
 ## XML Tag and Parameter Summary
 
@@ -409,6 +427,7 @@ There are three `HELIOS`-specific parameters, that can be added to material file
 | `key="randomMaterials"` | no randomized materials, <br>use "default" material (xyzloader) or "wood" (detailedVoxels)* | specific to xyzloader and detailedVoxels, <br>e.g. `<param type="integer" key="randomMaterials" value="5" />` |
 | `key="randomRange"` | `value="1.0"` if randomized materials requested, <br>else no randomized materials, use "default" material (xyzloader) or "wood" (detailedVoxels)* | specific to xyzloader and detailedVoxels, <br>`<param type="double" key="randomRange" value="0.1" />` |
 | `key="offset"` | `value="0;0;0"`(no translation) | specific to the translate filter, <br>e.g. `<param type="vec3" key="offset" value="5.0;-12.5;0" />` |
+| `key="onGround"` | `value="0"`(no translation) | specific to the translate filter, <br>0 = no translation, -1 = find optimal ground translation, 1 = find quick translation, >1 = specify a given depth for the search process <br>e.g. `<param type="integer" key="onGround" value="-1" />` |
 | `key="scale"` | `value="1"` (no scaling) | specific to the scale filter, <br>e.g. `<param type="double" key="scale" value="0.5" />` |
 | `key="rotation"` | `rotations="global"` | specific to the rotate filter, <br>i.e. `<param key="rotation" type="rotation" rotations="global">`<br>possible values for `rotations`: "global", "local"<br>enclosed is one or multiple `<rot [...]>` tag |
 
