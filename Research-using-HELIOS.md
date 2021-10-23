@@ -7,6 +7,8 @@ Noichel, F., Braun, A. &amp; Borrmann, A. (2021): BIM-to-Scan" for Scan-to-BIM: 
 
 Reitmann, S., Neumann, L. & Jung, B. (2021): BLAINDER - A Blender AI Add-On for Generation of Semantically Labeled Depth-Sensing Data. In: Sensors 21(6), 2144. DOI: [10.3390/s21062144](https://doi.org/10.3390/s21062144).
 
+Wu, B., Zheng, G., Chen, Y. & Yu, D. (2021): Assessing inclination angles of tree branches from terrestrial laser scan data using a skeleton extraction method. In: International Journal of Applied Earth Observation and Geoinformation 104. DOI: [10.1016/j.jag.2021.102589](https://doi.org/10.1016/j.jag.2021.102589). 
+
 Li, L., Mu, X., Soma, M., Wan, P., Qi, J., Hu, R., Zhang, W., Tong, Y. & Yan, G. (2020): An Iterative-Mode Scan Design of Terrestrial Laser Scanning in Forests for Minimizing Occlusion Effects. In: IEEE Transactions on Geoscience and Remote Sensing. DOI: [10.1109/TGRS.2020.3018643](https://doi.org/10.1109/TGRS.2020.3018643).  
 
 Park, M., Baek, Y., Dinare, M., Lee, D., Park, K.-H., Ahn, J., Kim, D., Medina, J., Choi, W.-J., Kim, S., Zhou, C., Heo, J. & Lee, K. (2020): Hetero-integration enables fast switching time-of-flight sensors for light detection and ranging. In: Sci Rep 10, 2764 (2020), pp. 1-8. DOI: [10.1038/s41598-020-59677-x](https://doi.org/10.1038/s41598-020-59677-x).
