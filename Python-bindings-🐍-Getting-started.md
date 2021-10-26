@@ -46,7 +46,8 @@ sim = pyhelios.Simulation(
     'assets/',                     # assetsPath
     'output/',                     # outputPath
     0,          # Num Threads - 0 by default
-    True,       # LAS output - False by default
+    True,       # LAS v1.4 output - False by default
+    False,      # LAS v1.0 output - False by default
     False,      # ZIP output - False by default
     )
 ```
