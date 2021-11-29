@@ -400,7 +400,7 @@ There are three `HELIOS`-specific parameters, that can be added to material file
 
 | Attribute | Default value | Comment |
 | ------ | ------ | ------ |
-| `type` | - | **REQUIRED**, possible values: <br> "objloader", "xzloader", "detailedVoxels", "geotiffloader" (geometry loaders; only one per `<part>`),<br> "translate", "rotate", "scale" (coordinate transformations) |
+| `type` | - | **REQUIRED**, possible values: <br> "objloader", "xyzloader", "detailedVoxels", "geotiffloader" (geometry loaders; only one per `<part>`),<br> "translate", "rotate", "scale" (coordinate transformations) |
 
 ### `<param [...]>` tags within `<filter>` tag
 
