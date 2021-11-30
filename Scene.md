@@ -410,15 +410,11 @@ There are three `HELIOS`-specific parameters, that can be added to material file
 | `key="efilepath"` |  | specific to the geometry loaders, <br>e.g. `<param type="string" key="efilepath" value="path/to/geometries" />`<br>works with any regular expressions supported by boost |
 | `key="separator"` | `value=" "` | specific to xyzloader, <br>e.g. `<param type="string" key="separator" value="," />` |
 | `key="voxelSize"` | `value="1"` | specific to xyzloader, <br>e.g. `<param type="double" key="voxelSize" value="0.5" />` |
-| `key="maxColorValue"` | `value="255"` | specific to xyzloader, <br>e.g. <param `type="int" key="maxColorValue" value="255" />` |
 | `key="estimateNormals"` | `value="0"` if file contains normals, `value="1"` otherwise | specific to xyzloader, <br>e.g. `<param type="int" key="estimateNormals" value="1" />` <br>0 = do not estimate normals, 1 = regular mode, 2 = batch mode for large point clouds |
 | `key="defaultNormal"` | none (assignDefaultNormal=false) | specific to xyzloader, <br>e.g. `<param type="boolean" key="snapNeighborNormal" value="true" />` |
-| `key="normalXIndex"` | `value="6"` | specific to xyzloader, <br>e.g. `<param type="int" key="normalXIndex" value="3" />` |
-| `key="normalYIndex"` | `value="7"` | specific to xyzloader, <br>e.g. `<param type="int" key="normalYIndex" value="4" />` |
-| `key="normalZIndex"` | `value="8"` | specific to xyzloader, <br>e.g. `<param type="int" key="normalZIndex" value="5" />` |
-| `key="rgbRIndex"` | `value="3"` | specific to xyzloader, <br>e.g. `<param type="int" key="rgbRIndex" value="6" />` |
-| `key="rgbGIndex"` | `value="4"` | specific to xyzloader, <br>e.g. `<param type="int" key="rgbRIndex" value="7" />` |
-| `key="rgbBIndex"` | `value="5"` | specific to xyzloader, <br>e.g. `<param type="int" key="rgbRIndex" value="8" />` |
+| `key="normalXIndex"` | `value="3"` | specific to xyzloader, <br>e.g. `<param type="int" key="normalXIndex" value="3" />` |
+| `key="normalYIndex"` | `value="4"` | specific to xyzloader, <br>e.g. `<param type="int" key="normalYIndex" value="4" />` |
+| `key="normalZIndex"` | `value="5"` | specific to xyzloader, <br>e.g. `<param type="int" key="normalZIndex" value="5" />` |
 | `key="intersectionMode"` | `value="transmittive"` | specific to detailedVoxels, <br>e.g. `<param type="string" key="intersectionMode" value="scaled" />` <br>possible values: "transmittive", "scaled", "fixed" |
 | `key="intersectionArgument"` | `value="0.5"` | specific to detailedVoxels scaled mode, <br>e.g. `<param type="double" key="intersectionArgument" value="0.3334" />`<br>used to modify the scaling factor alpha |
 | `key="randomShift"` | `value="false"`  | specific to detailedVoxels scaled mode, <br>e.g. `<param type="boolean" key="randomShift" value="true" />` |
