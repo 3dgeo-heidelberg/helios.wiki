@@ -388,7 +388,7 @@ There are three `HELIOS`-specific parameters, that can be added to material file
 | Attribute | Default value | Comment |
 | ------ | ------ | ------ |
 | `id` | - | **REQUIRED** |
-| `name` | - | **REQUIRED** |
+| `name` | - |  |
 
 ### `<part>` tag within `<scene>` tag
 
@@ -406,7 +406,7 @@ There are three `HELIOS`-specific parameters, that can be added to material file
 
 | Attribute | Default value | Comment |
 | ------ | ------ | ------ |
-| `key="filepath"` |  | **REQUIRED**, specific to the geometry loaders, <br>e.g. `<param type="string" key="filepath" value="path/to/geometry" />` |
+| `key="filepath"` |  | specific to the geometry loaders, in this case **REQUIRED**, <br>e.g., `<param type="string" key="filepath" value="path/to/geometry" />` |
 | `key="efilepath"` |  | specific to the geometry loaders, <br>e.g. `<param type="string" key="efilepath" value="path/to/geometries" />`<br>works with any regular expressions supported by boost |
 | `key="separator"` | `value=" "` | specific to xyzloader, <br>e.g. `<param type="string" key="separator" value="," />` |
 | `key="voxelSize"` | `value="1"` | specific to xyzloader, <br>e.g. `<param type="double" key="voxelSize" value="0.5" />` |
