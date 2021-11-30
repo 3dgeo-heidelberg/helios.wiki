@@ -118,15 +118,15 @@ The `separator` parameter defines the separator used in the ASCII file, e.g. spa
 ```
 `HELIOS++` expects the columns in the ASCII file to have the following format: 
 
-X Y Z R G B Nx Ny Nz
+X Y Z Nx Ny Nz
 
 Only X, Y and Z are mandatory.
 For files with different format, column indices can be given explicitly:
 
 ```xml
-<param type="int" key="normalXIndex" value="3" />
-<param type="int" key="normalYIndex" value="4" />
-<param type="int" key="normalZIndex" value="5" />
+<param type="int" key="normalXIndex" value="6" />
+<param type="int" key="normalYIndex" value="7" />
+<param type="int" key="normalZIndex" value="8" />
 ```
 
 The desired side length of a voxel is specified with `voxelSize`.
@@ -134,12 +134,6 @@ The desired side length of a voxel is specified with `voxelSize`.
 <param type="double" key="voxelSize" value="0.2" />
 ```
 **Note**: If using a scale filter in combination with the xyzloader, voxelSize corresponds to the voxelSize **before** scaling. 
-
-If the point cloud contains RGB information, the voxel will be assigned the average color value of all points within the voxel.
-The intensity of the colors are expected as integers between 0 and 255. If a value other than 255 should be used, this can be controlled by the `maxColorValue` parameter.
-```xml
-<param type="double" key="maxColorValue" value="255" />
-```
 
 To obtain ray incidence angles for voxels for the calculation of return intensity, different options are provided by `HELIOS++`:
 
