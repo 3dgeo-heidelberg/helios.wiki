@@ -1,18 +1,8 @@
-# Version 1.0.3
-
-- Rotations for the Muliticopter turn mode `smoothTurn=True` updated and corrected
-- `efilepath` argument can now be used when loading XYZ point clouds (wildcard support)
-- pyhelios simulation copies will now keep the `zipOutput` flag
-- more settings are now available from pyhelios (`trajectoryTimeInterval`, `verticalAngleMin/Max?`)
-- pyhelios now allows loading of GeoTIFFs
-- `pyhelios_script.py` has been improved and can now handle GeoTIFFs
-
-
 # Version 1.0.0
 `HELIOS++`version 1.0 is the major release of the Heidelberg LiDAR Operations Simulator in C++ with Python Bindings, ported from the original Java implementation. The original implementation is still available [here](https://github.com/GIScience/helios).
 A guide to update existent surveys (XML files) for simulations in `HELIOS++` is given at the [bottom of this page](#conversion-between-helios-and-helios-xml-files).
 New features and improvements are listed below, detailed explanations on all functionalities can be found in the [Wiki documentation](index).
-List of fixed bugs is without claim to completeness. Use of `HELIOS++`is recommended for all future simulations. The Java implementation is considered deprecated.
+List of fixed bugs is without claim to completeness. Use of `HELIOS++` is recommended for all future simulations. The Java implementation is considered deprecated. **All changes in `HELIOS++` versions > 1.0.0 are documented under [releases](https://github.com/3dgeo-heidelberg/helios/releases)**.
 
 ## New features
 
