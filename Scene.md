@@ -402,6 +402,7 @@ There are three `HELIOS`-specific parameters, that can be added to material file
 | ------ | ------ | ------ |
 | `key="filepath"` |  | specific to the geometry loaders, in this case **REQUIRED**, <br>e.g., `<param type="string" key="filepath" value="path/to/geometry" />` |
 | `key="efilepath"` |  | specific to the geometry loaders, <br>e.g. `<param type="string" key="efilepath" value="path/to/geometries" />`<br>works with any regular expressions supported by boost |
+| `up="axis"` | z | specific to the `objloader`, defines vertical axis. Must be either "z" (default) or "y" (sometimes required when exporting software uses the vertical axis as secondary, e.g., with blender) |
 | `key="separator"` | `value=" "` | specific to xyzloader, <br>e.g. `<param type="string" key="separator" value="," />` |
 | `key="voxelSize"` | `value="1"` | specific to xyzloader, <br>e.g. `<param type="double" key="voxelSize" value="0.5" />` |
 | `key="estimateNormals"` | `value="0"` if file contains normals, `value="1"` otherwise | specific to xyzloader, <br>e.g. `<param type="int" key="estimateNormals" value="1" />` <br>0 = do not estimate normals, 1 = regular mode, 2 = batch mode for large point clouds |
