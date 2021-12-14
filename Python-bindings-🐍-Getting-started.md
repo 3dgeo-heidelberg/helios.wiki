@@ -54,12 +54,12 @@ sim = pyhelios.Simulation(
 
 There are two flags to configure how the output is received. To start surveys from a python script, but then perform further analysis separately on the resulting XYZ or LAS files, we might set `sim.finalOutput = False` and `sim.exportToFile = True`. To directly process the output in the python file but not additionally export it to `output\Survey Playback`, we might set `sim.finalOutput = True` and `sim.exportToFile = False`
 
-By default, both flags are set tu `True`.
+By default, both flags are set to `True`.
 ```python
 # Enable final output from the python script
 sim.finalOutput = True    # True by default
 # Enable export to file
-sim.exportToFile = True   # True by default
+sim.exportToFile = False   # True by default
 ```
 
 Set the simulation frequency. With a frequency of 0 (default), pausing and callbacks are not possible.
