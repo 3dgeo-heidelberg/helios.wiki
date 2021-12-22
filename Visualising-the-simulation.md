@@ -1,8 +1,6 @@
 # Visualisation with `helios.py`
 
-`Helios++` laser scanning simulations can be visualised with the python script located at `pyhelios_demo/helios.py` using the python bindings. 
-
-Copy `helios.py` `pyhelios_argparser.py` and `pyh_obj.py` from the `pyhelios_demo`-folder to your helios root directory to run. 
+`HELIOS++` laser scanning simulations can be visualised with the python script located at `run/helios.py` using the python bindings. 
 
 The script takes the same arguments as the `HELIOS++` command line call ([Optional arguments](First-steps#optional-arguments)).
 
@@ -17,7 +15,7 @@ run\helios data\surveys\toyblocks\als_toyblocks.xml --lasOutput
 **Python**:
 
 ```console
-python helios.py data\surveys\toyblocks\als_toyblocks.xml --lasOutput
+python run\helios.py data\surveys\toyblocks\als_toyblocks.xml --lasOutput
 ```
 
 ## Results
@@ -29,6 +27,12 @@ Upon running the script, a new window opens, which shows the trajectory and the 
 Once the simulation is completed, the window remains open and interactive, allowing the user to take a closer look at the results.
 
 The visualization can be disabled, leaving only the pyhelios simulation itself, using the flag `-o3d`.
+
+## Note
+`helios.py` requires some additional packages, as you will notice from `ImportError`s when starting the script for the first time. We provide a [Anaconda/Miniconda](https://docs.conda.io/en/latest/miniconda.html) environment file in the root directory (`conda-environment.yml`) to facilitate easy setup. In the Anaconda Command Prompt, navigate to the folder and run:
+`conda env create -f conda-environment.yml -n pyhelios-environment`
+to create the environment (here called `pyhelios-environment`) and then
+`conda activate pyhelios-environment` to get started.
 
 
 
