@@ -30,9 +30,14 @@ The visualization can be disabled, leaving only the pyhelios simulation itself, 
 
 ## Note
 `helios.py` requires some additional packages, as you will notice from `ImportError`s when starting the script for the first time. We provide a [Anaconda/Miniconda](https://docs.conda.io/en/latest/miniconda.html) environment file in the root directory (`conda-environment.yml`) to facilitate easy setup. In the Anaconda Command Prompt, navigate to the folder and run:
+
 `conda env create -f conda-environment.yml -n pyhelios-environment`
+
 to create the environment (here called `pyhelios-environment`) and then
-`conda activate pyhelios-environment` to get started.
+
+`conda activate pyhelios-environment`
+
+to start.
 
 
 
