@@ -6,17 +6,11 @@ This page will give an introduction on using `HELIOS++` python bindings with `py
 
 # Importing pyhelios
 
-For the precompiled distribution, `pyhelios.pyd` is located in the `run`-folder. To find and import the file in a python script, the run path has to be added to the python path.
+The package `pyhelios` is contained in the distribution root folder. It consists of different python scripts and the python-helios bindings. These bindings are actually present in the `run`-folder as `_pyhelios.pyd`/`[.so]`, but are imported when you import `pyhelios`. The python scripts contain functions to create and work with simulations (e.g., `SimulationBuilder`) and a `util` subpackage, where tools for scene generation and flight planning are found.
+
+Before importing, make sure that the HELIOS++ root directory is either *the current working folder* or *added to the PATH environment variable*, e.g. using `set PATH=%PATH%;C:\path\to\helios-plusplus-win` (on Windows). Then you can run:
 
 ```python
-# adapt the following paths if necessary
-helios_path = '../helios-plusplus-win'
-helios_run_path = 'run/'
-
-# Add paths to helios root directory and run directory to python path
-sys.path.append(helios_path)
-sys.path.append(helios_run_path)
-
 # PyHelios import
 import pyhelios
 ```
@@ -39,48 +33,30 @@ pyhelios.setDefaultRandomnessGeneratorSeed("123")
 print(pyhelios.getVersion())
 ```
 
+To create a simulation object, we suggest to use the SimulationBuilder, as it includes setting default parameters and type checking:
 ```python
 # Build simulation parameters
-sim = pyhelios.Simulation(
-    'data/surveys/' + survey_path, # surveyPath
-    'assets/',                     # assetsPath
-    'output/',                     # outputPath
-    0,          # Num Threads - 0 by default
-    True,       # LAS v1.4 output - False by default
-    False,      # LAS v1.0 output - False by default
-    False,      # ZIP output - False by default
+simBuilder = pyhelios.SimulationBuilder(
+        'pyhelios-data/scenes/plane_survey.xml',
+        'pyhelios-assets/',
+        'pyhelios-output/'
     )
+simBuilder.setNumThreads(0)
+simBuilder.setLasOutput(False)
+simBuilder.setZipOutput(True)
+simBuilder.setSimFrequency(0)       # Run without callback
+simBuilder.setFinalOutput(True)     # Return output at join
+simBuilder.setExportToFile(False)   # Disable export pointcloud to file
 ```
 
-There are two flags to configure how the output is received. To start surveys from a python script, but then perform further analysis separately on the resulting XYZ or LAS files, we might set `sim.finalOutput = False` and `sim.exportToFile = True`. To directly process the output in the python file but not additionally export it to `output\Survey Playback`, we might set `sim.finalOutput = True` and `sim.exportToFile = False`
+There are two flags to configure how the output is received. To start surveys from a python script, but then perform further analysis separately on the resulting XYZ or LAS files, we might set `simBuilder.setFinalOutput(False)` and `simBuilder.setExportToFile(True)`. To directly process the output in the python file but not additionally export it to `output\Survey Playback`, we might set `simBuilder.setFinalOutput(True)` and `simBuilder.setExportToFile(False)`. By default, both flags are set to `True`. 
 
-By default, both flags are set to `True`.
+You can also the simulation frequency. With a frequency of 0 (default, and shown above), pausing and callbacks are not possible.
+
+After setting all of the required options, create the `Simulation` object:
 ```python
-# Enable final output from the python script
-sim.finalOutput = True    # True by default
-# Enable export to file
-sim.exportToFile = False   # True by default
+sim = simBuilder.build()
 ```
-
-Set the simulation frequency. With a frequency of 0 (default), pausing and callbacks are not possible.
-
-```python
-sim.simFrequency = 100    # 0 by default
-```
-
-Load the survey:
-
-```python
-sim.loadSurvey(
-        True,       # Leg Noise Disabled FLAG      - False by default
-        True,       # Rebuild Scene FLAG           - False by default
-        False,      # Write Waveform FLAG          - False by default
-        False,      # Calc Echowidth FLAG          - False by default
-        False,      # Full Wave Noise FLAG         - False by default
-        True        # Platform Noise Disabled FLAG - True by default
-    )
-```
-
 # Starting and pausing and simulation status
 
 A built simulation is started with
@@ -167,15 +143,14 @@ print('Trajectory end point : ({x}, {y}, {z})'.format(
     x=end_point.x, y=end_point.y, z=end_point.z))
 ```
 
-The package `pyheliostools` contains additional tools for output handling (`pyheliostools/output_handling.py`). These allow to convert the trajectory and point outputs to lists or numpy arrays. If not executing python from the helios root directory, the path to the helios root directory has to be added to the python path, so the package is found.
+The package `pyhelios` contains additional tools for output handling (`pyhelios/output_handling.py`). These allow to convert the trajectory and point outputs to lists or numpy arrays. If not executing python from the helios root directory, the path to the helios root directory has to be added to the python path, so the package is found.
 
 ```python
-import pyheliostools as pht
 import numpy
 
 output = sim.join()
-measurements_list, trajectory_list = pht.outputToList(output)
-measurements_array, trajectory_array = pht.outputToNumpy(output)
+measurements_list, trajectory_list = pyhelios.outputToList(output)
+measurements_array, trajectory_array = pyhelios.outputToNumpy(output)
 ```
 
 Columns of the measurements list/array:
