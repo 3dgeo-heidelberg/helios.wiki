@@ -239,13 +239,6 @@ We can also use a for-loop to create new legs.
 Here an example, where we initiate a simulation with a survey with no legs and then create the legs in the python file.
 
 ```python
-helios_path = '../helios-plusplus-win'
-helios_run_path = 'run/'
-
-# Add paths to helios root directory and run directory to python path
-sys.path.append(helios_path)
-sys.path.append(helios_run_path)
-
 # pyhelios import
 import pyhelios
 
@@ -262,6 +255,10 @@ survey = """
 
 with open(os.path.join(helios_path, default_survey_path), "w") as f:
     f.write(survey)
+
+## this is an alternative, direct way to create a simulation object
+## while the result is the same, this approach is discouraged because
+## no type checking is done, and default values cannot easily be set
 
 sim = pyhelios.Simulation(
     default_survey_path,
