@@ -65,7 +65,7 @@ The `addScaleFilter` function takes two arguments: The scaling factor and the sc
 ```python
 s = 5    # scale by factor 5
 sp_id = "1" # First element in the scene XML file or the element, for which <part id="1"> was explicitly defined
-simBuilder.addScaleFilter(a, sp_id) 
+simBuilder.addScaleFilter(s, sp_id) 
 ```
 
 After this, we can build the survey: 
