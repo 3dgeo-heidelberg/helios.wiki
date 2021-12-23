@@ -218,10 +218,7 @@ When loading a survey, a shift is applied to the scene and to each leg. We can o
 ```python
 scene = simB.sim.getScene()
 shift = scene.getShift()
-print('Shift = {x},{y},{z}'
-          .format(x=shift.x, 
-                  y=shift.y, 
-                  z=shift.z))
+print(f'Shift = {shift.x},{shift.y},{shift.z}')
 ```
 Example output for `data/toyblocks/als_toyblocks.xml`:
 ```console
@@ -232,12 +229,11 @@ Using a for-loop, we can get all leg positions. Note that we add the `shift` to 
 ```python
 for i in range(simB.sim.getNumLegs()):
     leg = simB.sim.getLeg(i)
-    print('Leg {n}\tposition = {x},{y},{z}\tactive = {active}'
-          .format(n = i,
-                  x=leg.getPlatformSettings().x+shift.x, 
-                  y=leg.getPlatformSettings().y+shift.y, 
-                  z=leg.getPlatformSettings().z+shift.z,
-                  active=leg.getScannerSettings().active))
+    print(f'Leg {i}\tposition = '
+          f'{leg.getPlatformSettings().x+shift.x},'
+          f'{leg.getPlatformSettings().y+shift.y},'
+          f'{leg.getPlatformSettings().z+shift.z}\t'
+          f'active = {leg.getScannerSettings().active}')
 ```
 Example output for `data/toyblocks/als_toyblocks.xml`:
 ```console
@@ -318,8 +314,7 @@ aabb = scene.getAABB()    # get the axis aligned bounding box
 # print AABB coordinates
 minpos = aabb.getMinVertex().getPosition()
 maxpos = aabb.getMaxVertex().getPosition()
-print('minpos = ({xmin}, {ymin}, {zmin}), maxpos = ({xmax}, {ymax}, {zmax})'
-          .format(xmin=minpos.x, ymin=minpos.y, zmin=minpos.z, xmax=maxpos.x, ymax=maxpos.y, zmax=maxpos.z))
+print(f'minpos = ({minpos.x}, {minpos.y}, {minpos.y}), maxpos = ({maxpos.x}, {maxpos.y}, {maxpos.z})')
 ```
 
 We can also create new triangles and detailed voxels 
@@ -337,25 +332,20 @@ scene = simB.sim.getScene()
 prim0 = scene.getPrimitive(0) # get first primitive
 # we can then access the centroid, the axis aligned bounding box (AABB), the material and more
 centr0 = prim0.getCentroid() # coordinates can then be accessed as centr0.x, centr0.y, centr0z
-print('prim0 centroid = ({x}, {y}, {z})\n'
-          .format(x=centr0.x-shift.x, y=centr0.y-shift.y, z=centr0.z-shift.z))
+print(f'prim0 centroid = ({centr0.x-shift.x}, {centr0.y-shift.y}, {centr0.z-shift.z})\n')
 prim0_aabb = prim0.getAABB()
 minpos_p0 = prim0_aabb.getMinVertex().getPosition()
 maxpos_p0 = prim0_aabb.getMaxVertex().getPosition()
-print('AABB of prim0:\n\tminpos = ({xmin}, {ymin}, {zmin}),\n\tmaxpos = ({xmax}, {ymax}, {zmax})\n'
-          .format(xmin=minpos_p0.x-shift.x, ymin=minpos_p0.y-shift.y, zmin=minpos_p0.z-shift.z,
-                  xmax=maxpos_p0.x-shift.x, ymax=maxpos_p0.y-shift.y, zmax=maxpos_p0.z-shift.z))
+print(f'AABB of prim0:\n\tminpos = ({minpos_p0.x-shift.x}, {minpos_p0.y-shift.y}, {minpos_p0.z-shift.z}),'
+      f'\n\tmaxpos = ({maxpos_p0.x-shift.x}, {maxpos_p0.y-shift.y}, {maxpos_p0.z-shift.z})\n')
 n_vertices = prim0.getNumVertices()
-print("Number of vertices: {}".format(n_vertices))
+print(f'Number of vertices: {n_vertices}')
 # Each vertex has a position and a normal
 for i in range(n_vertices):
     v = prim0.getVertex(i).getPosition()
     n = prim0.getVertex(i).getNormal()
-    print("Position of \tvertex {n}:\t({x:.3f}, {y:.3f}, {z:.3f})\n"
-          "Normal of \tvertex {n}:\t({nx:.3f}, {ny:.3f}, {nz:.3f})"
-         .format(n=i,
-                 x=v.x-shift.x,y=v.y-shift.y,z=v.z-shift.z,
-                 nx=n.x,ny=n.y,nz=n.z))
+    print(f'Position \tof vertex {i}:\t({v.x-shift.x:.3f}, {v.y-shift.y:.3f}, {v.z-shift.z:.3f})\n'
+          f'Normal \t\tof vertex {i}:\t({n.x:.3f}, {n.y:.3f}, {n.z:.3f})')
 
 # To do: Update(), getIncidenceAngle(), getRayIntersection(), getRayIntersectionDistance()
 ```
