@@ -32,6 +32,7 @@ You may want to share or publish your simulation, so that others can reproduce i
 * the assets folder
 * the run folder (from your HELIOS repository or downloaded from GitHub)
 * a file `version.txt` containing the version number
+[To do: image of folder structure]
 
 Usage example:
 
