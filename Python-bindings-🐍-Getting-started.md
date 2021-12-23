@@ -37,9 +37,9 @@ To create a simulation object, we suggest to use the SimulationBuilder, as it in
 ```python
 # Build simulation parameters
 simBuilder = pyhelios.SimulationBuilder(
-        'pyhelios-data/scenes/plane_survey.xml',
-        'pyhelios-assets/',
-        'pyhelios-output/'
+        'data/surveys/demo/tls_arbaro_demo.xml',
+        'assets/',
+        'output/'
     )
 simBuilder.setNumThreads(0)
 simBuilder.setLasOutput(False)
@@ -51,7 +51,7 @@ simBuilder.setExportToFile(False)   # Disable export pointcloud to file
 
 There are two flags to configure how the output is received. To start surveys from a python script, but then perform further analysis separately on the resulting XYZ or LAS files, we might set `simBuilder.setFinalOutput(False)` and `simBuilder.setExportToFile(True)`. To directly process the output in the python file but not additionally export it to `output\Survey Playback`, we might set `simBuilder.setFinalOutput(True)` and `simBuilder.setExportToFile(False)`. By default, both flags are set to `True`. 
 
-You can also the simulation frequency. With a frequency of 0 (default, and shown above), pausing and callbacks are not possible.
+You can also set the simulation frequency. With a frequency of 0 (default, and shown above), pausing and callbacks are not possible.
 
 After setting all of the required options, create the `Simulation` object:
 ```python
@@ -91,7 +91,12 @@ Example:
 ```python
 import time
 
-time.sleep(10)
+sim.start()
+
+if sim.isStarted():
+    print('Simulation is started!')
+
+time.sleep(1.)
 sim.pause()
 
 if sim.isPaused():
@@ -105,6 +110,10 @@ sim.resume()
 
 if sim.isRunning():
     print('Simulation has resumed!')
+
+while sim.isRunning():
+    pass
+# alternatively, we can block the thread until it is finished with sim.join()
 
 if sim.isFinished():
     print('Simulation has finished.') 
@@ -120,7 +129,7 @@ Simulation has finished.
 
 # Output handling
 
-The simulation output, i.e. measurement and trajectory points, can be accessed using `sim.join()`, if final output was enabled (`sim.finalOutput = True`).
+The simulation output, i.e. measurement and trajectory points, can be accessed using `sim.join()`, if final output was enabled (`simBuilder.setFinalOutput(True)`).
 
 ```python
 # Create instance of PyHeliosOutputWrapper class using sim.join(). 
@@ -136,11 +145,9 @@ starting_point = trajectories[0].getPosition()
 end_point = trajectories[len(trajectories) -1].getPosition()
 
 # Access individual x, y and z vals.
-print('Trajectory starting point : ({x}, {y}, {z})'.format(
-    x=starting_point.x, y=starting_point.y, z=starting_point.z))
+print(f'Trajectory starting point : ({starting_point.x}, {starting_point.y}, {starting_point.z})')
 
-print('Trajectory end point : ({x}, {y}, {z})'.format(
-    x=end_point.x, y=end_point.y, z=end_point.z))
+print(f'Trajectory starting point : ({end_point.x}, {end_point.y}, {end_point.z})')
 ```
 
 The package `pyhelios` contains additional tools for output handling (`pyhelios/output_handling.py`). These allow to convert the trajectory and point outputs to lists or numpy arrays. If not executing python from the helios root directory, the path to the helios root directory has to be added to the python path, so the package is found.
@@ -159,13 +166,18 @@ Columns of the measurements list/array:
 [pos.x, pos.y, pos.z, ori.x, ori.y, ori.z, dir.x, dir.y, dir.z, intensity, echoWidth, NumberOfReturns, ReturnNumber, FullwaveIndex, classification, gpsTime]
 ```
 
-Columns of the measurements list/array:
+Columns of the trajectories list/array:
 ```
    0      1      2      3       4      5     6
 [pos.x, pos.y, pos.z, gpsTime, roll, pitch, yaw]
 ```
 
-Hint: If the `hitObjectId` should be included in the measurements array and numerical scenepart IDs are used, line 37 in `pyheliostools\output_handling` can be changed to:
+Consequently, to obtain x, y and z coordinates of the measurement ouput, you can use:
+```python
+coords = measurements_array[:, :3]
+```
+
+Hint: If the `hitObjectId` should be included in the measurements array and numerical scenepart IDs are used, line 37 in `pyhelios\output_handling` can be changed to:
 ```python
 int(meas.hitObjectId)
 ```
