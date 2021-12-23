@@ -121,8 +121,9 @@ if sim.isFinished():
 
 Output:
 ```
+Simulation is started!
 Simulation is paused!
-Sim is not running.
+Simulation is not running.
 Simulation has resumed!
 Simulation has finished.
 ```
