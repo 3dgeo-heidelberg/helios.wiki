@@ -9,7 +9,7 @@ The first release was implemented as a Java library and is still available [here
 ## How to cite
 If you use `HELIOS++` in your research, please cite
 
-> Winiwarter, L., Esmorís Pena, A., Weiser, H., Anders, K., Martínez Sanchez, J., Searle, M., Höfle, B. (2021): Virtual laser scanning with HELIOS++: A novel take on ray tracing-based simulation of topographic full-waveform 3D laser scanning. Remote Sensing of Environment, 112772, doi:10.1016/j.rse.2021.112772
+> Winiwarter, L., Esmorís Pena, A., Weiser, H., Anders, K., Martínez Sanchez, J., Searle, M., Höfle, B. (2022): Virtual laser scanning with HELIOS++: A novel take on ray tracing-based simulation of topographic full-waveform 3D laser scanning. Remote Sensing of Environment, 269, doi:10.1016/j.rse.2021.112772
 
 BibTeX Entry:
 
@@ -17,7 +17,8 @@ BibTeX Entry:
 article{heliosPlusPlus,
 title = {Virtual laser scanning with HELIOS++: A novel take on ray tracing-based simulation of topographic full-waveform 3D laser scanning},
 journal = {Remote Sensing of Environment},
-year = {2021},
+volume = {269},
+year = {2022},
 issn = {0034-4257},
 doi = {https://doi.org/10.1016/j.rse.2021.112772},
 url = {https://www.sciencedirect.com/science/article/pii/S0034425721004922},
