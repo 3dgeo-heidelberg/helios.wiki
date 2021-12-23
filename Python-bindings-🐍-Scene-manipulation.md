@@ -2,7 +2,22 @@ If you are just getting started with `pyhelios`, we recommend to read the [pyhel
 
 # Transformations
 
-With `pyhelios`, we can add coordinate transformation filters to the entire scene or to individual sceneparts. They have to be applied after building a simulation (with `pyhelios.Simulation()` and before loading a survey (with `sim.loadSurvey()`).
+With `pyhelios`, we can add coordinate transformation filters to the entire scene or to individual sceneparts. They can be applied with the `SimulationBuilder`. We first create a `SimulationBuilder` object as shown in [pyhelios: Getting-Started](Python-bindings-🐍-getting-started), using `tls_arbaro_demo.xml` as our demo survey.
+
+```python
+import pyhelios 
+
+pyhelios.loggingQuiet()
+# Build simulation parameters
+simBuilder = pyhelios.SimulationBuilder(
+        'data/surveys/demo/tls_arbaro_demo.xml',
+        'assets/',
+        'output/'
+    )
+simBuilder.setNumThreads(0)
+simBuilder.setLasOutput(True)
+simBuilder.setZipOutput(True)
+```
 
 ## Rotate
 
@@ -17,7 +32,7 @@ q0 = cos(90/2)
 q1 = 0
 q2 = 0
 q3 = sin(90/2)
-sim.addRotateFilter(q0, q1, q2, q3, "") 
+simBuilder.addRotateFilter(q0, q1, q2, q3, "") 
 ```
 
 Rotation of a specific scenepart:
@@ -30,7 +45,7 @@ q1 = 0
 q2 = 0
 q3 = sin(90/2)
 sp_id = "1" # First element in the scene XML file or the element, for which <part id="1"> was explicitly defined
-sim.addRotateFilter(q0, q1, q2, q3, sp_id)
+simBuilder.addRotateFilter(q0, q1, q2, q3, sp_id)
 ```
 
 ## Translate
@@ -40,7 +55,7 @@ The `addTranslateFilter` function takes four arguments: The magnitude of transla
 ```python
 t = [0, 0, 2] #translate upwards by two units
 sp_id = "1" # First element in the scene XML file or the element, for which <part id="1"> was explicitly defined
-sim.addTranslateFilter(t[0], t[1], t[2], sp_id)
+simBuilder.addTranslateFilter(t[0], t[1], t[2], sp_id)
 ```
 
 ## Scale
@@ -50,25 +65,23 @@ The `addScaleFilter` function takes two arguments: The scaling factor and the sc
 ```python
 s = 5    # scale by factor 5
 sp_id = "1" # First element in the scene XML file or the element, for which <part id="1"> was explicitly defined
-sim.addScaleFilter(a, sp_id) 
+simBuilder.addScaleFilter(a, sp_id) 
 ```
 
-# The survey
-Once we loaded a survey as shown in [python bindings](https://github.com/3dgeo-heidelberg/helios/wiki/python-bindings), we have numerous options to obtain and change the characteristics of all components of our simulation.
+After this, we can build the survey: 
 
 ```python
-sim.loadSurvey(
-        True,       # Leg Noise Disabled FLAG
-        True,       # Rebuild Scene FLAG
-        False,      # Write Waveform FLAG
-        False,      # Calc Echowidth FLAG
-        False,      # Full Wave Noise FLAG
-        True        # Platform Noise Disabled FLAG
-    )
+simB = simBuilder.build()
+```
+
+The `build()`-function returns a `SimulationBuild` object.
+
+# The survey
+Once we built a survey, we have numerous options to obtain and change the characteristics of all components of our simulation. Note that after the steps above, `simB` is a `SimulationBuild` object. To access the `Simulation` itself, we have to call `simB.sim`. 
 
 # obtain survey path and name
-survey_path = sim.getSurveyPath()
-survey = sim.getSurvey()
+survey_path = simB.sim.getSurveyPath()
+survey = simB.sim.getSurvey()
 survey_name = survey.name
 ```
 
@@ -84,7 +97,7 @@ If the survey was already started, the length will automatically be calculated a
 # The Scanner
 
 ```python
-scanner = sim.getScanner()
+scanner = simB.sim.getScanner()
 # print scanner characteristics (device, average power, beam divergence, wavelength, atmospheric visibility)
 print(scanner.toString())
 ```
@@ -159,7 +172,7 @@ Each leg has scanner settings and platform settings, like in the XML file (see [
 import numpy as np
 
 # get the first leg
-leg = sim.getLeg(0)
+leg = simB.sim.getLeg(0)
 
 # scanner settings
 leg.getScannerSettings().active        # boolean; True or False
@@ -202,7 +215,7 @@ leg.getPlatformSettings().z
 When loading a survey, a shift is applied to the scene and to each leg. We can obtain this shift:
 
 ```python
-scene = sim.getScene()
+scene = simB.sim.getScene()
 shift = scene.getShift()
 print('Shift = {x},{y},{z}'
           .format(x=shift.x, 
@@ -217,7 +230,7 @@ Shift = -50.0,-70.0,-0.233912
 Using a for-loop, we can get all leg positions. Note that we add the `shift` to obtain the coordinates as specified in the XML-file:
 ```python
 for i in range(sim.getNumLegs()):
-    leg = sim.getLeg(i)
+    leg = simB.sim.getLeg(i)
     print('Leg {n}\tposition = {x},{y},{z}\tactive = {active}'
           .format(n = i,
                   x=leg.getPlatformSettings().x+shift.x, 
@@ -310,7 +323,7 @@ Of course, you could set other scanner and platform settings in the for-loop as 
 We already learned how to find out the scene shift. There are many more functions to investigate and manipulate the scene. 
 
 ```python
-scene = sim.getScene()
+scene = simB.sim.getScene()
 shift = scene.getShift()
 aabb = scene.getAABB()    # get the axis aligned bounding box
 # print AABB coordinates
@@ -330,7 +343,7 @@ We can also create new triangles and detailed voxels
 # The primitive
 
 ```python
-scene = sim.getScene()
+scene = simB.sim.getScene()
 # access a primitive
 prim0 = scene.getPrimitive(0) # get first primitive
 # we can then access the centroid, the axis aligned bounding box (AABB), the material and more
@@ -361,7 +374,7 @@ for i in range(n_vertices):
 ## The Material
 
 ```python
-scene = sim.getScene()
+scene = simB.sim.getScene()
 # access a primitive
 prim0 = scene.getPrimitive(0) # get first primitive
 mat0 = prim0.getMaterial()
