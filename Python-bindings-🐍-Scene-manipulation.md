@@ -230,7 +230,7 @@ Shift = -50.0,-70.0,-0.233912
 
 Using a for-loop, we can get all leg positions. Note that we add the `shift` to obtain the coordinates as specified in the XML-file:
 ```python
-for i in range(sim.getNumLegs()):
+for i in range(simB.sim.getNumLegs()):
     leg = simB.sim.getLeg(i)
     print('Leg {n}\tposition = {x},{y},{z}\tactive = {active}'
           .format(n = i,
