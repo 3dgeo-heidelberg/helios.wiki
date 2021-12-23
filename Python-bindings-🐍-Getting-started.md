@@ -42,11 +42,12 @@ simBuilder = pyhelios.SimulationBuilder(
         'output/'
     )
 simBuilder.setNumThreads(0)
-simBuilder.setLasOutput(False)
+simBuilder.setLasOutput(True)
 simBuilder.setZipOutput(True)
 simBuilder.setSimFrequency(0)       # Run without callback
 simBuilder.setFinalOutput(True)     # Return output at join
 simBuilder.setExportToFile(False)   # Disable export pointcloud to file
+simBuilder.rebuildScene(False)
 ```
 
 There are two flags to configure how the output is received. To start surveys from a python script, but then perform further analysis separately on the resulting XYZ or LAS files, we might set `simBuilder.setFinalOutput(False)` and `simBuilder.setExportToFile(True)`. To directly process the output in the python file but not additionally export it to `output\Survey Playback`, we might set `simBuilder.setFinalOutput(True)` and `simBuilder.setExportToFile(False)`. By default, both flags are set to `True`. 
