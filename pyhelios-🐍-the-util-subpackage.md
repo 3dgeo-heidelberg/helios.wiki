@@ -2,7 +2,7 @@ The `util` subpackage of pyhelios contains a number of utility scripts.
 
 # a) Command line tools
 
-## XML checker
+## The XML checker
 
 The `xmlchecker` is a tool to validate XML files against XML style definitions (XSDs) before executing a survey. It is only a Python wrapper around the standard command line call and does not use the Python bindings.
 
@@ -81,7 +81,7 @@ scene = scene_writer.build_scene("test", "test_scene", [sp, sp2])
 print(scene)
 ```
 
-The output would look like this:
+The output will look like this:
 ```console
 <?xml version="1.0" encoding="UTF-8"?>
 <document>
@@ -119,4 +119,72 @@ The output would look like this:
 </document>
 ```
 
-Check out this [Jupyter Notebook](https://github.com/3dgeo-heidelberg/helios/blob/dev/example_notebooks/arboretum_notebook.ipynb) to see the functions in action.
+Check out this [Jupyter Notebook](https://github.com/3dgeo-heidelberg/helios/blob/dev/example_notebooks/arboretum_notebook.ipynb) to see how these functions may be used in a typical workflow.
+
+## The flight planner
+
+The flight planner facilitates the creation of survey files, specifically of the `legs` (or waypoints) of a survey.
+The flight planner functionality encompasses:
+* create the flight plan (i.e., the waypoints) for given parameters (flight pattern, strip spacing, bounding box of the scan area)
+* create waypoints from a shapefile
+* plot a flight plan
+* compute the distance of a flight
+* write the legs for the survey XML file
+
+Simple usage demo in Python:
+
+from pyhelios.util import flight_planner
+
+```python
+bbox = [478250, 5473800, 478400, 5473950]
+wp, c, dist = flight_planner.compute_flight_lines(bbox, spacing=30, rotate_deg=45, flight_pattern="criss-cross")
+plot = flight_planner.plot_flight_plan(wp)
+plot.show()
+platform_speed = 5
+print(f"Flight duration: {dist / platform_speed / 60:.2f} min")
+alt = 490
+print(str(flight_planner.write_legs(wp, altitude=alt, template_id="uls_template", speed=platform_speed)))
+```
+
+The output will look like this:
+
+![Herunterladen](https://user-images.githubusercontent.com/41050948/147285718-ead89a56-0c7f-476f-a539-3ed9240614c3.png)
+
+
+```console
+Flight duration: 7.50 min
+
+        <leg>
+            <platformSettings x="478325.0" y="5473768.933982821" z="490" movePerSec_m="5" />
+            <scannerSettings template="uls_template" trajectoryTimeInterval_s="0.05" />
+        </leg>
+        
+        <leg>
+            <platformSettings x="478218.933982822" y="5473875.0" z="490" movePerSec_m="5" />
+            <scannerSettings template="uls_template" active="false" trajectoryTimeInterval_s="0.05" />
+        </leg>
+        
+        <leg>
+            <platformSettings x="478240.1471862576" y="5473896.213203436" z="490" movePerSec_m="5" />
+            <scannerSettings template="uls_template" trajectoryTimeInterval_s="0.05" />
+        </leg>
+        
+        <leg>
+            <platformSettings x="478346.2132034356" y="5473790.147186257" z="490" movePerSec_m="5" />
+            <scannerSettings template="uls_template" active="false" trajectoryTimeInterval_s="0.05" />
+        </leg>
+        
+        <leg>
+            <platformSettings x="478367.4264068712" y="5473811.360389693" z="490" movePerSec_m="5" />
+            <scannerSettings template="uls_template" trajectoryTimeInterval_s="0.05" />
+        </leg>
+        
+        <leg>
+            <platformSettings x="478261.3603896932" y="5473917.4264068715" z="490" movePerSec_m="5" />
+            <scannerSettings template="uls_template" active="false" trajectoryTimeInterval_s="0.05" />
+        </leg>
+
+        ...
+```
+
+Check out this [Jupyter Notebook](https://github.com/3dgeo-heidelberg/helios/blob/dev/example_notebooks/arboretum_notebook.ipynb) to see how the `flight_planner` may be used in a typical workflow.
