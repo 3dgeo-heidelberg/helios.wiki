@@ -79,6 +79,7 @@ The `build()`-function returns a `SimulationBuild` object.
 # The survey
 Once we built a survey, we have numerous options to obtain and change the characteristics of all components of our simulation. Note that after the steps above, `simB` is a `SimulationBuild` object. To access the `Simulation` itself, we have to call `simB.sim`. 
 
+```python
 # obtain survey path and name
 survey_path = simB.sim.getSurveyPath()
 survey = simB.sim.getSurvey()
