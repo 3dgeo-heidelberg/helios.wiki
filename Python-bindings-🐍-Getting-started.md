@@ -33,7 +33,7 @@ pyhelios.setDefaultRandomnessGeneratorSeed("123")
 print(pyhelios.getVersion())
 ```
 
-To create a simulation object, we suggest to use the SimulationBuilder, as it includes setting default parameters and type checking:
+To create a simulation object, we suggest to use the `SimulationBuilder`, as it includes setting default parameters and type checking:
 ```python
 # Build simulation parameters
 simBuilder = pyhelios.SimulationBuilder(
