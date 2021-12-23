@@ -53,7 +53,7 @@ There are two flags to configure how the output is received. To start surveys fr
 
 You can also set the simulation frequency. With a frequency of 0 (default, and shown above), pausing and callbacks are not possible.
 
-After setting all of the required options, create the `Simulation` object:
+After setting all of the required options, create the `SimulationBuild` object:
 ```python
 sim = simBuilder.build()
 ```
