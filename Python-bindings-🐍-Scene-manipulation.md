@@ -253,8 +253,9 @@ We can also use a for-loop to create new legs.
 Here an example, where we initiate a simulation with a survey with no legs and then create the legs in the python file.
 
 ```python
-# pyhelios import
 import pyhelios
+import os
+pyhelios.loggingDefault()
 
 default_survey_path = 'data/surveys/default_survey.xml'
 
@@ -262,53 +263,40 @@ default_survey_path = 'data/surveys/default_survey.xml'
 survey = """
 <?xml version="1.0" encoding="UTF-8"?>
 <document>
-    <survey name="scan_building" scene="data/scenes/toyblocks/toyblocks_scene.xml.xml#toyblocks_scene" platform="data/platforms.xml#sr22" scanner="data/scanners_als.xml#leica_als50">
+    <survey name="scan_building" scene="data/scenes/toyblocks/toyblocks_scene.xml#toyblocks_scene" platform="data/platforms.xml#sr22" scanner="data/scanners_als.xml#leica_als50">
     </survey>
 </document>
 """
 
-with open(os.path.join(helios_path, default_survey_path), "w") as f:
+with open(default_survey_path, "w") as f:
     f.write(survey)
 
-## this is an alternative, direct way to create a simulation object
-## while the result is the same, this approach is discouraged because
-## no type checking is done, and default values cannot easily be set
+simBuilder = pyhelios.SimulationBuilder(
+        default_survey_path,
+        'assets/',
+        'output/'
+    )
+simBuilder.setSimFrequency(10)
+simBuilder.setLasOutput(True)
 
-sim = pyhelios.Simulation(
-    default_survey_path,
-    'assets/',
-    'output/',
-    0,  # Num Threads
-    True,  # LAS output FLAG
-    False  # Zip output FLAG
-)
-sim.simFrequency = 10
-sim.finalOutput = True
-sim.loadSurvey(
-    True,  # Leg Noise Disabled FLAG
-    True,  # Rebuild Scene FLAG
-    False,  # Write Waveform FLAG
-    False,  # Calc Echowidth FLAG
-    False,  # Full Wave Noise FLAG
-    True  # Platform Noise Disabled FLAG
-)
+simB = simBuilder.build()
 
 waypoints = [
- [ 100. -100.]
- [-100. -100.]
- [-100.  -50.]
- [ 100.  -50.]
- [ 100.    0.]
- [-100.    0.]
- [-100.   50.]
- [ 100.   50.]
- [ 100.  100.]
- [-100.  100.]]
+ [ 100., -100.],
+ [-100., -100.],
+ [-100.,  -50.],
+ [ 100.,  -50.],
+ [ 100.,    0.],
+ [-100.,    0.],
+ [-100.,   50.],
+ [ 100.,   50.],
+ [ 100.,  100.],
+ [-100.,  100.]]
 altitude = 100
 speed = 150
-shift = sim.getScene().getShift()
+shift = simB.sim.getScene().getShift()
 for j, wp in enumerate(waypoints):
-    leg = sim.newLeg(j)
+    leg = simB.sim.newLeg(j)
     leg.getPlatformSettings().x = wp[0]-shift.x
     leg.getPlatformSettings().y = wp[1]-shift.y
     leg.getPlatformSettings().z = altitude-shift.z
@@ -379,29 +367,18 @@ scene = simB.sim.getScene()
 # access a primitive
 prim0 = scene.getPrimitive(0) # get first primitive
 mat0 = prim0.getMaterial()
-print('Material info:\n'
-      'name:\t\t{name}\n'
-      'isGround:\t{g}\n'
-      'filepath:\t{path}\n'
-      'reflectance:\t{ref}\n'
-      'specularity:\t{spec}\tspecular exponent:\t{s_e}\n'
-      'classification:\t{cl}\n'
-      'spectra:\t{spectra}\n'
-      'ka0: {ka0:.2f}\tkd0: {kd0:.2f}\tks0: {ks0:.2f}\n'
-      'ka1: {ka1:.2f}\tkd1: {kd1:.2f}\tks1: {ks1:.2f}\n'
-      'ka2: {ka2:.2f}\tkd2: {kd2:.2f}\tks2: {ks2:.2f}\n'
-      'ka3: {ka3:.2f}\tkd3: {kd3:.2f}\tks3: {ks3:.2f}\n'
-      .format(name=mat.name,
-             g=mat.isGround,
-             path=mat.matFilePath,
-             ref=mat.reflectance,
-             spec=mat.specularity,
-             s_e=mat.specularExponent,
-             cl=mat.classification,
-             spectra=mat.spectra,
-             ka0=mat.ka0, ka1=mat.ka1, ka2=mat.ka2, ka3=mat.ka3,
-             kd0=mat.kd0, kd1=mat.kd1, kd2=mat.kd2, kd3=mat.kd3,
-             ks0=mat.ks0, ks1=mat.ks1, ks2=mat.ks2, ks3=mat.ks3))
+print(f'Material info:\n'
+      'name:\t\t{mat.name}\n'
+      'isGround:\t{mat.isGround}\n'
+      'filepath:\t{mat.matFilePath}\n'
+      'reflectance:\t{mat.reflectance}\n'
+      'specularity:\t{mat.specularity}\tspecular exponent:\t{mat.specularExponent}\n'
+      'classification:\t{mat.classification}\n'
+      'spectra:\t{mat.spectra}\n'
+      'ka0: {mat.ka0:.2f}\tkd0: {mat.kd0:.2f}\tks0: {mat.ks0:.2f}\n'
+      'ka1: {mat.ka1:.2f}\tkd1: {mat.kd1:.2f}\tks1: {mat.ks1:.2f}\n'
+      'ka2: {mat.ka2:.2f}\tkd2: {mat.kd2:.2f}\tks2: {mat.ks2:.2f}\n'
+      'ka3: {mat.ka3:.2f}\tkd3: {mat.kd3:.2f}\tks3: {mat.ks3:.2f}\n')
 ```
 
 ## The Scenepart
