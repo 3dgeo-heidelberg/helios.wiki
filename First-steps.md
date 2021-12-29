@@ -9,7 +9,7 @@ You will also find a `data` subfolder with a number of example surveys, scanners
 To compile `HELIOS++` from source, please follow the instructions given in the `BUILDME` file of the repository. Setting up the complete build chain from scratch should be possible in a few hours (including download times).
 
 ## Running test cases
-To avoid unexpected behavior, we suggest to run the test cases after installation. To do this, open a Command Prompt or PowerShell Window (or another terminal application), navigate to the path where you have extracted `helios++`, and run
+To avoid unexpected behavior, we suggest to run the test cases after installation. To do this, open a Command Prompt or PowerShell Window (or another terminal application), navigate to the path where you have extracted `HELIOS++`, and run
 
     run\helios --test
 
@@ -200,7 +200,7 @@ The **platform XML** contains the definition of different platforms, such as a s
 
 The **scanner XML** contains scanner specifications like beam divergence, accuracy, deflector type, pulse frequency or pulse length. Similar to the platforms, a number of scanners are predefined in `scanners_als.xml` and `scanners_tls.xml` in the `data`-folder.
 
-HELIOS++ comes with a folder structure which helps in storing and finding these compartments. It is therefore recommended to work in the provided folder structure:
+`HELIOS++` comes with a folder structure which helps in storing and finding these compartments. It is therefore recommended to work in the provided folder structure:
 
 ![Screenshot 2021-12-29 222858](https://user-images.githubusercontent.com/41050948/147704795-86fb085d-3148-464d-aa38-6092777be81f.png)
 
