@@ -88,7 +88,11 @@ This way, the geometry from each file will receive a unique incremental ID*. Alt
 <filter type=“objloader”>
 ```
 
-This loader reads polygon meshes with associated material definitions from a *Wavefront Object* (.obj) file. Within the obj file, the line `mtllib file.mat` links to a material file. Multiple materials can be defined in one material file. All faces, which are preceeded by the line `usemtl material1` will use `material1`, all faces preceeded by `usemtl material2` will use `material2` and so on. Check out section [Materials / Intensity Modelling](#materials-intensity-modelling) for more details. 
+This loader reads polygon meshes with associated material definitions from a *Wavefront Object* (.obj) file. 
+
+The orientation of the mesh can be specified with the `up` parameter within the `param`-tag. Often, the default `up="z"` will be suitable. However, some software (e.g., Blender) exports meshes with the y-axis pointing upwards per default, so here we would specify `up="y"`. 
+
+Within the obj file, the line `mtllib file.mat` links to a material file. Multiple materials can be defined in one material file. All faces, which are preceeded by the line `usemtl material1` will use `material1`, all faces preceeded by `usemtl material2` will use `material2` and so on. Check out section [Materials / Intensity Modelling](#materials-intensity-modelling) for more details. 
 
 ### GeoTIFF Loader
 
@@ -402,7 +406,7 @@ There are three `HELIOS`-specific parameters, that can be added to material file
 | ------ | ------ | ------ |
 | `key="filepath"` |  | specific to the geometry loaders, in this case **REQUIRED**, <br>e.g., `<param type="string" key="filepath" value="path/to/geometry" />` |
 | `key="efilepath"` |  | specific to the geometry loaders, <br>e.g. `<param type="string" key="efilepath" value="path/to/geometries" />`<br>works with any regular expressions supported by boost |
-| `key="up"` | `value="z"` | specific to the `objloader`, defines vertical axis. Must be either "z" (default) or "y" (sometimes required when exporting software uses the vertical axis as secondary, e.g., with blender) |
+| `up` | `up="z"` | specific to the `objloader`, defines vertical axis. Must be either "z" (default) or "y" (sometimes required when the exporting software uses the vertical axis as secondary, e.g., with Blender) |
 | `key="separator"` | `value=" "` | specific to xyzloader, <br>e.g. `<param type="string" key="separator" value="," />` |
 | `key="voxelSize"` | `value="1"` | specific to xyzloader, <br>e.g. `<param type="double" key="voxelSize" value="0.5" />` |
 | `key="estimateNormals"` | `value="0"` if file contains normals, `value="1"` otherwise | specific to xyzloader, <br>e.g. `<param type="int" key="estimateNormals" value="1" />` <br>0 = do not estimate normals, 1 = regular mode, 2 = batch mode for large point clouds |
