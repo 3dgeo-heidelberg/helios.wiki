@@ -23,7 +23,7 @@ The echo width is only computed if the command line attribute `--calcEchowidth` 
 
 Here, the pulse with `fullwaveIndex=107` created two returns, and the waveform also shows two seperate peaks (with a number of `0.000` in between). The previous and next pulses only show one return. 
 
-The `hitObjectId` is the ID of the respective object in the scene starting with ´0´ and corresponding to the order of objects as stored in the scene. More precisely, it is unique for every `<part>` tag in the **scene XML** file.
+The `hitObjectId` is the ID of the respective object in the scene. The IDs are starting with ´0´ and corresponding to the order of objects as stored in the scene except for scene parts to which custom IDs were assigned in the scene XML. The IDs are unique for every `<part>` tag in the **scene XML** file. When using the `efilepath` parameter, the geometry from each file will receive a unique incremental ID unless a custom ID was supplied. In this case, the geomtries all receive the same ID (see section [geometry loaders](https://github.com/3dgeo-heidelberg/helios/wiki/Scene#loaders)).
 
 The `class` is taken from the primitive material, which is specified through the `helios_classification` field in a material MTL file (see page [Scene](Scene#materials-intensity-modelling)).
 
@@ -63,7 +63,7 @@ For example, the waveform from the highlighted example above (`fullwaveIndex=107
 
 ## Compressing
 
-The output files can be compressed using the parameter `--zipOutput`. This generates `bin` compressed ASCII files. If used in combination with `--lasOutput`, the point clouds will be exported in LAZ format. Waveform and trajectory information will also be compressed into a binary format.
+The output files can be compressed using the parameter `--zipOutput`. This generates `bin` compressed ASCII files for both the point clouds and the waveform information. If used in combination with `--lasOutput`, the point clouds will be exported in LAZ format. Trajectory information is not compressed.
 
 `HELIOS++` outputs can be unzipped with the `--unzip` parameter:
 
@@ -85,6 +85,9 @@ By default, logging will be output to the console and only information and error
 The content to be reported can be controlled by the following parameters when calling a survey:
 
 * `--silent`: Disable logging output.
-* `-q` or `quiet`: Only errors will be reported.
-* `-v`: Errors, information and warnings will be reported.
+* `-q` or `quiet`: Only errors are reported.
+* `-vt`: Errors and time are reported.
+* `-v`: Errors, information and warnings are reported.
 * `-v2`: All messages are reported.
+
+By default, only information and errors are reported.
