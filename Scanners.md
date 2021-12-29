@@ -84,7 +84,7 @@ Detector:
 
 * `rangeMin_m`: Minimum range in m
 * `accuracy_m`: Sensor accuracy in m
-* `maxNOR`: Maximum number of returns per pulse, e.g., if maxNOR equals 1, only the first return is recorded for each pulse. If maxNOR is 0 (default), the number of returns per pulse is not limited. 
+* `maxNOR`: Maximum number of returns per pulse, e.g., if maxNOR equals 1, only the first return is recorded for each pulse. If `maxNOR` is 0 (default), the number of returns per pulse is not limited. 
 
 Other parameters:
 
