@@ -44,9 +44,11 @@ author = {Lukas Winiwarter and Alberto Manuel {Esmorís Pena} and Hannah Weiser 
 
  [Error sources and randomness control](Error-sources-and-randomness-control)
 
- [Python bindings](Python-bindings)
+ [Python bindings 🐍 Getting started](Python-bindings-🐍-Getting-started)
 
- [Python bindings II](Python-bindings-II)
+ [Python bindings 🐍 Scene manipulation](Python-bindings-🐍-Scene-manipulation)
+
+ [pyhelios 🐍 The util subpackage](pyhelios-🐍-The-util-subpackage)
 
  [Dealing with large scenes](Dealing-with-large-scenes)
 
@@ -59,5 +61,3 @@ author = {Lukas Winiwarter and Alberto Manuel {Esmorís Pena} and Hannah Weiser 
  [Change log](Change-log)
 
  [Supplementary tools for scene generation](Supplementary-tools-for-scene-generation)
-
- [Supplementary tools for survey configuration](Supplementary-tools-for-survey-configuration)
