@@ -27,6 +27,8 @@ TEST Plane fitter test                                    [PASSED]
 TEST LadLut test                                          [PASSED]
 TEST Platform physics test                                [PASSED]
 TEST Scene part split test                                [PASSED]
+TEST Rigid motion test                                    [PASSED]
+TEST Fluxionum test                                       [PASSED]
 ```
 
 Be sure to also check if the return code is zero (environment variable ERRORLEVEL), e.g. on Windows:
