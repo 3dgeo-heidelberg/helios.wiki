@@ -47,6 +47,9 @@ Head:
 
 The rotation can be given in `local` mode by setting `<beamOrigin [...] rotations="local">`, where axes are rotated. By default, axes are kept fixed in the `global` mode. Also see [rotations section](Platforms#rotations) of the page on platforms.
 
+The x, y, z coordinates of the position of the origin of the laser beam are set in the following coordinate system:
+![image](uploads/beam_origin/beam_origin.png)
+
 Emitter:
 
 * `beamDivergence_rad`: the ![formula](https://render.githubusercontent.com/render/math?math=$1/e^2$) beam divergence full-angle [rad] (default: 0.0003). If a technical sheet gives the beam divergence at the ![formula](https://render.githubusercontent.com/render/math?math=$1/e$) power points or at 50% peak intensity (full width half maximum/FWHM), it has to be converted:  
