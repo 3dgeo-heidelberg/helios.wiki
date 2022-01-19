@@ -101,7 +101,8 @@ This platform would be compatible with e.g., the `riegl_vux-1uav`. Using the rot
 | `beamSampleQuality` | 3 | discretization in space, see [Fullwave](Fullwave) |
 | `binSize_ns` | 0.25 | discretization in time |
 | `maxFullwaveRange_ns` | 0 | maximum time to record for a single pulse. 0 means no limit (wait for last pulse). |
-| `winSize_ns` | `pulseLength_ns`/4 | `pulseLength` as defined for the scanner (in the scanner XML) |
+| `pulseLength_ns` | 4 |  |
+| `winSize_ns` | `pulseLength_ns`/4 | `pulseLength` as defined in the FWFSettings of the survey (see above) or of the scanner (scanner XML files) |
 
 ### `<leg>` tag(s) within the `<survey>` tag
 
