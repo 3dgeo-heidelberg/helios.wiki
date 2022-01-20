@@ -59,7 +59,7 @@ In the `detectorSettings`-tag, the accuracy, minimum range and maximum range of 
 The `FWFSettings`-tag is used to configure the discretization of the full waveform in space and time and the window size for the peak detection. The parameters are explained in detail on the pages [Scanners](Scanners#full-waveform-simulation) and [Fullwave processing](Fullwave). The `FWFSettings` are defined within the `survey` tag. 
 
 ## Leg definition
-For each scan position or waypoint, a `<leg>` is defined. Optionally, a `stripId` can be assigned to a `leg`. Legs with the same `stripId` will be grouped and their simulated point cloud is written to a single output file, named by the `stripId`. Legs with no `stripId` are considered as a separate strip and their outputs are numbered consecutively (`leg000`, `leg001`, etc.).
+For each scan position or waypoint, a `<leg>` is defined. Optionally, a `stripId` can be assigned to a `leg`. Legs with the same `stripId` will be grouped and their simulated point cloud is written to a single output file, named by the `stripId`. Legs with no `stripId` are considered as separate strips and their outputs are numbered consecutively (`leg000`, `leg001`, etc.).
 Within the `<leg>` tag, the platform position is provided in the tag `<platformSettings>`. For dynamic platforms, at least two legs have to be defined corresponding to the start and stop waypoints and the speed between two waypoints is set with the parameter `movePerSec_m`. The direction of movement is determined by the position of the next waypoint. The `onGround` parameter is useful for terrestrial surveys. It is "false" by default, but when set to "true", the platform is automatically placed onto the ground regardless of the specified z-coordinate. The ground is determined as the lowest z-coordinate in the data at the xy-position of the leg. Specifically for the copter-platform, a turn mode can be specific (`smoothTurn` or `stopAndTurn`), which is explained and visualized in [Platforms](Platforms).
 
 Scanner settings for each leg are defined in the `<scannerSettings>`-tag. This includes the scanner activity, pulse frequency, scan angle, scan frequency, head rotation and trajectory output. They can also be loaded from a template, which is defined in the beginning of the `<document>` **before** the `<survey>`-tag. The settings are explained on the page [Scanner settings](Scanners#scanner-settings).
@@ -127,7 +127,7 @@ This platform would be compatible with e.g., the `riegl_vux-1uav`. Using the rot
 
 | Attribute | Default value | Comment |
 | ------ | ------ | ------ |
-| `stripId` | - | Legs with the same `stripId` will be grouped and written to a single output file, named by the `stripId`. Legs with no `stripId` are considered as a separate strip and numbered consecutively (`leg000`, `leg001`, etc.). |
+| `stripId` | - | Legs with the same `stripId` will be grouped and written to a single output file, named by the `stripId`. Legs with no `stripId` are considered as separate strips and numbered consecutively (`leg000`, `leg001`, etc.). |
 
 ### `<platformSettings [...]/>` within `<leg>` tag
 
