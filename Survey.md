@@ -23,7 +23,10 @@ Alternatively, all scanner settings can be given explicitly in the `<scannerSett
 <document>
         <scannerSettings id="profile1" active="true" pulseFreq_hz="100000" scanAngle_deg="90" scanFreq_hz="50"/>
 	<survey name="toyblocks_uls_stopturn" platform="data/platforms.xml#quadcopter" scanner="data/scanners_als.xml#riegl_vux-1uav" scene="data/scenes/toyblocks/toyblocks_scene.xml#toyblocks_scene">
-	<!-- platform: quadcopter, deflector: rotating, stop and turn-mode -->
+	<!-- platform: quadcopter, deflector: rotating, stop and turn-mode
+        OPTIONAL: detectorSettings and FWFSettings, examples below
+        <detectorSettings accuracy_m="0.001" rangeMin_m="1.5" rangeMax_m="200"/>
+        <FWFSettings winSize_ns="1.5" beamSampleQuality="3"/> -->
 		<leg>
 			<platformSettings  x="-80.0" y="-50.0" z="35.000" onGround="false" movePerSec_m="5" stopAndTurn="true"/>
 			<scannerSettings template="profile1" trajectoryTimeInterval_s="0.05"/>
@@ -45,8 +48,15 @@ Alternatively, all scanner settings can be given explicitly in the `<scannerSett
 ```
 In this example, "profile1" is used for all flight lines (legs), but for the last flight line, the pulse frequency is increased to 300 kHz (all other settings as defined in the `<scannerSettings>` template "profile1").
 
+## Detector settings
+In the `detectorSettings`-tag, the accuracy, minimum range and maximum range of the detector can be specified. The `detectorSettings` are defined within the `survey` tag. 
+
+```xml
+<detectorSettings accuracy_m="0.001" rangeMin_m="5" rangeMax_m="600"/>
+```
+
 ## Fullwave settings
-The `FWFSettings`-tag is used to configure the discretization of the full waveform in space and time and the window size for the peak detection. The parameters are explained in detail on the pages [Scanners](Scanners#full-waveform-simulation) and [Fullwave processing](Fullwave).
+The `FWFSettings`-tag is used to configure the discretization of the full waveform in space and time and the window size for the peak detection. The parameters are explained in detail on the pages [Scanners](Scanners#full-waveform-simulation) and [Fullwave processing](Fullwave). The `FWFSettings` are defined within the `survey` tag. 
 
 ## Leg definition
 For each scan position or waypoint, a `<leg>` is defined. Within this tag, platform position is provided in the tag `<platformSettings>`. For dynamic platforms, at least two legs have to be defined corresponding to the start and stop way point and the speed between two waypoints is set with the parameter `movePerSec_m`. The direction of movement is determined by the position of the next waypoint. The `onGround` parameter is useful for terrestrial surveys. It is "false" by default, but when set to "true", the platform is automatically placed onto the ground regardless of the specified z-coordinate. The ground is determined as the lowest z-coordinate in the data at the xy-position of the leg. Specifically for the copter-platform, a turn mode can be specific (`smoothTurn` or `stopAndTurn`), which is explained and visualized in [Platforms](Platforms).
@@ -94,7 +104,15 @@ This platform would be compatible with e.g., the `riegl_vux-1uav`. Using the rot
 | `scene` | - | Path to XML, followed by a hash (#) and the entry-ID, **REQUIRED** | 
 | `seed` | randomly computed | see [Error sources and randomness control](Error-sources-and-randomness-control) | 
 
-### `<FWFSettings [...]>` tag within the `<survey>` tag
+### `<detectorSettings [...]/>` tag within the `<survey>` tag
+
+| Attribute | Default value | Comment |
+| ------ | ------ | ------ |
+| `accuracy_m` | 0.0 |  |
+| `rangeMin_m` | 0.0 |  |
+| `rangeMax_m` | inf |  |
+
+### `<FWFSettings [...]/>` tag within the `<survey>` tag
 
 | Attribute | Default value | Comment |
 | ------ | ------ | ------ |
@@ -106,7 +124,7 @@ This platform would be compatible with e.g., the `riegl_vux-1uav`. Using the rot
 
 ### `<leg>` tag(s) within the `<survey>` tag
 
-### `<platformSettings [...]>` within `<leg>` tag
+### `<platformSettings [...]/>` within `<leg>` tag
 
 | Attribute | Default value | Comment |
 | ------ | ------ | ------ |
@@ -120,7 +138,7 @@ This platform would be compatible with e.g., the `riegl_vux-1uav`. Using the rot
 | `slowdownEnabled` | true | Boolean, specific to multicopter |
 | `yawAtDeparture_deg` | Align to 2nd waypoint | Specific to multicopter |
 
-### `scannerSettings [...]>` within `<leg>` tag
+### `scannerSettings [...]/>` within `<leg>` tag
 
 | Attribute | Default value | Comment |
 | ------ | ------ | ------ |
