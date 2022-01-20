@@ -228,6 +228,7 @@ There is a number of full waveform (FWF) settings that are specified in the `<FW
 | `averagePower_w` | 4.0 |  |
 | `maxNOR` | 0 | Maximum number of returns per pulse. If maxNOR = 0 (default), there is no limit to the number of returns per pulse. |
 | `rangeMin_m` | 0.0 |  |
+| `rangeMax_m` | inf | default: maximum range of a `double`, i.e., 1.8·10<sup>308</sup> |
 | `scanFreqMin_Hz` | 0.0 |  |
 | `scanFreqMax_Hz` | 0.0 |  |
 | `scanAngleMax_deg` | 0.0 |  |
