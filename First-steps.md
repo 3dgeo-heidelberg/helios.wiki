@@ -74,125 +74,125 @@ Currently, the following arguments are supported:
 ```
                 -h or --help : Show this help
 
-                --test : Run tests to check helios++ behaves as expected
+--test : Run tests to check helios++ behaves as expected
 
-                --unzip <input_path> <output_path>
-                        Decompress the file at input path and write it decompressed at output path.
-                        File at input path must be the compressed output of helios++
+--unzip <input_path> <output_path>
+        Decompress the file at input path and write it decompressed at output path.
+        File at input path must be the compressed output of helios++
 
-                --assets <dir_path> : Specify the path to assets directory
-                        By default: ./assets/
+--assets <dir_path> : Specify the path to assets directory
+        By default: ./assets/
 
-                --output <dir_path> : Specify the path to output directory
-                        By default: ./output/
+--output <dir_path> : Specify the path to output directory
+        By default: ./output/
 
-                --writeWaveform : Use this flag to enable full waveform writing
-                        By default waveform is NOT written to output file
+--writeWaveform : Use this flag to enable full waveform writing
+        By default waveform is NOT written to output file
 
-                --calcEchowidth : Use this flag to enable full waveform fitting
-                        By default the full waveform is NOT fitted
+--calcEchowidth : Use this flag to enable full waveform fitting
+        By default the full waveform is NOT fitted
 
-                --fullwaveNoise : Use this flag to add noise when computing full waveform
-                        By default: full waveform noise is disabled
+--fullwaveNoise : Use this flag to add noise when computing full waveform
+        By default: full waveform noise is disabled
 
-                --fixedIncidenceAngle : Use this flag to use fixed incidence angle
-                        Fixed incidence angle of exactly 0.0 will be considered for all intersections
+--fixedIncidenceAngle : Use this flag to use fixed incidence angle
+        Fixed incidence angle of exactly 0.0 will be considered for all intersections
 
-                --seed <seed>: Specify the seed for randomness generation
-                        It can be an intenger, a decimal or a timestamp with format
-                        YYYY-mm-DD HH::MM::SS
-                                By default: a random seed is generated
+--seed <seed>: Specify the seed for randomness generation
+        It can be an intenger, a decimal or a timestamp with format
+        YYYY-mm-DD HH::MM::SS
+                By default: a random seed is generated
 
-                --gpsStartTime <string>: Specify a fixed start time for GPS
-                        It can be either a posix timestamp or a"YYYY-MM-DD hh:mm:ss" date time string
-                                By default: An empty string "" is used, which leads to
-                                        using current system time
+--gpsStartTime <string>: Specify a fixed start time for GPS
+        It can be either a posix timestamp or a"YYYY-MM-DD hh:mm:ss" date time string
+                By default: An empty string "" is used, which leads to
+                        using current system time
 
-                --lasOutput : Use this flag to generate the output point cloud in LAS format (v 1.4)
+--lasOutput : Use this flag to generate the output point cloud in LAS format (v 1.4)
 
-                --las10: Use this flag to write in LAS format (v 1.0)
+--las10: Use this flag to write in LAS format (v 1.0)
 
-                --zipOutput : Use this flag to generate compressed output
+--zipOutput : Use this flag to generate compressed output
 
-                --lasScale : Specify the decimal scale factor for LAS output
+--lasScale : Specify the decimal scale factor for LAS output
 
-                --parallelization <integer> : Specify the parallelization strategy
-                        0 for a static/dynamic chunk based parallelization and 1 for a
-                        warehouse based one.
-                                By default: Static/dynamic chunk based strategy is used
+--parallelization <integer> : Specify the parallelization strategy
+        0 for a static/dynamic chunk based parallelization and 1 for a
+        warehouse based one.
+                By default: Static/dynamic chunk based strategy is used
 
-                -j or --njobs or --nthreads <integer> : Specify the number of
-                        jobs to be used to compute the simulation
-                                By default: all available threads are used
+-j or --njobs or --nthreads <integer> : Specify the number of
+        jobs to be used to compute the simulation
+                By default: all available threads are used
 
-                --chunkSize <integer> : Specify the chunk size to be used for
-                        parallel computing. If a negative number is given, then its
-                        absolute value is used as starting size of the dynamic chunk-size strategy.
-                        Positive numbers specify the size for a static chunk-size strategy
-                                By default: -32
+--chunkSize <integer> : Specify the chunk size to be used for
+        parallel computing. If a negative number is given, then its
+        absolute value is used as starting size of the dynamic chunk-size strategy.
+        Positive numbers specify the size for a static chunk-size strategy
+                By default: -32
 
-                --warehouseFactor <integer> : Specify the warehouse factor.
-                        The number of tasks in the warehouse would be k times the
-                        number of workers. The greater the factor, the less the
-                        probability of idle cores but the greater the memory consumption.
-                                By default: 4
+--warehouseFactor <integer> : Specify the warehouse factor.
+        The number of tasks in the warehouse would be k times the
+        number of workers. The greater the factor, the less the
+        probability of idle cores but the greater the memory consumption.
+                By default: 4
 
-                --rebuildScene : Force scene rebuild even when a previously
-                        built scene is available
-                                By default: previous scene is used if found
+--rebuildScene : Force scene rebuild even when a previously
+        built scene is available
+                By default: previous scene is used if found
 
-                --kdt <integer> : Specify the type of KDTree to be built for for the scene
-                                Default 1 is for the simple KDTree based on median  balancing, 2 for
-                                        the SAH based KDTree, 3 for the SAH with best axis
-                                        based KDTree and 4 for a fast SAH approximation
+--kdt <integer> : Specify the type of KDTree to be built for for the scene
+                Default 1 is for the simple KDTree based on median  balancing, 2 for
+                        the SAH based KDTree, 3 for the SAH with best axis
+                        based KDTree and 4 for a fast SAH approximation
 
-                --kdtJobs <integer> : Specify the number of threads to be used for building the KDTree.
-                        If 1, then the KDTree will be built in a sequential fashion
-                        If >1, then the KDTree will be built in a parallel fashion
-                        If 0, then the KDTree will be built using as many threads as available
+--kdtJobs <integer> : Specify the number of threads to be used for building the KDTree.
+        If 1, then the KDTree will be built in a sequential fashion
+        If >1, then the KDTree will be built in a parallel fashion
+        If 0, then the KDTree will be built using as many threads as available
 
-                --kdtGeomJobs <integer> : Specify the number of threads to be used for building the
-                        upper nodes of the KDTree (geometry-level parallelization).
-                        If 1, then there is no geometry-level parallelization
-                        If >1, then geometry-level parallelization uses as many threads as specified.
-                        If 0, then geometry-level parallelization uses as many threads as node-level.
+--kdtGeomJobs <integer> : Specify the number of threads to be used for building the
+        upper nodes of the KDTree (geometry-level parallelization).
+        If 1, then there is no geometry-level parallelization
+        If >1, then geometry-level parallelization uses as many threads as specified.
+        If 0, then geometry-level parallelization uses as many threads as node-level.
 
-                --sahNodes <integer> : Specify how many nodes must be used by the
-                        Surface Area Heuristic when building a SAH based KDTree
-                                By default it is 21. More nodes lead to a best search process
-                                        to find split position, at the expenses of a
-                                        greater computational cost. When using a fast SAH
-                                        approximation it is recommended to set this to 32.
+--sahNodes <integer> : Specify how many nodes must be used by the
+        Surface Area Heuristic when building a SAH based KDTree
+                By default it is 21. More nodes lead to a best search process
+                        to find split position, at the expenses of a
+                        greater computational cost. When using a fast SAH
+                        approximation it is recommended to set this to 32.
 
-                --disablePlatformNoise : Disable platform noise, no matter
-                        what is specified on XML files
-                                By default: XML specifications are considered
+--disablePlatformNoise : Disable platform noise, no matter
+        what is specified on XML files
+                By default: XML specifications are considered
 
-                --disableLegNoise : Disable leg noise, no matter what is
-                        specified on XML files
-                                By default: XML specifications are considered
+--disableLegNoise : Disable leg noise, no matter what is
+        specified on XML files
+                By default: XML specifications are considered
 
-                --logFile : Logging will be outputted to a file, not only
-                        to standard output.
-                                By default: logging will be written to standard output
+--logFile : Logging will be outputted to a file, not only
+        to standard output.
+                By default: logging will be written to standard output
 
-                --logFileOnly : Logging will be outputted ONLY to a file
-                        By default: logging will be outputted to standard output
+--logFileOnly : Logging will be outputted ONLY to a file
+        By default: logging will be outputted to standard output
 
-                --silent : Disable logging output
-                        By default: only information and errors are reported
+--silent : Disable logging output
+        By default: only information and errors are reported
 
-                -q or --quiet : Specify the verbosity level to errors only
-                        By default: only information and errors are reported
+-q or --quiet : Specify the verbosity level to errors only
+        By default: only information and errors are reported
 
-                -vt : Specify the verbosity level to time and errors only
-                        By default: only information and errors are reported
+-vt : Specify the verbosity level to time and errors only
+        By default: only information and errors are reported
 
-                -v : Specify the verbosity level to errors, information and warnings
-                        By default: only information and errors are reported
+-v : Specify the verbosity level to errors, information and warnings
+        By default: only information and errors are reported
 
-                -v2 or -vv : Specify the verbosity level to report all messages
-                        By default: only information and errors are reported
+-v2 or -vv : Specify the verbosity level to report all messages
+        By default: only information and errors are reported
 ```
 
 ## XML file structure
