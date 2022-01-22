@@ -72,7 +72,7 @@ This gives you an overview of additional, optional arguments.
 Currently, the following arguments are supported:
 
 ```
-                -h or --help : Show this help
+-h or --help : Show this help
 
 --test : Run tests to check helios++ behaves as expected
 
