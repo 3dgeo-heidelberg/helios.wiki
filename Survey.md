@@ -84,8 +84,9 @@ This platform would be compatible with e.g., the `riegl_vux-1uav`. Using the rot
 | ------ | ------ | ------ |
 | `id` | - | ID by which the settings can be loaded for the individual legs, **REQUIRED**  |
 | `active` | true | Boolean |
-| `pulseFreq_hz` | 0  | |
+| `pulseFreq_hz` | First value of the list of `pulseFreq_hz` as defined in the scanner XML file (see [scanner XML file](https://github.com/3dgeo-heidelberg/helios/wiki/Scanners#scanner-system-definitions)). | |
 | `scanFreq_hz` | 0 | |
+| `beamDivergence_rad` | 0.0003 | |
 | `scanAngle_deg` | 0 | (Vertical) half scan angle, recommended for ALS surveys |
 | `verticalAngleMin_deg` | 0 | Recommended for TLS surveys, see also [Scanner settings](Scanners#scanner-settings) |
 | `verticalAngleMax_deg` | 0 | Recommended for TLS surveys |
@@ -147,10 +148,11 @@ This platform would be compatible with e.g., the `riegl_vux-1uav`. Using the rot
 
 | Attribute | Default value | Comment |
 | ------ | ------ | ------ |
-| `template` | - | ID of the scanner settings which were globally defined in the beginning of the `<document>` |
+| `template` | - | ID of the scanner settings which were globally defined in the beginning of the `<document>`. If an ID is specified, the settings of the template are used, unless they are overwritten by specifying further settings (see below) within the `leg`s `scannerSettings`. |
 | `active` | true | Boolean |
-| `pulseFreq_hz` | 0  | |
+| `pulseFreq_hz` | First value of the list of `pulseFreq_hz` as defined in the scanner XML file (see [scanner XML file](https://github.com/3dgeo-heidelberg/helios/wiki/Scanners#scanner-system-definitions)). | |
 | `scanFreq_hz` | 0 | |
+| `beamDivergence_rad` | 0.0003 | |
 | `scanAngle_deg` | 0 | (Vertical) half scan angle, recommended for ALS surveys |
 | `verticalAngleMin_deg` | 0 | Recommended for TLS surveys, see also [Scanner settings](Scanners#scanner-settings) |
 | `verticalAngleMax_deg` | 0 | Recommended for TLS surveys |
