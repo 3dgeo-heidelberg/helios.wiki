@@ -47,6 +47,9 @@ Head:
 
 The rotation can be given in `local` mode by setting `<beamOrigin [...] rotations="local">`, where axes are rotated. By default, axes are kept fixed in the `global` mode. Also see [rotations section](Platforms#rotations) of the page on platforms.
 
+The x, y, z coordinates of the position of the origin of the laser beam are set in the following coordinate system:
+![image](uploads/beam_origin/beam_origin.png)
+
 Emitter:
 
 * `beamDivergence_rad`: the ![formula](https://render.githubusercontent.com/render/math?math=$1/e^2$) beam divergence full-angle [rad] (default: 0.0003). If a technical sheet gives the beam divergence at the ![formula](https://render.githubusercontent.com/render/math?math=$1/e$) power points or at 50% peak intensity (full width half maximum/FWHM), it has to be converted:  
@@ -84,7 +87,7 @@ Detector:
 
 * `rangeMin_m`: Minimum range in m
 * `accuracy_m`: Sensor accuracy in m
-* `maxNOR`: Maximum number of returns per pulse, e.g., if maxNOR equals 1, only the first return is recorded for each pulse. If maxNOR is 0 (default), the number of returns per pulse is not limited. 
+* `maxNOR`: Maximum number of returns per pulse, e.g., if maxNOR equals 1, only the first return is recorded for each pulse. If `maxNOR` is 0 (default), the number of returns per pulse is not limited. 
 
 Other parameters:
 
@@ -225,6 +228,7 @@ There is a number of full waveform (FWF) settings that are specified in the `<FW
 | `averagePower_w` | 4.0 |  |
 | `maxNOR` | 0 | Maximum number of returns per pulse. If maxNOR = 0 (default), there is no limit to the number of returns per pulse. |
 | `rangeMin_m` | 0.0 |  |
+| `rangeMax_m` | inf | default: maximum range of a `double`, i.e., 1.8·10<sup>308</sup> |
 | `scanFreqMin_Hz` | 0.0 |  |
 | `scanFreqMax_Hz` | 0.0 |  |
 | `scanAngleMax_deg` | 0.0 |  |

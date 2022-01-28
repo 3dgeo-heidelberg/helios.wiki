@@ -9,7 +9,7 @@ You will also find a `data` subfolder with a number of example surveys, scanners
 To compile `HELIOS++` from source, please follow the instructions given in the `BUILDME` file of the repository. Setting up the complete build chain from scratch should be possible in a few hours (including download times).
 
 ## Running test cases
-To avoid unexpected behavior, we suggest to run the test cases after installation. To do this, open a Command Prompt or PowerShell Window (or another terminal application), navigate to the path where you have extracted `helios++`, and run
+To avoid unexpected behavior, we suggest to run the test cases after installation. To do this, open a Command Prompt or PowerShell Window (or another terminal application), navigate to the path where you have extracted `HELIOS++`, and run
 
     run\helios --test
 
@@ -27,6 +27,9 @@ TEST Plane fitter test                                    [PASSED]
 TEST LadLut test                                          [PASSED]
 TEST Platform physics test                                [PASSED]
 TEST Scene part split test                                [PASSED]
+TEST Rigid motion test                                    [PASSED]
+TEST Fluxionum test                                       [PASSED]
+TEST HPC test                                             [PASSED]
 ```
 
 Be sure to also check if the return code is zero (environment variable ERRORLEVEL), e.g. on Windows:
@@ -93,34 +96,84 @@ Currently, the following arguments are supported:
         By default: full waveform noise is disabled
 
 --fixedIncidenceAngle : Use this flag to use fixed incidence angle
-        Fixed incidence angle of exactly 0.0 will be considered for all 
-		intersections
+        Fixed incidence angle of exactly 0.0 will be considered for all intersections
 
 --seed <seed>: Specify the seed for randomness generation
         It can be an intenger, a decimal or a timestamp with format
         YYYY-mm-DD HH::MM::SS
                 By default: a random seed is generated
 
---lasOutput : Use this flag to generate the output point cloud in LAS format (v 1.0)
+--gpsStartTime <string>: Specify a fixed start time for GPS
+        It can be either a posix timestamp or a"YYYY-MM-DD hh:mm:ss" date time string
+                By default: An empty string "" is used, which leads to
+                        using current system time
+
+--lasOutput : Use this flag to generate the output point cloud in LAS format (v 1.4)
+
+--las10: Use this flag to write in LAS format (v 1.0)
 
 --zipOutput : Use this flag to generate compressed output
 
 --lasScale : Specify the decimal scale factor for LAS output
 
+--parallelization <integer> : Specify the parallelization strategy
+        0 for a static/dynamic chunk based parallelization and 1 for a
+        warehouse based one.
+                By default: Static/dynamic chunk based strategy is used
+
 -j or --njobs or --nthreads <integer> : Specify the number of
         jobs to be used to compute the simulation
                 By default: all available threads are used
+
+--chunkSize <integer> : Specify the chunk size to be used for
+        parallel computing. If a negative number is given, then its
+        absolute value is used as starting size of the dynamic chunk-size strategy.
+        Positive numbers specify the size for a static chunk-size strategy
+                By default: -32
+
+--warehouseFactor <integer> : Specify the warehouse factor.
+        The number of tasks in the warehouse would be k times the
+        number of workers. The greater the factor, the less the
+        probability of idle cores but the greater the memory consumption.
+                By default: 4
 
 --rebuildScene : Force scene rebuild even when a previously
         built scene is available
                 By default: previous scene is used if found
 
+--kdt <integer> : Specify the type of KDTree to be built for for the scene
+                Default 1 is for the simple KDTree based on median  balancing, 2 for
+                        the SAH based KDTree, 3 for the SAH with best axis
+                        based KDTree and 4 for a fast SAH approximation
+
+--kdtJobs <integer> : Specify the number of threads to be used for building the KDTree.
+        If 1, then the KDTree will be built in a sequential fashion
+        If >1, then the KDTree will be built in a parallel fashion
+        If 0, then the KDTree will be built using as many threads as available
+
+--kdtGeomJobs <integer> : Specify the number of threads to be used for building the
+        upper nodes of the KDTree (geometry-level parallelization).
+        If 1, then there is no geometry-level parallelization
+        If >1, then geometry-level parallelization uses as many threads as specified.
+        If 0, then geometry-level parallelization uses as many threads as node-level.
+
+--sahNodes <integer> : Specify how many nodes must be used by the
+        Surface Area Heuristic when building a SAH based KDTree
+                By default it is 21. More nodes lead to a best search process
+                        to find split position, at the expenses of a
+                        greater computational cost. When using a fast SAH
+                        approximation it is recommended to set this to 32.
+
 --disablePlatformNoise : Disable platform noise, no matter
         what is specified on XML files
                 By default: XML specifications are considered
 
+--disableLegNoise : Disable leg noise, no matter what is
+        specified on XML files
+                By default: XML specifications are considered
+
 --logFile : Logging will be outputted to a file, not only
-        to standard output
+        to standard output.
                 By default: logging will be written to standard output
 
 --logFileOnly : Logging will be outputted ONLY to a file
@@ -130,6 +183,9 @@ Currently, the following arguments are supported:
         By default: only information and errors are reported
 
 -q or --quiet : Specify the verbosity level to errors only
+        By default: only information and errors are reported
+
+-vt : Specify the verbosity level to time and errors only
         By default: only information and errors are reported
 
 -v : Specify the verbosity level to errors, information and warnings
@@ -153,9 +209,9 @@ The **platform XML** contains the definition of different platforms, such as a s
 
 The **scanner XML** contains scanner specifications like beam divergence, accuracy, deflector type, pulse frequency or pulse length. Similar to the platforms, a number of scanners are predefined in `scanners_als.xml` and `scanners_tls.xml` in the `data`-folder.
 
-HELIOS++ comes with a folder structure which helps in storing and finding these compartments. It is therefore recommended to work in the provided folder structure:
+`HELIOS++` comes with a folder structure which helps in storing and finding these compartments. It is therefore recommended to work in the provided folder structure:
 
-![image](uploads/3ee213927b688a2a11ae0733217b0d89/image.png)
+![Screenshot 2021-12-29 222858](https://user-images.githubusercontent.com/41050948/147704795-86fb085d-3148-464d-aa38-6092777be81f.png)
 
 The paths pointing from the **survey XML** file to the other XML files can be set *relative* or *absolute*. Note that *relative* paths always **relate to the current working directory**, i.e. the directory where `helios` was called from. They hence usually start with `data/`, when following the suggested folder structure.
 
@@ -181,8 +237,8 @@ To become familiar with the inputs and outputs of `HELIOS++`, check out the vari
 
 | survey.xml | Scene | Input Geometry | Platform | Scanner | Comments |
 | ---------- | ----- | -------------- | -------- | ------- | -------- |
-| demo/als_hd_demo_tiff.xml | Heidelberg area | GeoTIFF (25 m resolution) | SR-22 Airplane | *LEICA* ALS50-II | Just a terrain model, demonstration how to define and use default scanner settings |
-| demo/tls_arbaro_demo.xml | Tree models on terrain (plane) | OBJ-models, geometric primitives | Tripod | *RIEGL* VZ-400 | demonstration how to define and use default scanner settings |
+| demo/als_hd_demo_tiff.xml | Heidelberg area | GeoTIFF (25 m resolution) | SR-22 Airplane | *LEICA* ALS50-II | Just a terrain model, demonstration how to define and use default scanner settings|
+| demo/tls_arbaro_demo.xml | Tree models on terrain (plane) | OBJ-models, geometric primitives | Tripod | *RIEGL* VZ-400 | demonstration how to define and use default scanner settings, scene: demonstration of the `up` parameter of for the objloader |
 | demo/mls_wheat_demo.xml | Wheat models on terrain (plane) | OBJ-models, geometric primitives | Tractor | *RIEGL* VZ-400 |  |
 | toyblocks/als_toyblocks.xml | Toyblocks on terrain (plane) | Geometric primitives | SR-22 Airplane | *RIEGL* VQ-880-G | |
 | toyblocks/uls_toyblocks_stop_and_turn.xml | Toyblocks on terrain (plane) | Geometric primitives | Quadcopter | *RIEGL* VUX 1-UAV | `stopAndTurn`-mode |
@@ -190,6 +246,6 @@ To become familiar with the inputs and outputs of `HELIOS++`, check out the vari
 | toyblocks/mls_toyblocks.xml | Toyblocks on terrain (plane) | Geometric primitives | Car | *RIEGL* VUX 1-UAV | |
 | toyblocks/tls_toyblocks.xml | Toyblocks on terrain (plane) | Geometric primitives | Tripod | *RIEGL* VZ-400 | |
 | voxels/tls_sphere_xyzloader.xml | Sphere and terrain (plane) | ASCII Point cloud (x y z) | Tripod | *RIEGL* VZ-400 | |
-| voxels/tls_sphere_xyzloader_rgb_normals.xml | Sphere and terrain (plane) | ASCII Point cloud (x y z r g b nx ny nz) | Tripod  |*RIEGL* VZ-400 | |
+| voxels/tls_sphere_xyzloader_normals.xml | Sphere and terrain (plane) | ASCII Point cloud (x y z nx ny nz) | Tripod  |*RIEGL* VZ-400 | |
 | voxels/als_detailedVoxels_mode_comparison.xml | Tree models on terrain (plane) | detailedVoxels | SR-22 Airplane | *RIEGL* LMS-Q780 | FWFSettings demonstrated |
 | voxels/uls_detailedVoxels_mode_comparison.xml | Tree models on terrain (plane) | detailedVoxels | Quadcopter | *RIEGL* VUX 1-UAV | FWFSettings demonstrated |

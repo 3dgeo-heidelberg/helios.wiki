@@ -2,7 +2,22 @@ If you are just getting started with `pyhelios`, we recommend to read the [pyhel
 
 # Transformations
 
-With `pyhelios`, we can add coordinate transformation filters to the entire scene or to individual sceneparts. They have to be applied after building a simulation (with `pyhelios.Simulation()` and before loading a survey (with `sim.loadSurvey()`).
+With `pyhelios`, we can add coordinate transformation filters to the entire scene or to individual sceneparts. They can be applied with the `SimulationBuilder`. We first create a `SimulationBuilder` object as shown in [pyhelios: Getting-Started](Python-bindings-🐍-getting-started), using `tls_arbaro_demo.xml` as our demo survey.
+
+```python
+import pyhelios 
+
+pyhelios.loggingQuiet()
+# Build simulation parameters
+simBuilder = pyhelios.SimulationBuilder(
+        'data/surveys/demo/tls_arbaro_demo.xml',
+        'assets/',
+        'output/'
+    )
+simBuilder.setNumThreads(0)
+simBuilder.setLasOutput(True)
+simBuilder.setZipOutput(True)
+```
 
 ## Rotate
 
@@ -17,7 +32,7 @@ q0 = cos(90/2)
 q1 = 0
 q2 = 0
 q3 = sin(90/2)
-sim.addRotateFilter(q0, q1, q2, q3, "") 
+simBuilder.addRotateFilter(q0, q1, q2, q3, "") 
 ```
 
 Rotation of a specific scenepart:
@@ -30,7 +45,7 @@ q1 = 0
 q2 = 0
 q3 = sin(90/2)
 sp_id = "1" # First element in the scene XML file or the element, for which <part id="1"> was explicitly defined
-sim.addRotateFilter(q0, q1, q2, q3, sp_id)
+simBuilder.addRotateFilter(q0, q1, q2, q3, sp_id)
 ```
 
 ## Translate
@@ -40,7 +55,7 @@ The `addTranslateFilter` function takes four arguments: The magnitude of transla
 ```python
 t = [0, 0, 2] #translate upwards by two units
 sp_id = "1" # First element in the scene XML file or the element, for which <part id="1"> was explicitly defined
-sim.addTranslateFilter(t[0], t[1], t[2], sp_id)
+simBuilder.addTranslateFilter(t[0], t[1], t[2], sp_id)
 ```
 
 ## Scale
@@ -50,25 +65,24 @@ The `addScaleFilter` function takes two arguments: The scaling factor and the sc
 ```python
 s = 5    # scale by factor 5
 sp_id = "1" # First element in the scene XML file or the element, for which <part id="1"> was explicitly defined
-sim.addScaleFilter(a, sp_id) 
+simBuilder.addScaleFilter(s, sp_id) 
 ```
 
-# The survey
-Once we loaded a survey as shown in [python bindings](https://github.com/3dgeo-heidelberg/helios/wiki/python-bindings), we have numerous options to obtain and change the characteristics of all components of our simulation.
+After this, we can build the survey: 
 
 ```python
-sim.loadSurvey(
-        True,       # Leg Noise Disabled FLAG
-        True,       # Rebuild Scene FLAG
-        False,      # Write Waveform FLAG
-        False,      # Calc Echowidth FLAG
-        False,      # Full Wave Noise FLAG
-        True        # Platform Noise Disabled FLAG
-    )
+simB = simBuilder.build()
+```
 
+The `build()`-function returns a `SimulationBuild` object.
+
+# The survey
+Once we built a survey, we have numerous options to obtain and change the characteristics of all components of our simulation. Note that after the steps above, `simB` is a `SimulationBuild` object. To access the `Simulation` itself, we have to call `simB.sim`. 
+
+```python
 # obtain survey path and name
-survey_path = sim.getSurveyPath()
-survey = sim.getSurvey()
+survey_path = simB.sim.getSurveyPath()
+survey = simB.sim.getSurvey()
 survey_name = survey.name
 ```
 
@@ -84,7 +98,7 @@ If the survey was already started, the length will automatically be calculated a
 # The Scanner
 
 ```python
-scanner = sim.getScanner()
+scanner = simB.sim.getScanner()
 # print scanner characteristics (device, average power, beam divergence, wavelength, atmospheric visibility)
 print(scanner.toString())
 ```
@@ -159,7 +173,7 @@ Each leg has scanner settings and platform settings, like in the XML file (see [
 import numpy as np
 
 # get the first leg
-leg = sim.getLeg(0)
+leg = simB.sim.getLeg(0)
 
 # scanner settings
 leg.getScannerSettings().active        # boolean; True or False
@@ -202,12 +216,9 @@ leg.getPlatformSettings().z
 When loading a survey, a shift is applied to the scene and to each leg. We can obtain this shift:
 
 ```python
-scene = sim.getScene()
+scene = simB.sim.getScene()
 shift = scene.getShift()
-print('Shift = {x},{y},{z}'
-          .format(x=shift.x, 
-                  y=shift.y, 
-                  z=shift.z))
+print(f'Shift = {shift.x},{shift.y},{shift.z}')
 ```
 Example output for `data/toyblocks/als_toyblocks.xml`:
 ```console
@@ -216,14 +227,13 @@ Shift = -50.0,-70.0,-0.233912
 
 Using a for-loop, we can get all leg positions. Note that we add the `shift` to obtain the coordinates as specified in the XML-file:
 ```python
-for i in range(sim.getNumLegs()):
-    leg = sim.getLeg(i)
-    print('Leg {n}\tposition = {x},{y},{z}\tactive = {active}'
-          .format(n = i,
-                  x=leg.getPlatformSettings().x+shift.x, 
-                  y=leg.getPlatformSettings().y+shift.y, 
-                  z=leg.getPlatformSettings().z+shift.z,
-                  active=leg.getScannerSettings().active))
+for i in range(simB.sim.getNumLegs()):
+    leg = simB.sim.getLeg(i)
+    print(f'Leg {i}\tposition = '
+          f'{leg.getPlatformSettings().x+shift.x},'
+          f'{leg.getPlatformSettings().y+shift.y},'
+          f'{leg.getPlatformSettings().z+shift.z}\t'
+          f'active = {leg.getScannerSettings().active}')
 ```
 Example output for `data/toyblocks/als_toyblocks.xml`:
 ```console
@@ -239,8 +249,9 @@ We can also use a for-loop to create new legs.
 Here an example, where we initiate a simulation with a survey with no legs and then create the legs in the python file.
 
 ```python
-# pyhelios import
 import pyhelios
+import os
+pyhelios.loggingDefault()
 
 default_survey_path = 'data/surveys/default_survey.xml'
 
@@ -248,53 +259,40 @@ default_survey_path = 'data/surveys/default_survey.xml'
 survey = """
 <?xml version="1.0" encoding="UTF-8"?>
 <document>
-    <survey name="scan_building" scene="data/scenes/toyblocks/toyblocks_scene.xml.xml#toyblocks_scene" platform="data/platforms.xml#sr22" scanner="data/scanners_als.xml#leica_als50">
+    <survey name="scan_building" scene="data/scenes/toyblocks/toyblocks_scene.xml#toyblocks_scene" platform="data/platforms.xml#sr22" scanner="data/scanners_als.xml#leica_als50">
     </survey>
 </document>
 """
 
-with open(os.path.join(helios_path, default_survey_path), "w") as f:
+with open(default_survey_path, "w") as f:
     f.write(survey)
 
-## this is an alternative, direct way to create a simulation object
-## while the result is the same, this approach is discouraged because
-## no type checking is done, and default values cannot easily be set
+simBuilder = pyhelios.SimulationBuilder(
+        default_survey_path,
+        'assets/',
+        'output/'
+    )
+simBuilder.setSimFrequency(10)
+simBuilder.setLasOutput(True)
 
-sim = pyhelios.Simulation(
-    default_survey_path,
-    'assets/',
-    'output/',
-    0,  # Num Threads
-    True,  # LAS output FLAG
-    False  # Zip output FLAG
-)
-sim.simFrequency = 10
-sim.finalOutput = True
-sim.loadSurvey(
-    True,  # Leg Noise Disabled FLAG
-    True,  # Rebuild Scene FLAG
-    False,  # Write Waveform FLAG
-    False,  # Calc Echowidth FLAG
-    False,  # Full Wave Noise FLAG
-    True  # Platform Noise Disabled FLAG
-)
+simB = simBuilder.build()
 
 waypoints = [
- [ 100. -100.]
- [-100. -100.]
- [-100.  -50.]
- [ 100.  -50.]
- [ 100.    0.]
- [-100.    0.]
- [-100.   50.]
- [ 100.   50.]
- [ 100.  100.]
- [-100.  100.]]
+ [ 100., -100.],
+ [-100., -100.],
+ [-100.,  -50.],
+ [ 100.,  -50.],
+ [ 100.,    0.],
+ [-100.,    0.],
+ [-100.,   50.],
+ [ 100.,   50.],
+ [ 100.,  100.],
+ [-100.,  100.]]
 altitude = 100
 speed = 150
-shift = sim.getScene().getShift()
+shift = simB.sim.getScene().getShift()
 for j, wp in enumerate(waypoints):
-    leg = sim.newLeg(j)
+    leg = simB.sim.newLeg(j)
     leg.getPlatformSettings().x = wp[0]-shift.x
     leg.getPlatformSettings().y = wp[1]-shift.y
     leg.getPlatformSettings().z = altitude-shift.z
@@ -310,14 +308,13 @@ Of course, you could set other scanner and platform settings in the for-loop as 
 We already learned how to find out the scene shift. There are many more functions to investigate and manipulate the scene. 
 
 ```python
-scene = sim.getScene()
+scene = simB.sim.getScene()
 shift = scene.getShift()
 aabb = scene.getAABB()    # get the axis aligned bounding box
 # print AABB coordinates
 minpos = aabb.getMinVertex().getPosition()
 maxpos = aabb.getMaxVertex().getPosition()
-print('minpos = ({xmin}, {ymin}, {zmin}), maxpos = ({xmax}, {ymax}, {zmax})'
-          .format(xmin=minpos.x, ymin=minpos.y, zmin=minpos.z, xmax=maxpos.x, ymax=maxpos.y, zmax=maxpos.z))
+print(f'minpos = ({minpos.x}, {minpos.y}, {minpos.y}), maxpos = ({maxpos.x}, {maxpos.y}, {maxpos.z})')
 ```
 
 We can also create new triangles and detailed voxels 
@@ -330,30 +327,25 @@ We can also create new triangles and detailed voxels
 # The primitive
 
 ```python
-scene = sim.getScene()
+scene = simB.sim.getScene()
 # access a primitive
 prim0 = scene.getPrimitive(0) # get first primitive
 # we can then access the centroid, the axis aligned bounding box (AABB), the material and more
 centr0 = prim0.getCentroid() # coordinates can then be accessed as centr0.x, centr0.y, centr0z
-print('prim0 centroid = ({x}, {y}, {z})\n'
-          .format(x=centr0.x-shift.x, y=centr0.y-shift.y, z=centr0.z-shift.z))
+print(f'prim0 centroid = ({centr0.x-shift.x}, {centr0.y-shift.y}, {centr0.z-shift.z})\n')
 prim0_aabb = prim0.getAABB()
 minpos_p0 = prim0_aabb.getMinVertex().getPosition()
 maxpos_p0 = prim0_aabb.getMaxVertex().getPosition()
-print('AABB of prim0:\n\tminpos = ({xmin}, {ymin}, {zmin}),\n\tmaxpos = ({xmax}, {ymax}, {zmax})\n'
-          .format(xmin=minpos_p0.x-shift.x, ymin=minpos_p0.y-shift.y, zmin=minpos_p0.z-shift.z,
-                  xmax=maxpos_p0.x-shift.x, ymax=maxpos_p0.y-shift.y, zmax=maxpos_p0.z-shift.z))
+print(f'AABB of prim0:\n\tminpos = ({minpos_p0.x-shift.x}, {minpos_p0.y-shift.y}, {minpos_p0.z-shift.z}),'
+      f'\n\tmaxpos = ({maxpos_p0.x-shift.x}, {maxpos_p0.y-shift.y}, {maxpos_p0.z-shift.z})\n')
 n_vertices = prim0.getNumVertices()
-print("Number of vertices: {}".format(n_vertices))
+print(f'Number of vertices: {n_vertices}')
 # Each vertex has a position and a normal
 for i in range(n_vertices):
     v = prim0.getVertex(i).getPosition()
     n = prim0.getVertex(i).getNormal()
-    print("Position of \tvertex {n}:\t({x:.3f}, {y:.3f}, {z:.3f})\n"
-          "Normal of \tvertex {n}:\t({nx:.3f}, {ny:.3f}, {nz:.3f})"
-         .format(n=i,
-                 x=v.x-shift.x,y=v.y-shift.y,z=v.z-shift.z,
-                 nx=n.x,ny=n.y,nz=n.z))
+    print(f'Position \tof vertex {i}:\t({v.x-shift.x:.3f}, {v.y-shift.y:.3f}, {v.z-shift.z:.3f})\n'
+          f'Normal \t\tof vertex {i}:\t({n.x:.3f}, {n.y:.3f}, {n.z:.3f})')
 
 # To do: Update(), getIncidenceAngle(), getRayIntersection(), getRayIntersectionDistance()
 ```
@@ -361,34 +353,26 @@ for i in range(n_vertices):
 ## The Material
 
 ```python
-scene = sim.getScene()
+scene = simB.sim.getScene()
 # access a primitive
 prim0 = scene.getPrimitive(0) # get first primitive
 mat0 = prim0.getMaterial()
-print('Material info:\n'
-      'name:\t\t{name}\n'
-      'isGround:\t{g}\n'
-      'filepath:\t{path}\n'
-      'reflectance:\t{ref}\n'
-      'specularity:\t{spec}\tspecular exponent:\t{s_e}\n'
-      'classification:\t{cl}\n'
-      'spectra:\t{spectra}\n'
-      'ka0: {ka0:.2f}\tkd0: {kd0:.2f}\tks0: {ks0:.2f}\n'
-      'ka1: {ka1:.2f}\tkd1: {kd1:.2f}\tks1: {ks1:.2f}\n'
-      'ka2: {ka2:.2f}\tkd2: {kd2:.2f}\tks2: {ks2:.2f}\n'
-      'ka3: {ka3:.2f}\tkd3: {kd3:.2f}\tks3: {ks3:.2f}\n'
-      .format(name=mat.name,
-             g=mat.isGround,
-             path=mat.matFilePath,
-             ref=mat.reflectance,
-             spec=mat.specularity,
-             s_e=mat.specularExponent,
-             cl=mat.classification,
-             spectra=mat.spectra,
-             ka0=mat.ka0, ka1=mat.ka1, ka2=mat.ka2, ka3=mat.ka3,
-             kd0=mat.kd0, kd1=mat.kd1, kd2=mat.kd2, kd3=mat.kd3,
-             ks0=mat.ks0, ks1=mat.ks1, ks2=mat.ks2, ks3=mat.ks3))
+print(f'Material info:\n'
+      'name:\t\t{mat.name}\n'
+      'isGround:\t{mat.isGround}\n'
+      'filepath:\t{mat.matFilePath}\n'
+      'reflectance:\t{mat.reflectance}\n'
+      'specularity:\t{mat.specularity}\tspecular exponent:\t{mat.specularExponent}\n'
+      'classification:\t{mat.classification}\n'
+      'spectra:\t{mat.spectra}\n'
+      'ka0: {mat.ka0:.2f}\tkd0: {mat.kd0:.2f}\tks0: {mat.ks0:.2f}\n'
+      'ka1: {mat.ka1:.2f}\tkd1: {mat.kd1:.2f}\tks1: {mat.ks1:.2f}\n'
+      'ka2: {mat.ka2:.2f}\tkd2: {mat.kd2:.2f}\tks2: {mat.ks2:.2f}\n'
+      'ka3: {mat.ka3:.2f}\tkd3: {mat.kd3:.2f}\tks3: {mat.ks3:.2f}\n')
 ```
 
 ## The Scenepart
 
+```python
+# To do
+```
