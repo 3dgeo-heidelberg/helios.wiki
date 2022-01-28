@@ -1,0 +1,43 @@
+site_name: helios++ documentation
+docs_dir: D:\lwiniwarter\Projects\helios\helios-plusplus.wiki
+use_directory_urls: false
+extra_javascript: 
+    - https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js?config=TeX-AMS-MML_HTMLorMML
+    - fixlinks.js
+markdown_extensions:
+    - mdx_math:
+        use_gitlab_delimiters: true
+    - toc
+    - extra
+    - tables
+    - fenced_code
+    - pymdownx.tasklist:
+        custom_checkbox: true        
+    - pymdownx.highlight
+    - pymdownx.superfences
+theme:
+  logo: geO_BW.png
+  favicon: geO.png
+  name: material
+  palette:
+    primary: green
+    accent: teal 
+  features:
+    - search.highlight
+nav:
+- 'Home': 'Main-page.md'
+- 'First steps': 'First-steps.md'
+- 'XML definitions':
+    - 'Survey': 'Survey.md'
+    - 'Scene': 'Scene.md'
+    - 'Scanner': 'Scanners.md'
+    - 'Platform': 'Platforms.md'
+- 'Random errors': 'Error-sources-and-randomness-control.md'
+- 'Fullwave processing': 'Fullwave.md'
+- 'Output': 'Output.md'
+- 'Change log': 'Change-log.md'
+- 'pyhelios - getting started': 'Python-bindings-🐍-Getting-started.md'
+- 'pyhelios - scene manipulation': 'Python-bindings-🐍-Scene-manipulation.md'
+- 'References':
+    - 'Research using HELIOS': 'Research-using-HELIOS.md'
+    - 'References': 'References.md'

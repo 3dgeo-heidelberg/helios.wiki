@@ -9,5 +9,4 @@ var links = document.getElementsByTagName('a');
 			} else {
 				thisLink.setAttribute('href', attr + ".html");
 			}
-        }
     }
