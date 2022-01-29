@@ -130,7 +130,7 @@ This platform would be compatible with e.g., the `riegl_vux-1uav`. Using the rot
 | ------ | ------ | ------ |
 | `stripId` | - | Legs with the same `stripId` will be grouped and written to a single output file, named by the `stripId`. Legs with no `stripId` are considered as separate strips and numbered consecutively (`leg000`, `leg001`, etc.). |
 
-### `<platformSettings [...]/>` within `<leg>` tag
+### `<platformSettings [...]/>` within the `<leg>` tag
 
 | Attribute | Default value | Comment |
 | ------ | ------ | ------ |
@@ -144,7 +144,7 @@ This platform would be compatible with e.g., the `riegl_vux-1uav`. Using the rot
 | `slowdownEnabled` | true | Boolean, specific to multicopter |
 | `yawAtDeparture_deg` | Align to 2nd waypoint | Specific to multicopter |
 
-### `scannerSettings [...]/>` within `<leg>` tag
+### `scannerSettings [...]/>` within the `<leg>` tag
 
 | Attribute | Default value | Comment |
 | ------ | ------ | ------ |
