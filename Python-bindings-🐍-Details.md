@@ -147,11 +147,11 @@ deflector = scanner.getBeamDeflector()
 
 ## Beam detector
 
-
 ```python
 detector = scanner.getDetector()
 detector.accuracy
 detector.rangeMin
+detector.rangeMax
 ```
 
 ## Scanner fullwave settings
@@ -191,14 +191,24 @@ leg.getScannerSettings().headRotateStop
 leg.getScannerSettings().headRotatePerSec
 ```
 
-Scanner Settings may be defined through a template (see [Scanner settings](https://github.com/3dgeo-heidelberg/helios/wiki/Survey#scanner-settings)). The template can be accessed for a given ScannerSettings instance:
+Scanner Settings and platform settings may be defined through a template (see [Scanner settings and platform settings](https://github.com/3dgeo-heidelberg/helios/wiki/Survey#scanner-settings-and-platform-settings)). The template can be accessed for a given ScannerSettings or PlatformSettings instance:
 
 ```python
 ss = leg.getScannerSettings()
 if ss.hasTemplate():
-    tmpl = ss.getTemplate()
-    print(tmpl.id) # Print the template's ID
+    ss_tmpl = ss.getTemplate()
+    print(ss_tmpl.pulseFreq)  # Print the pulse frequency defined in the template
+    print(ss_tmpl.id) # Print the template's ID
     # Do other stuff with tmpl here, e.g. modify tempate scanner settings
+```
+
+```python
+ps = leg.getScannerSettings()
+if ps.hasTemplate():
+    ps_tmpl = ss.getTemplate()
+    print(ps_tmpl.id) # Print the template's ID
+    print(ps_tmpl.movePerSec)  # Print the platform speed defined in the template
+    print(ps_tmpl.z)  # Print the platform altitude defined in the template
 ```
 
 ```python
