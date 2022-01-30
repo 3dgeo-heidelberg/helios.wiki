@@ -1,4 +1,4 @@
-If you are just getting started with `pyhelios`, we recommend to read the [pyhelios: Getting-Started](Python-bindings-🐍-getting-started) page first. In the following, we will explain more details on how we can access info about the survey and the scene and manipulate these.
+If you are just getting started with `pyhelios`, we recommend to read the [pyhelios: Getting-Started](Python-bindings-🐍-getting-started) page first. In the following, we will explain more details on how to access information about the survey and the scene and how to manipulate these.
 
 # Transformations
 
