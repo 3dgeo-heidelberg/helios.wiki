@@ -1,4 +1,4 @@
-If you are just getting started with `pyhelios`, we recommend to read the [pyhelios: Getting-Started](Python-bindings-🐍-getting-started) page first. In the following, we will explain how to manipulate [Scene](Scene) objects using the `Python` bindings.
+If you are just getting started with `pyhelios`, we recommend to read the [pyhelios: Getting-Started](Python-bindings-🐍-getting-started) page first. In the following, we will explain more details on how we can access info about the survey and the scene and manipulate these.
 
 # Transformations
 
@@ -193,7 +193,7 @@ leg.getScannerSettings().headRotatePerSec
 
 Scanner Settings may be defined through a template (see [Scanner settings](https://github.com/3dgeo-heidelberg/helios/wiki/Survey#scanner-settings)). The template can be accessed for a given ScannerSettings instance:
 
-```
+```python
 ss = leg.getScannerSettings()
 if ss.hasTemplate():
     tmpl = ss.getTemplate()
