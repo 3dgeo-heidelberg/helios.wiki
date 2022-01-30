@@ -18,7 +18,7 @@
 
  [Python bindings 🐍 Getting started](Python-bindings-🐍-Getting-started)
 
- [Python bindings 🐍 Scene manipulation](Python-bindings-🐍-Scene-manipulation)
+ [Python bindings 🐍 Scene manipulation](Python-bindings-🐍-Details)
 
  [pyhelios 🐍 The util subpackage](pyhelios-🐍-The-util-subpackage)
 
