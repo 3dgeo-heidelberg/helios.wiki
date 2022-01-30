@@ -13,40 +13,46 @@ Linking to the different components is done by specifying the absolute or relati
 
 Optionally, a `seed` can be specified in the `<survey>`-tag to control random numbers. This is explained in detail on the page [Error sources and randomness control](Error-sources-and-randomness-control).
 
-## Scanner settings
-Scanner settings are defined at the document level **before** the `<survey>`-tag and/or within the `<leg>`-tags.
-Setting one or more templates with defined scanner settings at the beginning of the file enables the reuse of these settings for the different legs. Within the `<scannerSettings>` in each `<leg>`, the globally defined scanner settings can be referenced by an ID using the `template` parameter.
-Alternatively, all scanner settings can be given explicitly in the `<scannerSettings>` of the `<leg>`. Templates can also be combined with single values. In this case, the explicitly defined values will override the ones specified in the template.
+## Scanner settings and platform settings
+Scanner settings and platform settings are defined at the document level **before** the `<survey>`-tag and/or within the `<leg>`-tags.
+Setting one or more templates with defined scanner settings at the beginning of the file enables the reuse of these settings for the different legs. Within the `<scannerSettings>` or `<platformSettings>` in each `<leg>`, the globally defined settings can be referenced by an ID using the `template` parameter.
+Additionally, all settings can be given explicitly in the `<scannerSettings>` and `platformSettings` of the `<leg>`. If the same setting is defined in a template and in a `leg` which uses the template, the value that is given in the leg is taken. 
+So the priority is always: Leg -> Template -> Default
 
 ```xml
 <?xml version="1.0"?>
 <document>
-        <scannerSettings id="profile1" active="true" pulseFreq_hz="100000" scanAngle_deg="90" scanFreq_hz="50"/>
+        <platformSettings id="platform1" z="35.000" onGround="false" movePerSec_m="5" stopAndTurn="true"/>
+        <scannerSettings id="scanner1" active="true" pulseFreq_hz="100000" scanAngle_deg="90" scanFreq_hz="50" trajectoryTimeInterval_s="0.05"/>
 	<survey name="toyblocks_uls_stopturn" platform="data/platforms.xml#quadcopter" scanner="data/scanners_als.xml#riegl_vux-1uav" scene="data/scenes/toyblocks/toyblocks_scene.xml#toyblocks_scene">
 	<!-- platform: quadcopter, deflector: rotating, stop and turn-mode
         OPTIONAL: detectorSettings and FWFSettings, examples below
-        <detectorSettings accuracy_m="0.001" rangeMin_m="1.5" rangeMax_m="200"/>
-        <FWFSettings winSize_ns="1.5" beamSampleQuality="3"/> -->
+            <detectorSettings accuracy_m="0.001" rangeMin_m="1.5" rangeMax_m="200"/>
+            <FWFSettings winSize_ns="1.5" beamSampleQuality="3"/> -->
+                <!-- leg000 -->
 		<leg>
-			<platformSettings  x="-80.0" y="-50.0" z="35.000" onGround="false" movePerSec_m="5" stopAndTurn="true"/>
-			<scannerSettings template="profile1" trajectoryTimeInterval_s="0.05"/>
+			<platformSettings template="platform1" x="-80.0" y="-50.0"/>
+			<scannerSettings template="scanner1"/>
 		</leg>
+                <!-- leg001 -->
 		<leg>
-			<platformSettings  x="80.0" y="-50.0" z="35.000" onGround="false" movePerSec_m="5" stopAndTurn="true"/>
-			<scannerSettings template="profile1" trajectoryTimeInterval_s="0.05"/>
+			<platformSettings template="platform1" x="80.0" y="-50.0"/>
+			<scannerSettings template="scanner1"/>
 		</leg>
+                <!-- leg002 -->
 		<leg>
-			<platformSettings  x="-80.0" y="50.0" z="35.000" onGround="false" movePerSec_m="5" stopAndTurn="true"/>
-			<scannerSettings template="profile1" pulseFreq_hz="300000" trajectoryTimeInterval_s="0.05"/>
+			<platformSettings template="platform1" x="-80.0" y="50.0"/>
+			<scannerSettings template="scanner1" pulseFreq_hz="300000"/>
 		</leg>
+                <!-- leg003 -->
 		<leg>
-			<platformSettings  x="80.0" y="50.0" z="35.000" onGround="false" movePerSec_m="5"/>
-			<scannerSettings  active="false"/>
+			<platformSettings template="platform1" x="80.0" y="50.0"/>
+			<scannerSettings template="scanner1" active="false"/>
 		</leg>
 	</survey>
 </document>
 ```
-In this example, "profile1" is used for all flight lines (legs), but for the last flight line, the pulse frequency is increased to 300 kHz (all other settings as defined in the `<scannerSettings>` template "profile1").
+In this example, the `platformSettings` template "platform1" is used for all flight lines (legs), so only the x and y position have to be specified for each leg. Furthermore, all legs use the template "scanner1" for the `scannerSettings`. For leg002, the pulse frequency is increased to 300 kHz. Hence, the pulse prequency defined in the template is overridden, all other settings (scan frequency, scan angle, etc.) remain as defined in the template.
 
 ## Detector settings
 In the `detectorSettings`-tag, the accuracy, minimum range and maximum range of the detector can be specified. The `detectorSettings` are defined within the `survey` tag. 
