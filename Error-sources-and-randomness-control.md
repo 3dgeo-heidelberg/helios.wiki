@@ -5,8 +5,7 @@ Additionally, *fullwave* noise adds noise to the bins of the fullwave measuremen
 
 ## Platform noise
 
-Platform noise concerns the position and the attitude, and is specified in the [platform XML](Platforms) file. It corresponds to lever arm and misalignment errors.
-
+Platform noise concerns the position and the attitude, and is specified in the [platform XML](Platforms) file. 
 ```xml
 	<positionXNoise
 		clipMin="0.0" clipMax="0.0" clipEnabled="false" fixedLifespan="1"
