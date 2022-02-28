@@ -351,7 +351,7 @@ Currently, for its calculation `HELIOS++` takes the following factors into accou
 
 HELIOS++ reads material properties from wavefront [MTL material library files](http://paulbourke.net/dataformats/mtl/). Following the standard, these files and their materials are linked to mesh faces using the `mtllib` and `usemtl` statements in the .OBJ file.
 
-For `xyzloader` and `detailesVoxels`, materials can be specified in the XML file for each scenepart.
+For `xyzloader`, `geotiffloader`, and `detailedVoxels`, materials can be specified in the XML file for each scenepart.
 The `matfile` parameter links to a specific material file, similar to the `mtllib` line in .obj files:
 
 ```xml
@@ -417,8 +417,8 @@ There are three `HELIOS`-specific parameters, that can be added to material file
 | `key="intersectionMode"` | `value="transmittive"` | specific to detailedVoxels, <br>e.g. `<param type="string" key="intersectionMode" value="scaled" />` <br>possible values: "transmittive", "scaled", "fixed" |
 | `key="intersectionArgument"` | `value="0.5"` | specific to detailedVoxels scaled mode, <br>e.g. `<param type="double" key="intersectionArgument" value="0.3334" />`<br>used to modify the scaling factor alpha |
 | `key="randomShift"` | `value="false"`  | specific to detailedVoxels scaled mode, <br>e.g. `<param type="boolean" key="randomShift" value="true" />` |
-| `key="matfile"` | use "default" material (xyzloader) or "wood" (detailedVoxels)* | specific to xyzloader and detailedVoxels, <br>e.g. `<param type="string" key="matfile" value="data/sceneparts/arbaro/tree.mtl" />` |
-| `key="matname"` |  use "default" material (xyzloader) or "wood" (detailedVoxels)* | specific to xyzloader and detailedVoxels, <br>e.g. `<param type="string" key="matname" value="leaves" />` |
+| `key="matfile"` | use "default" material (xyzloader) or "wood" (detailedVoxels)* | specific to xyzloader, geotiffloader and detailedVoxels, <br>e.g. `<param type="string" key="matfile" value="data/sceneparts/arbaro/tree.mtl" />` |
+| `key="matname"` |  use "default" material (xyzloader) or "wood" (detailedVoxels)* | specific to xyzloader, geotiffloader and detailedVoxels, <br>e.g. `<param type="string" key="matname" value="leaves" />` |
 | `key="randomMaterials"` | no randomized materials, <br>use "default" material (xyzloader) or "wood" (detailedVoxels)* | specific to xyzloader and detailedVoxels, <br>e.g. `<param type="integer" key="randomMaterials" value="5" />` |
 | `key="randomRange"` | `value="1.0"` if randomized materials requested, <br>else no randomized materials, use "default" material (xyzloader) or "wood" (detailedVoxels)* | specific to xyzloader and detailedVoxels, <br>`<param type="double" key="randomRange" value="0.1" />` |
 | `key="offset"` | `value="0;0;0"`(no translation) | specific to the translate filter, <br>e.g. `<param type="vec3" key="offset" value="5.0;-12.5;0" />` |
