@@ -44,7 +44,7 @@ simBuilder = pyhelios.SimulationBuilder(
 simBuilder.setNumThreads(0)
 simBuilder.setLasOutput(True)
 simBuilder.setZipOutput(True)
-simBuilder.setSimFrequency(0)       # Run without callback
+simBuilder.setCallbackFrequency(0)  # Run without callback
 simBuilder.setFinalOutput(True)     # Return output at join
 simBuilder.setExportToFile(False)   # Disable export pointcloud to file
 simBuilder.setRebuildScene(False)
