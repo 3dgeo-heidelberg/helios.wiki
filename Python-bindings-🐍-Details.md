@@ -282,7 +282,7 @@ simBuilder = pyhelios.SimulationBuilder(
         'assets/',
         'output/'
     )
-simBuilder.setSimFrequency(10)
+simBuilder.setCallbackFrequency(10)
 simBuilder.setLasOutput(True)
 
 simB = simBuilder.build()
