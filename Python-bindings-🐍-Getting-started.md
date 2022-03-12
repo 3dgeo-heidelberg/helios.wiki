@@ -159,7 +159,6 @@ print(f'Trajectory end point : ({end_point.x}, {end_point.y}, {end_point.z})')
 import numpy
 
 output = sim.join()
-measurements_list, trajectory_list = pyhelios.outputToList(output)
 measurements_array, trajectory_array = pyhelios.outputToNumpy(output)
 ```
 
