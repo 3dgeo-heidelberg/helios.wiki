@@ -153,7 +153,7 @@ print(f'Trajectory starting point : ({starting_point.x}, {starting_point.y}, {st
 print(f'Trajectory end point : ({end_point.x}, {end_point.y}, {end_point.z})')
 ```
 
-`pyhelios` contains additional tools for output handling (`pyhelios/output_handling.py`). These allow to convert the trajectory and point outputs to lists or numpy arrays.
+`pyhelios` contains additional tools for output handling (`pyhelios/output_handling.py`). These allow to convert the trajectory and point outputs to numpy arrays.
 
 ```python
 import numpy
@@ -162,13 +162,13 @@ output = sim.join()
 measurements_array, trajectory_array = pyhelios.outputToNumpy(output)
 ```
 
-Columns of the measurements list/array:
+Columns of the measurements array:
 ```
    0      1      2      3      4      5      6      7      8        9         10            11              12            13              14          15 
 [pos.x, pos.y, pos.z, ori.x, ori.y, ori.z, dir.x, dir.y, dir.z, intensity, echoWidth, NumberOfReturns, ReturnNumber, FullwaveIndex, classification, gpsTime]
 ```
 
-Columns of the trajectories list/array:
+Columns of the trajectories array:
 ```
    0      1      2      3       4      5     6
 [pos.x, pos.y, pos.z, gpsTime, roll, pitch, yaw]
