@@ -86,6 +86,7 @@ Simulation has started!
 Simulations can also be paused, resumed and stopped:
 - `sim.start()`
 - `sim.pause()`
+- `sim.resume()`
 - `sim.stop()`
 
 Example:
