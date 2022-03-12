@@ -150,7 +150,7 @@ end_point = trajectories[len(trajectories) -1].getPosition()
 # Access individual x, y and z vals.
 print(f'Trajectory starting point : ({starting_point.x}, {starting_point.y}, {starting_point.z})')
 
-print(f'Trajectory starting point : ({end_point.x}, {end_point.y}, {end_point.z})')
+print(f'Trajectory end point : ({end_point.x}, {end_point.y}, {end_point.z})')
 ```
 
 The package `pyhelios` contains additional tools for output handling (`pyhelios/output_handling.py`). These allow to convert the trajectory and point outputs to lists or numpy arrays. If not executing python from the helios root directory, the path to the helios root directory has to be added to the python path, so the package is found.
