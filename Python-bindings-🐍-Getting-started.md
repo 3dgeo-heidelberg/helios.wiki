@@ -153,7 +153,7 @@ print(f'Trajectory starting point : ({starting_point.x}, {starting_point.y}, {st
 print(f'Trajectory end point : ({end_point.x}, {end_point.y}, {end_point.z})')
 ```
 
-The package `pyhelios` contains additional tools for output handling (`pyhelios/output_handling.py`). These allow to convert the trajectory and point outputs to lists or numpy arrays. If not executing python from the helios root directory, the path to the helios root directory has to be added to the python path, so the package is found.
+The `pyhelios` contains additional tools for output handling (`pyhelios/output_handling.py`). These allow to convert the trajectory and point outputs to lists or numpy arrays.
 
 ```python
 import numpy
