@@ -1,6 +1,6 @@
 # Overview   
 
- [Main page][Main-page]
+ [Main page](Main-page)
 
  [First steps](First-steps)
 
