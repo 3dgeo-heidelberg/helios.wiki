@@ -54,6 +54,8 @@ author = {Lukas Winiwarter and Alberto Manuel {Esmorís Pena} and Hannah Weiser 
 
  [Visualising the simulation](Visualising-the-simulation)
 
+ [Tutorial videos](Tutorial-videos)
+
  [References](References)
 
  [Research using HELIOS or HELIOS++](Research-using-HELIOS)
