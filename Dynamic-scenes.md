@@ -180,7 +180,7 @@ An example of how to configure the different frequencies for a given scene is pr
       <param type="vec3" key="offset" value="-40.0;-5.0;0" />
     </filter>
     <!-- The dynamic motion sequence for the cube -->
-    <dmotion id ="cube_translation" loop="0">
+    <dmotion id="cube_translation" loop="0">
       <motion type="translation" vec="0.001;-0.003;0"/>
     </dmotion>
   </part>
