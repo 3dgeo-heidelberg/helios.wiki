@@ -5,4 +5,4 @@ This page lists all tutorial Videos on HELIOS++ or on the QGIS Plugin AEOS:
 - Demo-Session: Simulation von Laserscanning mit AEOS, dem QGIS Plugin für HELIOS++ at the FOSSGIS conference 2022:
 https://pretalx.com/fossgis2022/talk/JPEZDH/
 
-[![AEOS DEMO Session](https://img.youtube.com/vi/hO2aqacAWVM/hqdefault.jpg)](https://www.youtube.com/watch?v=hO2aqacAWVM "AEOS")
+[![2022 - Simulation von Laserscanning mit AEOS, dem QGIS Plugin für HELIOS++](https://res.cloudinary.com/marcomontalbano/image/upload/v1647686996/video_to_markdown/images/youtube--hO2aqacAWVM-c05b58ac6eb4c4700831b2b3070cd403.jpg)](https://www.youtube.com/watch?v=hO2aqacAWVM "2022 - Simulation von Laserscanning mit AEOS, dem QGIS Plugin für HELIOS++")
