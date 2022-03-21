@@ -8,6 +8,8 @@
 
  [Scene](Scene)
 
+ [Dynamic scene](Dynamic-scenes)
+
  [Platforms](Platforms)
 
  [Scanners](Scanners)
