@@ -24,10 +24,10 @@ A dynamic moving object can be specified through the scene's XML file. This requ
 | ------ | ------ | ------ | ------ |
 | Translation | translation | vec | Add a translation vector |
 | Reflection | reflection | ortho | Reflection with respect to a plane defined by its orthonormal vector |
-| Glide plane | glideplane | ortho, shift| Reflection composed with a translation |
+| Glide plane | glideplane | ortho, shift| Combination of reflection and translation |
 | Rotation | rotation | axis, angle | Rotation around given rotation axis (in degrees) |
-| Helical motion | helical | axis, angle, glide | Rotation composed with a translation (in degrees) |
-| Rotational symmetry | rotsym | axis, angle, center | Rotation composed with a reflection (in degrees) |
+| Helical motion | helical | axis, angle, glide | Combination of rotation and translation (in degrees) |
+| Rotational symmetry | rotsym | axis, angle, center | Combination of rotation and reflection (in degrees) |
 
 Those rigid motions that are defined with respect to an associated linear variety (for instance rotations, because they are associated to a rotation axis which is a 1D linear variety), also support a `selfMode` XML attribute which specifies that the rigid motion must be applied centered with respect to the object. For example, a rotation which is specified with `selfMode="true"` implies that the object will be rotated around itself (i.e., centered at the origin).
 
