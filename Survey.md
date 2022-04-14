@@ -58,11 +58,13 @@ In this example, the `platformSettings` template "platform1" is used for all fli
 
 When the platform is defined from trajectory data, the `<platformSettings>` tag inside a `<leg>` tag can be used to configure the interpolation. The first attribute is the `trajectory`, which is the only mandatory one for interpolated platforms. It can be used to define the path to the trajectory file. A trajectory file can be a simple CSV with neither comments nor header. By default it is expected to have columns with `(time, roll, pitch, yaw, x, y, z)` format. It is also possible to specify an arbitrary data format using the comment `#HEADER: "t", "roll", "pitch", "yaw", "x", "y", "z"`. The previous header definition matches the default column order, but it can be arbitrarily changed to specify any column order as long as the names are correctly spelled. Anything that is specified in the survey XML file will overwrite any specification in the trajectory file.
 
-The column order can be specified simply by adding index attributes to the `<platformSettings>` tag. The `tIndex` attribute can be used to specify the index of the time column, the `xIndex`, `yIndex` and `zIndex` attributes can be used to specify the index of the columns representing the coordinates of the platform and the `rollIndex`, `pitchIndex` and `yawIndex` attributes can be used to specify the index of the columns representing the angles of the platform. The same trajectory file can be repeated among different legs. However, it is only possible to define its column order once. It is very important to prevent multiple column definitions for the same trajectory file in the same XML survey file.
+The column order can be specified simply by adding index attributes to the `<platformSettings>` tag. The `tIndex` attribute can be used to specify the index of the time column, the `xIndex`, `yIndex` and `zIndex` attributes can be used to specify the index of the columns representing the coordinates of the platform and the `rollIndex`, `pitchIndex` and `yawIndex` attributes can be used to specify the index of the columns representing the angles of the platform. The same trajectory file can be repeated among different legs. However, it is only possible to define its column order once. It is very important to prevent multiple column definitions for the same trajectory file in the same XML survey file. By default, it is assumed that angles are given in degrees. Nonetheless, it is possible to give them already in radians. In this last case, the attribute `toRadians` must be explicitly configured as false to prevent an unexpected conversion.
 
-It is also possible to define `tStart` and `tEnd` attributes for the `<platformSettings>` tag. The first one specifies the time of the starting point for the leg, while the second one specifies the time of the ending point. If `tStart` is not specified, the leg will start at the first point in time. If `tEnd` is not specified, the leg will end at the last point in time. When the attribute `teleportToStart` is configured as true, the platform is forced to teleport to the position of the starting point.
+It is also possible to define `tStart` and `tEnd` attributes for the `<platformSettings>` tag. The first one specifies the time of the starting point for the leg, while the second one specifies the time of the ending point. If `tStart` is not specified, the leg will start at the first point in time. If `tEnd` is not specified, the leg will end at the last point in time. When the attribute `teleportToStart` is configured as true, the platform is forced to teleport to the position of the starting point. It is also possible to set the attribute `syncGPSTime` to true. In consequence, the starting GPS time of the simulation will be synchronized with the minimum time value from the input trajectory data.
 
 Since trajectory files are translated to a matrix where each row represents the behavior of the platform at a certain time, it can be interesting to reduce the size of this matrix while minimizing the information loss. This can help to digest big trajectory files, besides facilitating interpolation. That is what `slopeFilterThreshold` attribute can be useful for. When it is configured to a value greater than zero, forward finite differences are used to approximate the derivative for each column, which is then understood as the slope of a linear interpolation by pieces. Whenever the accumulated deviation with respect to the first slope does not exceed the `slopeFilterThreshold`, it is assumed that all intermediary data points can be approximate well enough by a linear interpolation. Therefore, all points but the first and the last one are discarded.
+
+
 
 The following XML snippet defines a platfrom from trajectory data. The first leg follows the entire trajectory. The second leg teleports to the position at `t=4.78` and moves until the position at `t=6.94` is reached. Note that it requires the `teleportToStart` flag to be true, because it needs to start at a previously passed position. The third leg goes from the position at `t=8.02` until the end. In this case, it is not necessary to enable the `teleportToStart` flag because the start time comes after the previous end time. The fourth leg starts again from the very beginning. Since all legs are defined from the same trajectory data, the column specification of the first leg is assumed for all legs.
 
@@ -75,7 +77,11 @@ The following XML snippet defines a platfrom from trajectory data. The first leg
        <FWFSettings beamSampleQuality="3" binSize_ns="0.25" winSize_ns="1"/>
 		<!-- Leg which interpolates the full trajectory -->
        <leg>
-            <platformSettings trajectory="data/trajectories/cycloid.trj" tIndex="0" xIndex="4" yIndex="5" zIndex="6" rollIndex="1" pitchIndex="2" yawIndex="3" slopeFilterThreshold="0.0"/>
+            <platformSettings 
+                trajectory="data/trajectories/cycloid.trj"
+                tIndex="0" xIndex="4" yIndex="5" zIndex="6" rollIndex="1" pitchIndex="2" yawIndex="3"
+                slopeFilterThreshold="0.0" toRadians="true" syncGPSTime="false"
+            />
             <scannerSettings template="scaset" trajectoryTimeInterval_s="0.054"/>
        </leg>
 		<!-- Leg which interpolates the trajectory for all t in [4.78, 6.94] -->
@@ -203,7 +209,9 @@ This platform would be compatible with e.g., the `riegl_vux-1uav`. Using the rot
 | `tStart` | 0 | **Interpolation mode only** Decimal time value |
 | `tEnd` | None | **Interpolation mode only** Decimal time value |
 | `slopeFilterThreshold` | 0.0 | **Interpolation mode only** Decimal threshold |
-| `teleportToStart` | false | **Interpolation mode only** Boolean flag
+| `teleportToStart` | false | **Interpolation mode only** Boolean flag |
+| `toRadians` | true | **Interpolation mode only** Boolean flag |
+| `syncGPSTime` | false | **Interpolation mode only** Boolean flag |
 
 ### `scannerSettings [...]/>` within the `<leg>` tag
 
