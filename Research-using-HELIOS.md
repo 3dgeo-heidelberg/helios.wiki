@@ -1,4 +1,7 @@
-Richter, K. & Maas, H.-G. (2022): Radiometric enhancement of full-waveform airborne laser scanner data for volumetric representation in environmental applications. ISPRS Journal of Photogrammetry and Remote Sensing. DOI: [10.1016/j.isprsjprs.2021.10.021](https://doi.org/10.1016/j.isprsjprs.2021.10.021).
+Kosse S., Vogt O., Wolf M, König M. & Gerhard D. (2022): Digital Twin
+Framework for Enabling Serial Construction. In: Frontiers in Built Environment 8. DOI: [10.3389/fbuil.2022.864722](https://doi.org/10.3389/fbuil.2022.864722).
+
+Richter, K. & Maas, H.-G. (2022): Radiometric enhancement of full-waveform airborne laser scanner data for volumetric representation in environmental applications. In: ISPRS Journal of Photogrammetry and Remote Sensing. DOI: [10.1016/j.isprsjprs.2021.10.021](https://doi.org/10.1016/j.isprsjprs.2021.10.021).
 
 Weiser, H., Winiwarter, L., Anders, K., Fassnacht, F.E. & Höfle, B. (2021): Opaque voxel-based tree models for virtual laser scanning in forestry applications. Remote Sensing of Environment 265, pp. 112641. DOI: [10.1016/j.rse.2021.112641](https://doi.org/10.1016/j.rse.2021.112641).
 
