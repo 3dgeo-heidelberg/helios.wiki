@@ -3,6 +3,8 @@ Framework for Enabling Serial Construction. In: Frontiers in Built Environment 8
 
 Richter, K. & Maas, H.-G. (2022): Radiometric enhancement of full-waveform airborne laser scanner data for volumetric representation in environmental applications. In: ISPRS Journal of Photogrammetry and Remote Sensing. DOI: [10.1016/j.isprsjprs.2021.10.021](https://doi.org/10.1016/j.isprsjprs.2021.10.021).
 
+Wang, D., Puttonen, E. & Casella, E. (2022): A tool for quantifying motion fields of plant movements from point cloud time series</a>. In: International Journal of Applied Earth Observation and Geoinformation 110. DOI: [https://doi.org/10.1016/j.jag.2022.102781] (https://doi.org/10.1016/j.jag.2022.102781). 
+
 Weiser, H., Winiwarter, L., Anders, K., Fassnacht, F.E. & Höfle, B. (2021): Opaque voxel-based tree models for virtual laser scanning in forestry applications. Remote Sensing of Environment 265, pp. 112641. DOI: [10.1016/j.rse.2021.112641](https://doi.org/10.1016/j.rse.2021.112641).
 
 Lecigne, B., Delagrange, S. &amp; Taugourdeau, O. (2021): Annual Shoot Segmentation and Physiological Age Classification from TLS Data in Trees with Acrotonic Growth. In: Forests 12(4). DOI: [10.3390/f12040391](https://doi.org/10.3390/f12040391).
