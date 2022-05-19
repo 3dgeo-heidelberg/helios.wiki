@@ -5,9 +5,7 @@ Richter, K. & Maas, H.-G. (2022): Radiometric enhancement of full-waveform airbo
 
 Wang, D., Puttonen, E. & Casella, E. (2022): A tool for quantifying motion fields of plant movements from point cloud time series</a>. In: International Journal of Applied Earth Observation and Geoinformation 110. DOI: [https://doi.org/10.1016/j.jag.2022.102781](https://doi.org/10.1016/j.jag.2022.102781).
 
-<li>
 Winiwarter, L., Anders, K., Schröder, D. & Höfle, B. (2022): Virtual Laser Scanning of Dynamic Scenes Created From Real 4D Topographic Point Cloud Data. ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences. Vol. V-2-2022, pp. 79-86. DOI: [10.5194/isprs-annals-V-2-2022-79-2022](https://doi.org/10.5194/isprs-annals-V-2-2022-79-2022).
-</li>
 
 Weiser, H., Winiwarter, L., Anders, K., Fassnacht, F.E. & Höfle, B. (2021): Opaque voxel-based tree models for virtual laser scanning in forestry applications. Remote Sensing of Environment 265, pp. 112641. DOI: [10.1016/j.rse.2021.112641](https://doi.org/10.1016/j.rse.2021.112641).
 
