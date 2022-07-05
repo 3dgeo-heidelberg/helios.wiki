@@ -5,6 +5,27 @@
 
 You will also find a `data` subfolder with a number of example surveys, scanners, platforms and scenes. They provide a good starting point for experimentation and are required to pass some of the [test cases](#running-test-cases).
 
+
+### Pre-built binaries (Linux)
+The binaries have been built for Ubuntu 20.04, but may work on other/similar _debian_ systems. Some (less common) libraries are bundled and provided in the .tar.gz file.
+
+To extract the files, run
+```tar -xzvf helios_plusplus_lin.tar.gz```
+
+Then, add the `run` folder to the `LD_LIBRARY_PATH` environment variable. *You need to do this every time you open a new shell or restart your computer!*
+
+```
+cd helios_plusplus_lin/run
+export LD_LIBRARY_PATH=$(pwd):$LD_LIBRARY_PATH
+cd ..
+```
+
+You should then be able to run `helios++`:
+
+```
+run/helios <path to survey file>
+```
+
 ### Compile from source (Windows, Linux)
 To compile `HELIOS++` from source, please follow the instructions given in the `BUILDME` file of the repository. Setting up the complete build chain from scratch should be possible in a few hours (including download times).
 
