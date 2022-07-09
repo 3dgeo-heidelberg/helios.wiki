@@ -184,7 +184,6 @@ leg.getScannerSettings().verticalAngleMin
 leg.getScannerSettings().verticalAngleMax
 leg.getScannerSettings().scanFreq
 leg.getScannerSettings().beamDivAngle
-leg.getScannerSettings().pulseLength
 leg.getScannerSettings().trajectoryTimeInterval
 leg.getScannerSettings().headRotateStart
 leg.getScannerSettings().headRotateStop
@@ -203,9 +202,9 @@ if ss.hasTemplate():
 ```
 
 ```python
-ps = leg.getScannerSettings()
+ps = leg.getPlatformSettings()
 if ps.hasTemplate():
-    ps_tmpl = ss.getTemplate()
+    ps_tmpl = ps.getTemplate()
     print(ps_tmpl.id) # Print the template's ID
     print(ps_tmpl.movePerSec)  # Print the platform speed defined in the template
     print(ps_tmpl.z)  # Print the platform altitude defined in the template
