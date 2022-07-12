@@ -259,58 +259,63 @@ Here an example, where we initiate a simulation with a survey with no legs and t
 
 ```python
 import pyhelios
-import os
+
 pyhelios.loggingDefault()
+default_survey_path = "data/surveys/default_survey.xml"
 
-default_survey_path = 'data/surveys/default_survey.xml'
-
-# default survey (missing platform and scanner definition and not containing any legs)
+# default survey with the toyblocks scene (missing platform and scanner definition and not containing any legs)
 survey = """
 <?xml version="1.0" encoding="UTF-8"?>
 <document>
-    <survey name="scan_building" scene="data/scenes/toyblocks/toyblocks_scene.xml#toyblocks_scene" platform="data/platforms.xml#sr22" scanner="data/scanners_als.xml#leica_als50">
-    </survey>
+<survey name="some_survey" scene="data/scenes/toyblocks/toyblocks_scene.xml#toyblocks_scene" platform="data/platforms.xml#copter_linearpath" scanner="data/scanners_als.xml#riegl_vux-1uav">
+</survey>
 </document>
 """
 
 with open(default_survey_path, "w") as f:
-    f.write(survey)
+f.write(survey)
 
-simBuilder = pyhelios.SimulationBuilder(
-        default_survey_path,
-        'assets/',
-        'output/'
-    )
+simBuilder = pyhelios.SimulationBuilder(default_survey_path, "assets/", "output/")
 simBuilder.setCallbackFrequency(10)
 simBuilder.setLasOutput(True)
+simBuilder.setZipOutput(True)
+simBuilder.setRebuildScene(True)
 
 simB = simBuilder.build()
 
 waypoints = [
- [ 100., -100.],
- [-100., -100.],
- [-100.,  -50.],
- [ 100.,  -50.],
- [ 100.,    0.],
- [-100.,    0.],
- [-100.,   50.],
- [ 100.,   50.],
- [ 100.,  100.],
- [-100.,  100.]]
+[100.0, -100.0],
+[-100.0, -100.0],
+[-100.0, -50.0],
+[100.0, -50.0],
+[100.0, 0.0],
+[-100.0, 0.0],
+[-100.0, 50.0],
+[100.0, 50.0],
+[100.0, 100.0],
+[-100.0, 100.0],
+]
 altitude = 100
 speed = 150
+pulse_freq = 300_000
+scan_freq = 200
+scan_angle = 37.5 / 180 * math.pi # convert to rad
 shift = simB.sim.getScene().getShift()
 for j, wp in enumerate(waypoints):
-    leg = simB.sim.newLeg(j)
-    leg.getPlatformSettings().x = wp[0]-shift.x
-    leg.getPlatformSettings().y = wp[1]-shift.y
-    leg.getPlatformSettings().z = altitude-shift.z
-    leg.getPlatformSettings().movePerSec = speed
-    if j % 2 != 0:
-        leg.getScannerSettings().active = False
-```
+leg = simB.sim.newLeg(j)
+leg.serialId = j  # assigning a serialId is important!
+leg.getPlatformSettings().x = wp[0] - shift.x  # don't forget to apply the shift!
+leg.getPlatformSettings().y = wp[1] - shift.y
+leg.getPlatformSettings().z = altitude - shift.z
+leg.getPlatformSettings().movePerSec = speed
+leg.getScannerSettings().pulseFreq = pulse_freq
+leg.getScannerSettings().scanFreq = scan_freq
+leg.getScannerSettings().scanAngle = scan_angle
+leg.getScannerSettings().trajectoryTimeInterval = 0.05  # important to get a trajectory output
+if j % 2 != 0:
+leg.getScannerSettings().active = False
 
-Of course, you could set other scanner and platform settings in the for-loop as well!
+```
 
 # The scene
 
