@@ -273,7 +273,7 @@ survey = """
 """
 
 with open(default_survey_path, "w") as f:
-f.write(survey)
+    f.write(survey)
 
 simBuilder = pyhelios.SimulationBuilder(default_survey_path, "assets/", "output/")
 simBuilder.setCallbackFrequency(10)
@@ -302,18 +302,18 @@ scan_freq = 200
 scan_angle = 37.5 / 180 * math.pi # convert to rad
 shift = simB.sim.getScene().getShift()
 for j, wp in enumerate(waypoints):
-leg = simB.sim.newLeg(j)
-leg.serialId = j  # assigning a serialId is important!
-leg.getPlatformSettings().x = wp[0] - shift.x  # don't forget to apply the shift!
-leg.getPlatformSettings().y = wp[1] - shift.y
-leg.getPlatformSettings().z = altitude - shift.z
-leg.getPlatformSettings().movePerSec = speed
-leg.getScannerSettings().pulseFreq = pulse_freq
-leg.getScannerSettings().scanFreq = scan_freq
-leg.getScannerSettings().scanAngle = scan_angle
-leg.getScannerSettings().trajectoryTimeInterval = 0.05  # important to get a trajectory output
-if j % 2 != 0:
-leg.getScannerSettings().active = False
+    leg = simB.sim.newLeg(j)
+    leg.serialId = j  # assigning a serialId is important!
+    leg.getPlatformSettings().x = wp[0] - shift.x  # don't forget to apply the shift!
+    leg.getPlatformSettings().y = wp[1] - shift.y
+    leg.getPlatformSettings().z = altitude - shift.z
+    leg.getPlatformSettings().movePerSec = speed
+    leg.getScannerSettings().pulseFreq = pulse_freq
+    leg.getScannerSettings().scanFreq = scan_freq
+    leg.getScannerSettings().scanAngle = scan_angle
+    leg.getScannerSettings().trajectoryTimeInterval = 0.05  # important to get a trajectory output
+    if j % 2 != 0:
+        leg.getScannerSettings().active = False
 
 ```
 
