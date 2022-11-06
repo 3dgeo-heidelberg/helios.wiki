@@ -1,7 +1,13 @@
+Eickeler, F. & Borrmann, A. (2022): Enhancing Railway Detection by Priming Neural Networks with Project Exaptations. Remote Sensing 14(21), 5482. DOI: [10.3390/rs14215482](https://doi.org/10.3390/rs14215482).
+
 Kosse S., Vogt O., Wolf M, König M. & Gerhard D. (2022): Digital Twin
 Framework for Enabling Serial Construction. In: Frontiers in Built Environment 8. DOI: [10.3389/fbuil.2022.864722](https://doi.org/10.3389/fbuil.2022.864722).
 
+Liu, X., Ma, Q., Wu, X., Hu, T., Liu, Z., Liu, L., Guo, Q. & Su, Y. (2022): A novel entropy-based method to quantify forest canopy structural complexity from multiplatform lidar point clouds. In: Remote Sensing of Environment 282. DOI: [10.1016/j.rse.2022.113280](https://doi.org/10.1016/j.rse.2022.113280)
+
 Richter, K. & Maas, H.-G. (2022): Radiometric enhancement of full-waveform airborne laser scanner data for volumetric representation in environmental applications. In: ISPRS Journal of Photogrammetry and Remote Sensing. DOI: [10.1016/j.isprsjprs.2021.10.021](https://doi.org/10.1016/j.isprsjprs.2021.10.021).
+
+Saeed Mafipour, M., Alici, C., Saadat Shakeel, S., Kalkavan, A. (2022): Semantic Segmentation of Real and Synthetic Point Cloud Data for Digital Twinning of Bridges. Proceedings of 33. ForumBauinformatik, 7–9 September 2022, p. 378-386. DOI: [10.14459/2022md1686600](https://doi.org/10.14459/2022md1686600).
 
 Wang, D., Puttonen, E. & Casella, E. (2022): A tool for quantifying motion fields of plant movements from point cloud time series</a>. In: International Journal of Applied Earth Observation and Geoinformation 110. DOI: [https://doi.org/10.1016/j.jag.2022.102781](https://doi.org/10.1016/j.jag.2022.102781).
 
