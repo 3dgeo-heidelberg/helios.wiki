@@ -23,6 +23,7 @@ Any number of `<part>` tags can be specified inside the `<scene>` tag. Each of t
         <part>
             <filter type="objloader">
                 <param type="string" key="filepath" value="data/sceneparts/basic/groundplane/groundplane.obj" />
+                <param type="string" key="up" value="z" />  <!-- to silence warning about missing parameter -->
             </filter>
             <filter type="scale">
                 <param type="double" key="scale" value="70" />
@@ -34,6 +35,7 @@ Any number of `<part>` tags can be specified inside the `<scene>` tag. Each of t
         <part>
             <filter type="objloader">
                 <param type="string" key="filepath" value="data/sceneparts/toyblocks/cube.obj" />
+                <param type="string" key="up" value="y" /> <!-- this would be the required for the default export e.g. in Blender -->
             </filter>
         </part>
 <!-- ... -->
@@ -90,7 +92,11 @@ This way, the geometry from each file will receive a unique incremental ID*. Alt
 
 This loader reads polygon meshes with associated material definitions from a *Wavefront Object* (.obj) file. 
 
-The orientation of the mesh can be specified with the `up` parameter within a separate `param`-tag. Often, the default `value="z"` will be suitable. However, some software (e.g., Blender) exports meshes with the y-axis pointing upwards per default, so here we would specify `value="y"`. For a demonstration of this parameter, see [data/scenes/arbaro_demo.xml](https://github.com/3dgeo-heidelberg/helios/blob/dev/data/scenes/demo/arbaro_demo.xml).
+The orientation of the mesh can be specified with the `up` parameter within a separate `param`-tag. Often, the default `value="z"` will be suitable. However, some software (e.g., Blender) exports meshes with the y-axis pointing upwards per default, so here we would specify `value="y"`. For a demonstration of this parameter, see [data/scenes/arbaro_demo.xml](https://github.com/3dgeo-heidelberg/helios/blob/dev/data/scenes/demo/arbaro_demo.xml):
+
+```xml
+<param type="string" key="up" value="y" /> <!-- the default is 'z', but if it is not set explicitly, we will print an info message -->
+```
 
 Within the obj file, the line `mtllib file.mat` links to a material file. Multiple materials can be defined in one material file. All faces, which are preceeded by the line `usemtl material1` will use `material1`, all faces preceeded by `usemtl material2` will use `material2` and so on. Check out section [Materials / Intensity Modelling](#materials-intensity-modelling) for more details. 
 
