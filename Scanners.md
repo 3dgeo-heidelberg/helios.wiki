@@ -211,6 +211,29 @@ There is a number of full waveform (FWF) settings that are specified in the `<FW
 
 *Figure: Figure of the simulation of beam divergence using mutliple subsampling rays. Each black dot represents one subsampling ray. For visualization purposes, the rays themselves are not shown and the illustration is not to scale. Reprinted from [Bechtold & Höfle 2016](https://doi.org/10.5194/isprs-annals-III-3-161-2016).*
 
+## Multi-channel scanner
+It is possible to configure a scanner to be a MultiScanner or Multi-channel scanner. First, it is necessary to have a standard scanner definition. This specification will then be used as the default configuration for each channel. Second, it is possible to define a `<channels>` element with as many `<channel>` elements inside as desired. For each channel, it is possible to define almost all attributes that can be defined for a single scanner, including the optics. Thus, it is possible to have different channels with different beam deflection methods. The only attributes all channels must share are those related to the pulse frequency. At the moment, HELIOS++ uses the pulse frequency to define the simulation frequency. Therefore, it does not support channels with different pulse frequencies.
+
+The XML snippet below defines two channels with different beam origins. The first channel will have a cone center looking left 30 degrees, while the second one will have a cone center looking right 30 degrees. Besides, the identifier of each channel is explicitly set. All the variables that define the scanner but the beam origin will be the same for any channel. 
+```xml
+<scanner ...>
+	<channels>
+		<channel id="0">
+			<beamOrigin x="0" y="0" z="0">
+                  		<rot axis="z" angle_deg="-30"/>
+              		</beamOrigin>
+		</channel>
+		<channel id="1">
+			<beamOrigin x="0" y="0" z="0">
+                  		<rot axis="z" angle_deg="30"/>
+              		</beamOrigin>
+		</channel>
+	</channels>
+</scanner>
+```
+
+The argument `--splitByChannel` can be used to make multi-channel scanners write their output point clouds to a different file per channel. This output strategy can also be requested from the PyHelios side by calling `simBuilder.setSplitByChannel(True)` on a SimulationBuilder instance (see [PyHelios doc](https://github.com/3dgeo-heidelberg/helios/wiki/Python-bindings-%F0%9F%90%8D-Getting-started) for more information on PyHelios).
+
 ## XML Tag and Parameter Summary
 
 ### `<scanner [...]>` tag
