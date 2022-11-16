@@ -58,6 +58,17 @@ In this example, the `platformSettings` template "platform1" is used for all fli
 
 When the platform is defined from trajectory data, a `basePlatform` can be defined in the `<survey>` tag from which the scanner mount and other important platform attributes are retrieved. The `<platformSettings>` tag inside a `<leg>` tag in the survey file can be used to configure the interpolation. The first attribute is the `trajectory`, which is the only mandatory one for interpolated platforms. It can be used to define the path to the trajectory file. A trajectory file can be a simple CSV with neither comments nor header. By default it is expected to have columns with `(time, roll, pitch, yaw, x, y, z)` format. It is also possible to specify an arbitrary data format using the comment `#HEADER: "t", "roll", "pitch", "yaw", "x", "y", "z"`. The previous header definition matches the default column order, but it can be arbitrarily changed to specify any column order as long as the names are correctly spelled. Anything that is specified in the survey XML file will overwrite any specification in the trajectory file.
 
+It is also possible to configure the scanner mount directly on the survey XML. For this, define a `<scannerMount>` element as a direct child of the `<survey>` element. The child `<scannerMount>` syntax is the same as usual. In the example below, the scanner is mounted with an offset of 0.2 m in the vertical coordinate. Besides, its attitude is defined by a 180-degree rotation on the x-axis and another 175-degree rotation on the z-axis.
+
+```xml
+<survey ...>
+	<scannerMount x="0" y="0" z="0.2">
+		<rot axis="x" angle_deg="180" />
+		<rot axis="z" angle_deg="175" />
+	</scannerMount>        
+</survey>
+```
+
 The column order can be specified simply by adding index attributes to the `<platformSettings>` tag. The `tIndex` attribute can be used to specify the index of the time column, the `xIndex`, `yIndex`, and `zIndex` attributes can be used to specify the index of the columns representing the coordinates of the platform, and the `rollIndex`, `pitchIndex` and `yawIndex` attributes can be used to specify the index of the columns representing the angles of the platform. The same trajectory file can be repeated among different legs. However, it is only possible to define its column order once. It is very important to prevent multiple column definitions for the same trajectory file in the same XML survey file. By default, it is assumed that angles are given in degrees. Nonetheless, it is possible to give them already in radians. In this last case, the attribute `toRadians` must be explicitly configured as false to prevent an unexpected conversion. Furthermore, the attribute `trajectory_separator` can be used to specify the column separator for input trajectory files.
 
 It is also possible to define `tStart` and `tEnd` attributes for the `<platformSettings>` tag. The first one specifies the time of the starting point for the leg, while the second one specifies the time of the ending point. If `tStart` is not specified, the leg will start at the first point in time. If `tEnd` is not specified, the leg will end at the last point in time. When the attribute `teleportToStart` is configured as true, the platform is forced to teleport to the position of the starting point. It is also possible to set the attribute `syncGPSTime` to true. In consequence, the starting GPS time of the simulation will be synchronized with the minimum time value from the input trajectory data.
@@ -155,7 +166,7 @@ This platform would be compatible with e.g., the `riegl_vux-1uav`. Using the rot
 | ------ | ------ | ------ |
 | `name` | - | Path to XML, followed by a hash (#) and the entry-ID, **REQUIRED**  | 
 | `platform` | - | Path to XML, followed by a hash (#) and the entry-ID. Alternatively, "interpolated" can be used to specify that the platform behavior will be defined by given trajectory data, **REQUIRED** | 
-| `basePlatform` | - | **Interpolation mode only**, Platform defining, e.g., the scanner mount, Path to XML, followed by a hash (#) and the entry-ID. | 
+| `basePlatform` | - | **Interpolation mode only**, Platform defining, e.g., the scanner mount, Path to XML, followed by a hash (#) and the entry-ID. |
 | `scanner` | - | Path to XML, followed by a hash (#) and the entry-ID, **REQUIRED** | 
 | `scene` | - | Path to XML, followed by a hash (#) and the entry-ID, **REQUIRED** | 
 | `seed` | randomly computed | see [Error sources and randomness control](Error-sources-and-randomness-control) | 
