@@ -40,16 +40,21 @@ The output should show that all tests are [PASSED]:
 > run\helios.exe --test
 TEST Randomness generation test                           [PASSED]
 TEST Noise sources test                                   [PASSED]
+TEST Discrete time test                                   [PASSED]
 TEST Voxel parsing test                                   [PASSED]
 TEST Ray intersection test                                [PASSED]
+TEST Grove test                                           [PASSED]
 TEST Serialization test                                   [PASSED]
+TEST Asset loading test                                   [PASSED]
 TEST Survey copy test                                     [PASSED]
 TEST Plane fitter test                                    [PASSED]
 TEST LadLut test                                          [PASSED]
 TEST Platform physics test                                [PASSED]
+TEST Functional platform test                             [PASSED]
 TEST Scene part split test                                [PASSED]
 TEST Rigid motion test                                    [PASSED]
 TEST Fluxionum test                                       [PASSED]
+TEST Energy models test                                   [PASSED]
 TEST HPC test                                             [PASSED]
 ```
 
@@ -95,6 +100,8 @@ Currently, the following arguments are supported:
 ```
 -h or --help : Show this help
 
+--version : Show the full version of HELIOS++
+
 --test : Run tests to check helios++ behaves as expected
 
 --unzip <input_path> <output_path>
@@ -106,6 +113,10 @@ Currently, the following arguments are supported:
 
 --output <dir_path> : Specify the path to output directory
         By default: ./output/
+
+--splitByChannel : Use this flag to enable the one-file-per-device
+        writing mode when using a multi-channel scanner.
+        By default one-file-for-all writing is enabled
 
 --writeWaveform : Use this flag to enable full waveform writing
         By default waveform is NOT written to output file
@@ -150,7 +161,7 @@ Currently, the following arguments are supported:
         parallel computing. If a negative number is given, then its
         absolute value is used as starting size of the dynamic chunk-size strategy.
         Positive numbers specify the size for a static chunk-size strategy
-                By default: -32
+                By default: 32
 
 --warehouseFactor <integer> : Specify the warehouse factor.
         The number of tasks in the warehouse would be k times the
@@ -163,9 +174,9 @@ Currently, the following arguments are supported:
                 By default: previous scene is used if found
 
 --kdt <integer> : Specify the type of KDTree to be built for for the scene
-                Default 1 is for the simple KDTree based on median  balancing, 2 for
-                        the SAH based KDTree, 3 for the SAH with best axis
-                        based KDTree and 4 for a fast SAH approximation
+        Using 1 is for the simple KDTree based on median  balancing, 2 for
+        the SAH based KDTree, 3 for the SAH with best axis
+        based KDTree and 4 (default) for a fast SAH approximation
 
 --kdtJobs <integer> : Specify the number of threads to be used for building the KDTree.
         If 1, then the KDTree will be built in a sequential fashion
@@ -176,14 +187,16 @@ Currently, the following arguments are supported:
         upper nodes of the KDTree (geometry-level parallelization).
         If 1, then there is no geometry-level parallelization
         If >1, then geometry-level parallelization uses as many threads as specified.
-        If 0, then geometry-level parallelization uses as many threads as node-level.
+        If 0 (default), then geometry-level parallelization uses
+        as many threads as node-level.
 
 --sahNodes <integer> : Specify how many nodes must be used by the
         Surface Area Heuristic when building a SAH based KDTree
-                By default it is 21. More nodes lead to a best search process
-                        to find split position, at the expenses of a
-                        greater computational cost. When using a fast SAH
-                        approximation it is recommended to set this to 32.
+        For the SAH KDTree it is recommended to be 21.
+        More nodes lead to a best search process
+        to find split position, at the expenses of a
+        greater computational cost. When using a fast SAH
+        approximation it is recommended to set this to 32 (default).
 
 --disablePlatformNoise : Disable platform noise, no matter
         what is specified on XML files
@@ -259,14 +272,19 @@ To become familiar with the inputs and outputs of `HELIOS++`, check out the vari
 | survey.xml | Scene | Input Geometry | Platform | Scanner | Comments |
 | ---------- | ----- | -------------- | -------- | ------- | -------- |
 | demo/als_hd_demo_tiff.xml | Heidelberg area | GeoTIFF (25 m resolution) | SR-22 Airplane | *LEICA* ALS50-II | Just a terrain model, demonstration how to define and use default scanner settings|
-| demo/tls_arbaro_demo.xml | Tree models on terrain (plane) | OBJ-models, geometric primitives | Tripod | *RIEGL* VZ-400 | demonstration how to define and use default scanner settings, scene: demonstration of the `up` parameter of for the objloader |
-| demo/mls_wheat_demo.xml | Wheat models on terrain (plane) | OBJ-models, geometric primitives | Tractor | *RIEGL* VZ-400 |  |
-| toyblocks/als_toyblocks.xml | Toyblocks on terrain (plane) | Geometric primitives | SR-22 Airplane | *RIEGL* VQ-880-G | |
-| toyblocks/uls_toyblocks_stop_and_turn.xml | Toyblocks on terrain (plane) | Geometric primitives | Quadcopter | *RIEGL* VUX 1-UAV | `stopAndTurn`-mode |
-| toyblocks/uls_toyblocks_survey_scene_combo.xml | Toyblocks on terrain (plane) | Geometric primitives | Quadcopter | *RIEGL* VUX 1-UAV | Combined survey and scene, `efilepath` parameter |
+| demo/als_interpolated_trajectory.xml | Simple ground plane | OBJ-model | SR-22 Airplane | *LEICA* ALS50-II | demonstration how to use the interpolated trajectory mode + shows how to override the scanner Mount in the survey |
+| demo/light_als_toyblocks_multiscanner.xml | Toyblocks on terrain (plane) | OBJ-models of geometric primitives | SR-22 Airplane | Livox Mid-100 | Uses a multi-channel sensor model |
+| demo/mls_wheat_demo.xml | Wheat models on terrain (plane) | OBJ-models of wheat plants | Tractor | *RIEGL* VZ-400 |  |
+| demo/tls_arbaro_demo.xml | Tree models on terrain (plane) | OBJ-models of trees | Tripod | *RIEGL* VZ-400 | demonstration how to define and use default scanner settings, scene: demonstration of the `up` parameter of for the objloader |
+| toyblocks/als_toyblocks.xml | Toyblocks on terrain (plane) | OBJ-models of geometric primitives | SR-22 Airplane | *RIEGL* VQ-880-G | |
+| toyblocks/als_toyblocks_stripid.xml | Toyblocks on terrain (plane) | OBJ-models of geometric primitives | SR-22 Airplane | *RIEGL* VQ-880-G | demonstration how to use the strip-ID argument |
+| toyblocks/livox_test.xml | Toyblocks on terrain (plane) | OBJ-models of geometric primitives | SR-22 Airplane | Livox Mid-70 | demonstration of a risley prism scanner |
 | toyblocks/mls_toyblocks.xml | Toyblocks on terrain (plane) | Geometric primitives | Car | *RIEGL* VUX 1-UAV | |
 | toyblocks/tls_toyblocks.xml | Toyblocks on terrain (plane) | Geometric primitives | Tripod | *RIEGL* VZ-400 | |
-| voxels/tls_sphere_xyzloader.xml | Sphere and terrain (plane) | ASCII Point cloud (x y z) | Tripod | *RIEGL* VZ-400 | |
-| voxels/tls_sphere_xyzloader_normals.xml | Sphere and terrain (plane) | ASCII Point cloud (x y z nx ny nz) | Tripod  |*RIEGL* VZ-400 | |
+| toyblocks/uls_toyblocks_livox.xml | Toyblocks on terrain (plane) | OBJ-models of geometric primitives | Quadcopter | *RIEGL* VUX 1-UAV | demonstration of a risley prism scanner mounted on a UAV |
+| toyblocks/uls_toyblocks_stop_and_turn.xml | Toyblocks on terrain (plane) | OBJ-models of geometric primitives | Quadcopter | *RIEGL* VUX 1-UAV | `stopAndTurn`-mode |
+| toyblocks/uls_toyblocks_survey_scene_combo.xml | Toyblocks on terrain (plane) | OBJ-models of geometric primitives | Quadcopter | *RIEGL* VUX 1-UAV | Combined survey and scene, `efilepath` parameter |
 | voxels/als_detailedVoxels_mode_comparison.xml | Tree models on terrain (plane) | detailedVoxels | SR-22 Airplane | *RIEGL* LMS-Q780 | FWFSettings demonstrated |
-| voxels/uls_detailedVoxels_mode_comparison.xml | Tree models on terrain (plane) | detailedVoxels | Quadcopter | *RIEGL* VUX 1-UAV | FWFSettings demonstrated |
+| voxels/tls_sphere_xyzloader.xml | Sphere and terrain (plane) | ASCII Point cloud (x y z) | Tripod | *RIEGL* VZ-400 | demonstration of point cloud loader which voxelizes the input point cloud before virtual scanning |
+| voxels/tls_sphere_xyzloader_normals.xml | Sphere and terrain (plane) | ASCII Point cloud (x y z nx ny nz) | Tripod  |*RIEGL* VZ-400 | demonstration of point cloud loader which voxelizes the input point cloud before virtual scanning - case when the point cloud already has normals |
+| voxels/uls_detailedVoxels_mode_comparison.xml | Tree models on terrain (plane) | detailedVoxels | Quadcopter | *RIEGL* VUX 1-UAV | comparison of detailed voxel modes for the same tree, FWFSettings demonstrated |
