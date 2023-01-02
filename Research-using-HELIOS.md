@@ -9,7 +9,7 @@ Richter, K. & Maas, H.-G. (2022): Radiometric enhancement of full-waveform airbo
 
 Saeed Mafipour, M., Alici, C., Saadat Shakeel, S., Kalkavan, A. (2022): Semantic Segmentation of Real and Synthetic Point Cloud Data for Digital Twinning of Bridges. Proceedings of 33. ForumBauinformatik, 7–9 September 2022, p. 378-386. DOI: [10.14459/2022md1686600](https://doi.org/10.14459/2022md1686600).
 
-Wang, D., Puttonen, E. & Casella, E. (2022): A tool for quantifying motion fields of plant movements from point cloud time series</a>. In: International Journal of Applied Earth Observation and Geoinformation 110. DOI: [https://doi.org/10.1016/j.jag.2022.102781](https://doi.org/10.1016/j.jag.2022.102781).
+Wang, D., Puttonen, E. & Casella, E. (2022): PlantMove: A tool for quantifying motion fields of plant movements from point cloud time series</a>. In: International Journal of Applied Earth Observation and Geoinformation 110. DOI: [https://doi.org/10.1016/j.jag.2022.102781](https://doi.org/10.1016/j.jag.2022.102781).
 
 Winiwarter, L., Anders, K., Schröder, D. & Höfle, B. (2022): Virtual Laser Scanning of Dynamic Scenes Created From Real 4D Topographic Point Cloud Data. ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences. Vol. V-2-2022, pp. 79-86. DOI: [10.5194/isprs-annals-V-2-2022-79-2022](https://doi.org/10.5194/isprs-annals-V-2-2022-79-2022).
 
