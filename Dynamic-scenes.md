@@ -35,7 +35,7 @@ Any scene part that is meant to be a dynamic moving object must be defined using
 ```xml
 <part>
   ...
-  <dmotion id="my_motion", loop="0">
+  <dmotion id="my_motion" loop="0">
     <motion type="rotation" axis="0;0;1" angle="1" selfMode="true"/>
   </dmotion>
 </part>
