@@ -150,11 +150,13 @@ This platform would be compatible with e.g., the `riegl_vux-1uav`. Using the rot
 | `active` | true | Boolean |
 | `pulseFreq_hz` | First value of the list of `pulseFreq_hz` as defined in the scanner XML file (see [scanner XML file](https://github.com/3dgeo-heidelberg/helios/wiki/Scanners#scanner-system-definitions)). | |
 | `scanFreq_hz` | 0 | |
+| `verticalResolution_deg` | 0 | Alternative to `scanFreq_hz` |
 | `beamDivergence_rad` | 0.0003 | |
 | `scanAngle_deg` | 0 | (Vertical) half scan angle, recommended for ALS surveys |
 | `verticalAngleMin_deg` | 0 | Recommended for TLS surveys, see also [Scanner settings](Scanners#scanner-settings) |
 | `verticalAngleMax_deg` | 0 | Recommended for TLS surveys |
 | `headRotatePerSec_deg` | 0 | Recommended for TLS surveys |
+| `horizontalResolution_deg` | 0 | Recommended for TLS surveys, alternative to `headRotatePerSec_deg` |
 | `headRotateStart_deg` | 0 | Recommended for TLS surveys |
 | `headRotateStop_deg` | 0 | Recommended for TLS surveys |
 | `trajectoryTimeInterval_s` | 0.0 | 0 means no trajectory output |
