@@ -145,12 +145,16 @@ The possible parameters are:
 * `pulseFreq_hz`: Pulse repetition frequency (PRF) = number of laser pulses per second [Hz] (default: 0.0).
 * `scanFreq_hz`: Number of scan lines per second [Hz] (default: 0.0).
 * `trajectoryTimeInterval_s`: Time interval in seconds for the trajectory output file. If this is set to 0, no trajectory is written. For a measurement frequency of 100 Hz, enter 0.01 (default: 0.0).
+* `verticalResolution_deg`: Targeted resolution in degrees within the scan plane. Setting this will overwrite the `scanFreq_Hz` value.
+* `horizontalResolution_deg`: Targeted resolution in degrees in the direction of the head rotation (for `static` platforms). Setting this will overwrite the `headRotatePerSec_deg` value.
+
+If the `verticalResolution_deg` or `horizontalResolution_deg` cannot be achieved due to scanner constraints (e.g. due to the `scanFreqMin_Hz`/`scanFreqMax_Hz` or the `headRotatePerSecMax_deg` values defined above), an error message will be printed and execution will be stopped.
 
 Horizontal Field of View (FOV):
 
 * `headRotateStart_deg` and `headRotateStop_deg`: Angles to start and stop scanner head rotation to define the horizontal FOV. 0° is pointing to the primary (i.e. X-) axis of the scene coordinate system. If using a projected coordinate system like UTM, the primary axis is pointing **north**. Angles are assumed mathematically positive, i.e. **going counter-clockwise**, which is contrary to an azimuth value.
 
-* `headRotatePerSeg_deg`: Speed of scanner head rotation in degrees per second. Can be positive for counterclockwise rotation or negative for clockwise rotation. Make sure that `headRotateStart_deg` is larger than `headRotateStop_deg` if setting a negative value. 
+* `headRotatePerSec_deg`: Speed of scanner head rotation in degrees per second. Can be positive for counterclockwise rotation or negative for clockwise rotation. Make sure that `headRotateStart_deg` is larger than `headRotateStop_deg` if setting a negative value. 
 
 Vertical Field of View:
 
@@ -162,17 +166,19 @@ We suggest to use the +- scan angle range for ALS surveys, and setting the minim
 
 ## Defining horizontal and vertical angular resolution
 
+For ease of use, the parameters `verticalResolution_deg` and `horizontalResolution_deg` in the `<scannerSettings >` tag of each `leg` should be used. However, they can also be calculated from the `scanAngle_deg`, `scanFreq_Hz`, `pulseFreq_Hz` and the `headRotatePerSec_Hz` values. For a single-axis scanner (typically used in ALS/MLS scenarios), the `horizontalResolution_deg` is dependent on the flight speed (`movePerSec_m`) of the leg.
+
 ### Vertical resolution
 
 Formula:
-2 x `scanAngle_deg` x `scanFreq_hz` / `pulseFreq_hz`
+`verticalResolution_deg` = 2 x `scanAngle_deg` x `scanFreq_hz` / `pulseFreq_hz`
 
 Example for a Riegl VZ400: 2 x 40° x 50 Hz / 100000 Hz = 0.04°
 
 ### Horizontal resolution
 
 Formula:
-`headRotatePerSec_deg` / `scanFreq_hz`
+`horizontalResolution_deg` = `headRotatePerSec_deg` / `scanFreq_hz`
 
 Example for a Riegl VZ400: 2°/s / 50 Hz = 0.04°
 
@@ -188,7 +194,11 @@ Example for a Riegl VZ400: 2°/s / 50 Hz = 0.04°
     Vertical point spacing = (2 x 650 m x tan(40º/2)) / (100000 Hz / 60 Hz) = 0.2839 m (also known as across track spacing)*  
     Horizontal point spacing = 60 m/s / 60 Hz = 1.0 m (also known as along track spacing)
 
-    **In the case of a Z-shaped scan (e.g. oscilating mirror) it should be multiplied by 2 because of the current scan line definition*
+    **In the case of a Z-shaped scan (e.g. oscillating mirror) it should be multiplied by 2 because of the current scan line definition*
+
+For quick calculation of the scanner parameters from a given resolution, we provide a MS Excel worksheet:
+[rot_speed_from_spacing.xlsx](https://github.com/3dgeo-heidelberg/helios/files/10395243/rot_speed_from_spacing.xlsx)
+
 
 ## Trajectory
 
