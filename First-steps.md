@@ -96,20 +96,6 @@ To print the `HELIOS++` help message, type:
 
 This gives you an overview of additional, optional arguments.
 
-## Learn by example
-
-We have created a number of example jupyter notebooks that show you how to use HELIOS++ and especially its Python bindings:
-
-[1 - Getting started with pyhelios](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/1-getting-started.ipynb)
-
-
-[2 - Setting up the survey in pyhelios](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/2-the-survey.ipynb)
-
-[3 - How to display the trajectory in pyhelios](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/trajectory_plot_demo.ipynb)
-
-
-[A - Example survey "Arboretum"](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/arboretum_notebook.ipynb)
-
 
 ## XML file structure
 
@@ -147,26 +133,38 @@ which creates a reproducible simulation (because of fixed `seed`, cf. [Controlli
 
 If you want to export the trajectory, you can provide the `trajectoryTimeInterval_s="0.01"` attribute in the `<scannerSettings [...]>` tag in the **survey XML**. The position and attitude of the platform will then be written to an ASCII output file for each leg every `0.01` seconds (depending on the value of the attribute). For static platforms (TLS), this attribute is ignored. See the separate page [Output](Output) for details on the file formats.
 
-## Next steps
+## Learn by example
 
-To become familiar with the inputs and outputs of `HELIOS++`, check out the variety of example surveys, execute them and have a look at the output. The following table provides an overview of the available demo surveys and scenes:
+We have created a number of example jupyter notebooks that show you how to use HELIOS++ and especially its XML syntax and Python bindings:
 
-| survey.xml | Scene | Input Geometry | Platform | Scanner | Comments |
-| ---------- | ----- | -------------- | -------- | ------- | -------- |
-| demo/als_hd_demo_tiff.xml | Heidelberg area | GeoTIFF (25 m resolution) | SR-22 Airplane | *LEICA* ALS50-II | Just a terrain model, demonstration how to define and use default scanner settings|
-| demo/als_interpolated_trajectory.xml | Simple ground plane | OBJ-model | SR-22 Airplane | *LEICA* ALS50-II | demonstration how to use the interpolated trajectory mode + shows how to override the scanner Mount in the survey |
-| demo/light_als_toyblocks_multiscanner.xml | Toyblocks on terrain (plane) | OBJ-models of geometric primitives | SR-22 Airplane | Livox Mid-100 | Uses a multi-channel sensor model |
-| demo/mls_wheat_demo.xml | Wheat models on terrain (plane) | OBJ-models of wheat plants | Tractor | *RIEGL* VZ-400 |  |
-| demo/tls_arbaro_demo.xml | Tree models on terrain (plane) | OBJ-models of trees | Tripod | *RIEGL* VZ-400 | demonstration how to define and use default scanner settings, scene: demonstration of the `up` parameter of for the objloader |
-| toyblocks/als_toyblocks.xml | Toyblocks on terrain (plane) | OBJ-models of geometric primitives | SR-22 Airplane | *RIEGL* VQ-880-G | |
-| toyblocks/als_toyblocks_stripid.xml | Toyblocks on terrain (plane) | OBJ-models of geometric primitives | SR-22 Airplane | *RIEGL* VQ-880-G | demonstration how to use the strip-ID argument |
-| toyblocks/livox_test.xml | Toyblocks on terrain (plane) | OBJ-models of geometric primitives | SR-22 Airplane | Livox Mid-70 | demonstration of a risley prism scanner |
-| toyblocks/mls_toyblocks.xml | Toyblocks on terrain (plane) | Geometric primitives | Car | *RIEGL* VUX 1-UAV | |
-| toyblocks/tls_toyblocks.xml | Toyblocks on terrain (plane) | Geometric primitives | Tripod | *RIEGL* VZ-400 | |
-| toyblocks/uls_toyblocks_livox.xml | Toyblocks on terrain (plane) | OBJ-models of geometric primitives | Quadcopter | *RIEGL* VUX 1-UAV | demonstration of a risley prism scanner mounted on a UAV |
-| toyblocks/uls_toyblocks_stop_and_turn.xml | Toyblocks on terrain (plane) | OBJ-models of geometric primitives | Quadcopter | *RIEGL* VUX 1-UAV | `stopAndTurn`-mode |
-| toyblocks/uls_toyblocks_survey_scene_combo.xml | Toyblocks on terrain (plane) | OBJ-models of geometric primitives | Quadcopter | *RIEGL* VUX 1-UAV | Combined survey and scene, `efilepath` parameter |
-| voxels/als_detailedVoxels_mode_comparison.xml | Tree models on terrain (plane) | detailedVoxels | SR-22 Airplane | *RIEGL* LMS-Q780 | FWFSettings demonstrated |
-| voxels/tls_sphere_xyzloader.xml | Sphere and terrain (plane) | ASCII Point cloud (x y z) | Tripod | *RIEGL* VZ-400 | demonstration of point cloud loader which voxelizes the input point cloud before virtual scanning |
-| voxels/tls_sphere_xyzloader_normals.xml | Sphere and terrain (plane) | ASCII Point cloud (x y z nx ny nz) | Tripod  |*RIEGL* VZ-400 | demonstration of point cloud loader which voxelizes the input point cloud before virtual scanning - case when the point cloud already has normals |
-| voxels/uls_detailedVoxels_mode_comparison.xml | Tree models on terrain (plane) | detailedVoxels | Quadcopter | *RIEGL* VUX 1-UAV | comparison of detailed voxel modes for the same tree, FWFSettings demonstrated |
+### XML demos
+|                                                                                                                                                      |   |
+|------------------------------------------------------------------------------------------------------------------------------------------------------|---|
+| [![Example 1](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/example1_thumbnail.png)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/1-tls_arbaro.ipynb)   | Two highly detailed tree models (loaded from .OBJ files) are scanned from two positions with a terrestrial laser scanner (TLS).  |
+| [![Example 2](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/example2_thumbnail.png)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/2-mls_wheat.ipynb)            | A wheat field (loaded from .OBJ files) is scanned from a tractor with mobile laser scanning (MLS). |
+| [![Example 3](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/example3_thumbnail.png)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/3-mls_toyblocks.ipynb)   |  A scene with different simple geometries (toyblocks, loaded from .OBJ files) is scanned by means of mobile laser scanning.  |
+| [![Example 4](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/example4_thumbnail.png)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/4-uls_toyblocks_surveyscene.ipynb)            | UAV-based laser scanning (ULS) is conducted over a toyblock scene. This example shows how to define the survey and the scene in a single XML file. |
+| [![Example 5](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/example5_thumbnail.png)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/5_als_hd_demo.ipynb)   | With airborne laser scanning (ALS), the terrain of Heidelberg (Germany) is scanned. For the virtual 3D scene, a digital terrain model (DTM) is loaded from a GeoTIFF. |
+| [![Example 6](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/example6_thumbnail.png)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/6-als_hd_height_above_ground.ipynb)            | Again, Heidelberg is scanned using a DTM of Heidelberg. This time, the airplaine holds a constant height above the ground by creating many support points with different heights. The many small segments are grouped to three strips using the `stripId` parameter. | 
+| [![Example 7](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/example7_thumbnail.png)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/7-tls_sphere_xyzloader.ipynb)   |  A point cloud (XYZ ASCII file) is loaded to a voxel model with HELIOS++ and then scanned by TLS. Voxel normals are computed from the point cloud, which affect the beam incidence angles and hence the computed intensities. |
+| [![Example 8](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/example8_thumbnail.png)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/8-als_uls_detailed_voxel.ipynb)      | Different modes for 3D (vegetation) modelling with `detailedVoxels` are demonstrated for a single tree. Both ULS and ALS simulations are conducted. |
+| [![Example 9](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/example9_thumbnail.png)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/9-tls_livox_demo.ipynb)   |  TLS is conducted using a Livox Mid-70 with a risley prism, resulting in a non-repeating, retina-like scanning pattern.  |
+| [![Example 10](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/example10_thumbnail.png)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/10-uls_toyblocks_livox.ipynb)            | A toyblocks scene is scanned by ULS scanning using a Livox Mid-70 sensor. |
+| [![Example 11](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/example11_thumbnail.png)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/11-als_toyblock_multi_scanner_livox.ipynb)   |   A toyblocks scene is scanned by ALS using the Livox Mid-100, a device composed of three Mid-40 units.  |
+| [![Example 12](img/example12_thumbnail.png)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/12-multi_scanner_puck.ipynb)            |  The configuration of multi-channel scanners is demonstrated with the Velodyne Puck, which has 16 channels. A "box scene" is used for visualisation and debugging purposes. |
+| [![Example 13](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/example13_thumbnail.png)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/13-interpolated_trajectory.ipynb)   |  ALS is simulated using a trajectory as input, from which platform position and platform attitude at a given time is read. HELIOS++ interpolated between the time values. The trajectory interpolation is demonstrated with simple examples using the box scene.  |
+
+### pyhelios
+|                                                                                                                                                      |   |
+|------------------------------------------------------------------------------------------------------------------------------------------------------|---|
+| [![Tutorial I](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/tutorial_I_thumbnail.png)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/I-getting-started.ipynb)   |  A Tutorial to get started with pyhelios.  |
+| [![Tutorial II](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/tutorial_II_thumbnail.png)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/II-the-survey.ipynb)            |   This tutorial demonstrated pyhelios functions for obtaining scanner device characteristics, accessing and modifying scanner and platform settings, adding legs to a survey, and more |
+| [![Tutorial III](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/tutorial_III_thumbnail.png)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/III-pyhelios_sim_and_vis.ipynb)   |  This example shows how to load and run a simulation with pyhelios and displays the resulting output.   |
+| [![Tutorial IV](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/tutorial_IV_thumbnail.png)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/IV-live_trajectory_plot.ipynb)            |  This tutorial shows how to use a callback function to create a live plot of the simulatied trajectory.   |
+
+### Further examples
+
+|                                                                                                                                                      |   |
+|------------------------------------------------------------------------------------------------------------------------------------------------------|---|
+| [![Example A](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/exampleA_thumbnail.png)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/A-arboretum_notebook.ipynb)   |  An extensive example of using pyhelios to simulate ULS over a synthetic forest, which was modelled from TLS data. Includes various processing steps, like classification of TLS point cloud, creation of the 3D scene (DTM as GeoTIFF, voxelized forest as XYZ point cloud), configuration of the survey and comparison with a real ULS point cloud of the same scene. |
+
