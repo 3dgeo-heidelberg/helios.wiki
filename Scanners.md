@@ -80,7 +80,8 @@ Deflector:
 
 *Figure: Different scan patterns supported by HELIOS++.*   
 
-* `scanAngleMax_deg`: Maximum possible scan angle [deg]
+* `scanAngleMax_deg`: Maximum possible scan angle [deg], defined as half-angle
+* `scanAngleEffectiveMax_deg`: Effective maximum possible scan angle [deg] - only for rotational mirrors. If a data sheet provides an "effective measurement rate" different from the pulse repetition rate (PRR) (pulse frequency), obtain the ratio of PRR to effective measurement rate. Multiply the maximum scan angle (as in the data sheet) with this ratio to obtain the `scanAngleMax_deg` and supply the maximum scan angle (as in the data sheet) as `scanAngleEffectiveMax_deg`. Background: For rotating prisms, the actual output window might be smaller than the maximum output window. The reason not to utilize the full available angular domain is that the beam has a finite size, i.e., the spot on the mirror will not "jump" from one face of the deflector to the next - resulting in scattering in not-well defined directions. The available angular domain may further be contrained by occlusions, e.g., by the casing or mounting of the scanner.
 * `scanFreqMin_Hz` and `scanFreqMax_Hz`: Minimum and maximum values to define the possible scan frequency range [Hz]
 
 Detector:
