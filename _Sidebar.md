@@ -2,7 +2,7 @@
 
  [Main page](Main-page)
 
- [First steps](First-steps)
+ [First steps and examples](First-steps-and-examples)
 
  [Survey](Survey)
 
