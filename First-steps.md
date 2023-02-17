@@ -1,4 +1,4 @@
-# First steps
+# First steps and examples
 ## Installation
 ### Pre-built binaries (Windows)
 `HELIOS++` is delivered to you as a zipped folder, including all the required libraries. Unzip the folder to a path where you have write permission. In the `run` subfolder, you will find `helios.exe`, which is the main executable.
