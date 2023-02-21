@@ -15,7 +15,7 @@ run\helios data\surveys\toyblocks\als_toyblocks.xml --lasOutput
 **Python**:
 
 ```console
-python run\helios.py data\surveys\toyblocks\als_toyblocks.xml --lasOutput
+python run\helios.py data\surveys\toyblocks\als_toyblocks.xml --lasOutput -o3d
 ```
 
 ## Results
