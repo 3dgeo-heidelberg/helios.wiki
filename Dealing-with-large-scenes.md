@@ -50,8 +50,9 @@ DEM from: [swissALTI3D](https://www.swisstopo.admin.ch/en/geodata/height/alti3d.
 
 - Voxel model with larger voxel size
 
-[[https://user-images.githubusercontent.com/41050948/118051035-9e6c1000-b380-11eb-9a89-09152ef10846.png|height=400px]]
-[[https://user-images.githubusercontent.com/41050948/108041952-8154c900-703f-11eb-8207-4a5f49a4a8a0.png|width=75px]] [[https://user-images.githubusercontent.com/41050948/118051059-a926a500-b380-11eb-835e-6590c5dab0c4.png|height=400px]]
+<img src="https://user-images.githubusercontent.com/41050948/118051035-9e6c1000-b380-11eb-9a89-09152ef10846.png" height="400"/>
+<img src="https://user-images.githubusercontent.com/41050948/108041952-8154c900-703f-11eb-8207-4a5f49a4a8a0.png" width="75"/>
+<img src="https://user-images.githubusercontent.com/41050948/118051059-a926a500-b380-11eb-835e-6590c5dab0c4.png" height="400"/>
 
 a) res: 5 cm, 191,688 voxels          b) res: 25 cm, 6,385 voxels
 
