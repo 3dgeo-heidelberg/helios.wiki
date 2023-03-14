@@ -1,6 +1,6 @@
 # Welcome to the HELIOS++ wiki!
 
-![image](uploads/d70cfddfb00f42a109226bd035acc11b/image.png)
+![HELIOS_figure](https://user-images.githubusercontent.com/41050948/224975886-809a699c-7b6b-47b6-93a3-6bc7a3960589.png)
 
 The Heidelberg LiDAR Operations Simulator ([HELIOS++](https://www.geog.uni-heidelberg.de/gis/helios.html)) is a highly flexible laser scanning simulation framework implemented in C++ and offers Python bindings via pyhelios. It is split up into a core component and multiple extension modules. Extensible Markup Language (XML) is used to define scanner, platform and scene models and to configure the behavior of modules. 
 
