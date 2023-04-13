@@ -98,7 +98,7 @@ The orientation of the mesh can be specified with the `up` parameter within a se
 <param type="string" key="up" value="y" /> <!-- the default is 'z', but if it is not set explicitly, we will print an info message -->
 ```
 
-Within the obj file, the line `mtllib file.mat` links to a material file. Multiple materials can be defined in one material file. All faces, which are preceeded by the line `usemtl material1` will use `material1`, all faces preceeded by `usemtl material2` will use `material2` and so on. Check out section [Materials / Intensity Modelling](#materials-intensity-modelling) for more details. 
+Within the obj file, the line `mtllib file.mat` links to a material file. Multiple materials can be defined in one material file. All faces, which are preceeded by the line `usemtl material1` will use `material1`, all faces preceeded by `usemtl material2` will use `material2` and so on. Check out section [Materials / Intensity Modelling](#materials--intensity-modelling) for more details. 
 
 ### GeoTIFF Loader
 
