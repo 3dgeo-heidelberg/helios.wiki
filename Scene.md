@@ -404,9 +404,9 @@ $$\sigma = 4\pi \cdot \text{BDRF}_r \cdot A \cdot \cos(\varphi)$$
 
 3. Calculation of the received intensity $I$ from the lidar-radar equation:
 
-$$I = \left( I_0 \cdot D_r^2 \cdot \eta_{sys} \cdot \sigma \right) / \left( 4 \pi \cdot R^4 \cdot B_t^2 \cdot \exp ((2\pi^2 r^2 w_0^2) / (\lambda^2 \cdot(R_0^2 + R^2))) \right) \cdot 10^9$$
+$$I = \left( I_0 \cdot D_r^2 \cdot \eta_{sys} \cdot \sigma \right) / \left( 4 \pi \cdot R^4 \cdot B_t^2 \cdot \exp \bigl[(2\pi^2 r^2 w_0^2) / (\lambda^2 \cdot(R_0^2 + R^2)) + 2 R a_e\bigr] \right) \cdot 10^9$$
 
-Where $I_0$ is the average pulse intensity, $D_r$ is the receiver diameter, $\eta_{sys}$ is the system efficiency, $R$ is the target range, $r$ is the subray radius (distance from the central subray), $B_t$ is the beam divergence, $w_0$ is the beam waist radius, $\lambda$ is the scanner wavelength and $R_0$ is the beam waist range (defined as the minimum range).
+Where $I_0$ is the average pulse intensity, $D_r$ is the receiver diameter, $\eta_{sys}$ is the system efficiency, $R$ is the target range, $r$ is the subray radius (distance from the central subray), $B_t$ is the beam divergence, $w_0$ is the beam waist radius, $\lambda$ is the scanner wavelength, $R_0$ is the beam waist range (defined as the minimum range), and $a_e$ is the atmospheric extinction.
 
 ## XML Tag and Parameter Summary
 
