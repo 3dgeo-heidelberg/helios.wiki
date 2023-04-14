@@ -385,6 +385,29 @@ There are three `HELIOS`-specific parameters, that can be added to material file
 * `helios_classification`: This parameter can be used to assign a classification to different sceneparts according the ASPRS Standard (see [LAS Specification](https://www.asprs.org/a/society/committees/standards/LAS_1_4_r13.pdf) p. 11), e.g. `helios_classification 2` for the ground. This classification will appear as an attribute of the respective simulated point reflected from that scenepart. (default: 0)
 * `helios_isGround`: Boolean parameter, which can have either values "false"/"0" or "true"/"1". If set to "true", geometries with this material are considered ground. This information is used for the `onGround` parameters, which can be used to translate sceneparts and platforms. (default: "true") 
 
+### Intensity calculation from material properties
+HELIOS++ intensity is based on Phong's BDRF reflectance model coupled with the lidar-radar equation. The recorded intensity (signal amplitude) is calculated as follows:
+
+1. Calculation of the BDRF from the material reflectance $\rho$ (either set by `helios_reflectance` in the `.mat`-File or via a `helios_spectra` and the wavelength of the scanner that is used) and the specularity (defined by the settings of `ks` and the specular exponent `Ns`). The incidence angle $\varphi$ is calculated from the intersection of the ray and the object.
+
+$$\text{BDRF_r} = \rho \cdot BDRF(\varphi, \text{ks}, \text{Ns})$$
+
+Where $BDRF$ is defined as
+
+$$(1-k_s) \cdot \cos(\varphi) + k_s \cdot  \left( |\cos(\varphi *)|  \right) ^N_s $$
+
+And $\varphi *$ is the incidence angle reduced by $\pi / 2$ if $\varphi > \pi / 2$.
+
+2. Calculation of the lidar cross section $\sigma$ using the illuminated target area $A$ (area illuminated by a sub-ray. It is assumed that each subray either hits the target fully or not at all. Partial hits of sub-rays are treated as full hits in the intensity simulation).
+
+$$\sigma = 4\pi \cdot \text{BDRF_r} \cdot A \cdot \cos(\varphi)$$
+
+3. Calculation of the received intensity $I$ from the lidar-radar equation:
+
+$$I = \left( I_0 \cdot D_r^2 \cdot \eta_{sys} \cdot \sigma \right) / \left( 4 \pi \cdot R^4 \cdot B_t^2 \cdot \exp ((2\pi^2 r^2 w_0^2) / (\lambda^2 \cdot(R_0^2 + R^2))) \right) \cdot 10^9$$
+
+Where $I_0$ is the average pulse intensity, $D_r$ is the receiver diameter, $\eta_{sys}$ is the system efficiency, $R$ is the target range, $r$ is the subray radius (distance from the central subray), $B_t$ is the beam divergence, $w_0$ is the beam waist radius, $\lambda$ is the scanner wavelength and $R_0$ is the beam waist range (defined as the minimum range).
+
 ## XML Tag and Parameter Summary
 
 ### `<scene [...]>` tag
