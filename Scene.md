@@ -388,19 +388,19 @@ There are three `HELIOS`-specific parameters, that can be added to material file
 ### Intensity calculation from material properties
 HELIOS++ intensity is based on Phong's BDRF reflectance model coupled with the lidar-radar equation. The recorded intensity (signal amplitude) is calculated as follows:
 
-1. Calculation of the BDRF from the material reflectance $\rho$ (either set by `helios_reflectance` in the `.mat`-File or via a `helios_spectra` and the wavelength of the scanner that is used) and the specularity (defined by the settings of `ks` and the specular exponent `Ns`). The incidence angle $\varphi$ is calculated from the intersection of the ray and the object.
+1. Calculation of the BDRF from the material reflectance $\rho$ (either set by `helios_reflectance` in the `.mat`-File or via a `helios_spectra` and the wavelength of the scanner that is used) and the specularity (defined by the settings of `ks`($k_s$) and the specular exponent `Ns`($N_s$)). The incidence angle $\varphi$ is calculated from the intersection of the ray and the object.
 
-$$\text{BDRF_r} = \rho \cdot BDRF(\varphi, \text{ks}, \text{Ns})$$
+$$\text{BDRF}_r = \rho \cdot BDRF(\varphi, \text{ks}, \text{Ns})$$
 
 Where $BDRF$ is defined as
 
-$$(1-k_s) \cdot \cos(\varphi) + k_s \cdot  \left( |\cos(\varphi *)|  \right) ^N_s $$
+$$(1-k_s) \cdot \cos(\varphi) + k_s \cdot  \left( |\cos(\varphi *)|  \right) ^{N_s} $$
 
 And $\varphi *$ is the incidence angle reduced by $\pi / 2$ if $\varphi > \pi / 2$.
 
 2. Calculation of the lidar cross section $\sigma$ using the illuminated target area $A$ (area illuminated by a sub-ray. It is assumed that each subray either hits the target fully or not at all. Partial hits of sub-rays are treated as full hits in the intensity simulation).
 
-$$\sigma = 4\pi \cdot \text{BDRF_r} \cdot A \cdot \cos(\varphi)$$
+$$\sigma = 4\pi \cdot \text{BDRF}_r \cdot A \cdot \cos(\varphi)$$
 
 3. Calculation of the received intensity $I$ from the lidar-radar equation:
 
