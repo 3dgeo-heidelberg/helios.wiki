@@ -388,25 +388,43 @@ There are three `HELIOS`-specific parameters, that can be added to material file
 ### Intensity calculation from material properties
 HELIOS++ intensity is based on Phong's BDRF reflectance model coupled with the lidar-radar equation. The recorded intensity (signal amplitude) is calculated as follows:
 
-1. Calculation of the BDRF from the material reflectance $\rho$ (either set by `helios_reflectance` in the `.mat`-File or via a `helios_spectra` and the wavelength of the scanner that is used) and the specularity (defined by the settings of `ks`($k_s$) and the specular exponent `Ns`($N_s$)). The incidence angle $\varphi$ is calculated from the intersection of the ray and the object.
+1. Calculation of the BDRF from the material reflectance $\rho$ (either set by `helios_reflectance` in the `.mat`-File or via a `helios_spectra` and the wavelength of the scanner that is used) and the specularity $\text{spec}$ (defined by the settings of `kd`($k_d$),  `ks`($k_s$) and the specular exponent `Ns`($N_s$)). The incidence angle $\varphi$ is calculated from the intersection of the ray and the object.
 
-$$\text{BDRF}_r = \rho \cdot BDRF(\varphi, \text{ks}, \text{Ns})$$
+$$\text{BDRF}_r = \rho \cdot BDRF(\varphi, \text{spec}, \text{Ns})$$
 
-Where $BDRF$ is defined as
+Where $BDRF$ is defined following [Jutzi & Gross (2009)](https://doi.org/10.24406/publica-fhg-362664)
 
-$$(1-k_s) \cdot \cos(\varphi) + k_s \cdot  \left( |\cos(\varphi *)|  \right) ^{N_s} $$
+$$(1-\text{spec}) \cdot \cos(\varphi) + \text{spec} \cdot  \left( |\cos(\varphi *)|  \right) ^{N_s} $$
 
-And $\varphi *$ is the incidence angle reduced by $\pi / 2$ if $\varphi > \pi / 2$.
+and $\text{spec}$ as
 
-2. Calculation of the lidar cross section $\sigma$ using the illuminated target area $A$ (area illuminated by a sub-ray. It is assumed that each subray either hits the target fully or not at all. Partial hits of sub-rays are treated as full hits in the intensity simulation).
+$$\text{spec} = (k_s[0] + k_s[1] + k_s[2])  / (k_d[0] + k_d[1] + k_d[2] + k_s[0] + k_s[1] + k_s[2])$$
+
+and where $\varphi *$ is the incidence angle reduced by $\pi / 2$ if $\varphi > \pi / 2$.
+
+2. Calculation of the lidar cross section $\sigma$ using the illuminated target area $A$ following [Wagner (2010), Eq. 14](https://doi.org/10.1016/j.isprsjprs.2010.06.007) (area illuminated by a sub-ray. It is assumed that each subray either hits the target fully or not at all. Partial hits of sub-rays are treated as full hits in the intensity simulation).
 
 $$\sigma = 4\pi \cdot \text{BDRF}_r \cdot A \cdot \cos(\varphi)$$
 
-3. Calculation of the received intensity $I$ from the lidar-radar equation:
+3. Calculation of the received intensity $I$ from the lidar-radar equation including atmospheric attenuation [(Carlsson et al., 2001)](https://www.foi.se/rest-api/report/FOI-R--0163--SE):
 
 $$I = \left( I_0 \cdot D_r^2 \cdot \eta_{sys} \cdot \sigma \right) / \left( 4 \pi \cdot R^4 \cdot B_t^2 \cdot \exp \bigl[(2\pi^2 r^2 w_0^2) / (\lambda^2 \cdot(R_0^2 + R^2)) + 2 R a_e\bigr] \right) \cdot 10^9$$
 
-Where $I_0$ is the average pulse intensity, $D_r$ is the receiver diameter, $\eta_{sys}$ is the system efficiency, $R$ is the target range, $r$ is the subray radius (distance from the central subray), $B_t$ is the beam divergence, $w_0$ is the beam waist radius, $\lambda$ is the scanner wavelength, $R_0$ is the beam waist range (defined as the minimum range), and $a_e$ is the atmospheric extinction.
+Where $I_0$ is the average pulse intensity, $D_r$ is the receiver diameter, $\eta_{sys}$ is the system efficiency, $R$ is the target range, $r$ is the subray radius (distance from the central subray), $B_t$ is the beam divergence, $w_0$ is the beam waist radius, $\lambda$ is the scanner wavelength, $R_0$ is the beam waist range (defined as the minimum range), and $a_e$ is the atmospheric extinction, which is calculated according to the following equation:
+
+$$a_e =\frac{3.91}{V_M} \left( \frac{\lambda}{0.55} \right) ^ {-q} $$
+
+with
+
+$$
+  \begin{array}{@{}ll@{}}
+    q= & 1.6, & \text{if}\ V_M > 50 \text{km} \\
+    &1.3, & \text{if}\  50 \text{km} > V_M > 6 \text{km} \\
+   & 0.585 \cdot V_M^0.33, & \text{otherwise}
+  \end{array} 
+$$
+
+where $V_M$ is the atmospheric visibility.
 
 ## XML Tag and Parameter Summary
 
@@ -477,7 +495,15 @@ helios_isGround true
 
 ## References
 
+Carlsson, T.,  Steinvall, O.,  and Letavik, D. "", 2001. [https://www.foi.se/rest-api/report/FOI-R--0163--SE](https://www.foi.se/rest-api/report/FOI-R--0163--SE)
+
+Jutzi, B., and H. Gross. "Normalization Of Lidar Intensity Data Based On Range And Surface Incidence Angle", 2009. [https://publica.fraunhofer.de/handle/publica/362664](https://publica.fraunhofer.de/handle/publica/362664).
+
 North, P.R.J. (1996): Three-dimensional forest light interaction model using a Monte Carlo method. In: IEEE Transactions on Geoscience and Remote Sensing 34(4), pp. 946-956. DOI: [10.1109/36.508411](http://dx.doi.org/10.1109/36.508411).
 
 Vincent, G., Antin, C., Laurans, M., Heurtebize, J., Durrieu, S., Lavalley, C. & Dauzat, J. (2017): Mapping plant area index of tropical evergreen forest by airborne laser
 scanning. A cross-validation study using LAI2200 optical sensor. In: Remote Sensing of Environment 198, pp. 254-266. DOI: [10.1016/j.rse.2017.05.034](http://dx.doi.org/10.1016/j.rse.2017.05.034).
+
+Wagner, W. "Radiometric calibration of small-footprint full-waveform airborne laser scanner measurements: Basic physical concepts." ISPRS Journal of Photogrammetry and Remote Sensing 65.6 (2010): 505-513. [DOI:10.1016/j.isprsjprs.2010.06.007](https://doi.org/10.1016/j.isprsjprs.2010.06.007)
+
+
