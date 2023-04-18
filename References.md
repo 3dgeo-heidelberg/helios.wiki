@@ -11,4 +11,6 @@ Phong, B.T. (1975): Illumination for computer generated pictures. In: Communicat
 
 Ussyshkin, V., Boba, M. & Sitar, M. (2008): [Performance Characterization of an Airborne Lidar System: Bridging System Specifications and Expected Performance](https://www.isprs.org/proceedings/xxxvii/congress/1_pdf/30.pdf). In: ISPRS Archives, XXXVII-B1, Beijing, pp. 177-182.
 
-Vincent, G., Antin, C., Laurans, M., Heurtebize, J., Durrieu, S., Lavalley, C. & Dauzat, J. (2017): Mapping plant area index of tropical evergreen forest by airborne laser scanning. A cross-validation study using LAI2200 optical sensor. In: Remote Sensing of Environment 198, pp. 254-266. DOI: [10.1016/j.rse.2017.05.034](http://dx.doi.org/10.1016/j.rse.2017.05.034).   
+Vincent, G., Antin, C., Laurans, M., Heurtebize, J., Durrieu, S., Lavalley, C. & Dauzat, J. (2017): Mapping plant area index of tropical evergreen forest by airborne laser scanning. A cross-validation study using LAI2200 optical sensor. In: Remote Sensing of Environment 198, pp. 254-266. DOI: [10.1016/j.rse.2017.05.034](http://dx.doi.org/10.1016/j.rse.2017.05.034). 
+
+Winiwarter, L., Esmorís Pena, A., Weiser, H., Anders, K., Martínez Sanchez, J., Searle, M., Höfle, B. (2022): Virtual laser scanning with HELIOS++: A novel take on ray tracing-based simulation of topographic full-waveform 3D laser scanning. In: Remote Sensing of Environment, 269, DOI: [10.1016/j.rse.2021.112772](https://doi.org/10.1016/j.rse.2021.112772).
