@@ -25,7 +25,7 @@ A dynamic moving object can be specified through the scene's XML file. This requ
 | Translation | translation | vec | Add a translation vector |
 | Reflection | reflection | ortho | Reflection with respect to a plane defined by its orthonormal vector |
 | Glide plane | glideplane | ortho, shift| Combination of reflection and translation |
-| Rotation | rotation | axis, angle | Rotation around given rotation axis (in degrees) |
+| Rotation | rotation | axis, angle, center | Rotation around given rotation axis (in degrees) around a rotation center (if specified) or around the origin O(0, 0, 0) |
 | Helical motion | helical | axis, angle, glide | Combination of rotation and translation (in degrees) |
 | Rotational symmetry | rotsym | axis, angle, center | Combination of rotation and reflection (in degrees) |
 
@@ -80,6 +80,11 @@ A **rotation** can be defined as:
 ```
 The `axis` vector specifies the rotation axis. The `angle` scalar specifies how many degrees of rotation must be applied at each iteration.
 
+Optionally, a rotation `center` can be specified to rotate around a known point:
+
+```xml
+<motion type="rotation" axis="x;y;z" angle="a" center="x;y;z"/>
+```
 
 A **helical motion** can be defined as:
 ```xml
