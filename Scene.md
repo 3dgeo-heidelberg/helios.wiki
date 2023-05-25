@@ -215,7 +215,7 @@ The file (as of version 1.4.3) uses space as separator and has six header lines.
     * `attenuation` is the attenuation coefficient
     * `attenuationBiasCorrection` is the attenuation coefficient after bias correction
 
-More in-depth explanations are given in the [AMAPVox 1.0.1 user guide](https://amap-dev.cirad.fr/attachments/download/1499/AMAPVox-1.0.1_userguide.pdf), page 28 and in the AMAPVox GUI tooltips.
+More in-depth explanations are given in the [AMAPVox 1.0.1 user guide](https://amap-dev.cirad.fr/attachments/download/1499/AMAPVox-1.0.1_userguide.pdf) (page 28) and in the AMAPVox GUI tooltips.
 
 All following lines contain the voxel values with each line representing one voxel. Empty voxels (`PADBVTotal` = 0 and `transmittance` = 1) may or may not be explicitly defined.
 
