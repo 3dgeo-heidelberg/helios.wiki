@@ -195,16 +195,27 @@ i j k PadBVTotal angleMean bsEntering bsIntercepted bsPotential ground_distance 
 0 0 5 0 87.1479655 0.9425028 0 2.8363264 1.3649206 0.1747828 1195.6891804 0 6841 1 0 0
 ```
 
-The file uses space as separator and has six header lines.
+The file (as of version 1.4.3) uses space as separator and has six header lines.
 
 * Lines 2 and 3 define the axis aligned bounding box with the xyz coordinates of the minimum and maximum corners (`#min_corner` and `#max_corner`).
 * Line 4 gives the number of voxels in x, y and z direction (`#split`).
 * Line 5 defines the resolution (`#res`), the leaf area density type (`#lad_type`) and the maximum plant area density value (`#max_pad`). It can furthermore contain additional information which are not read by `HELIOS++`.
 * Line 6 contains the column names. 
     * `i`, `j` and `k` are the voxel indices in x, y and z direction
-    * `PADBVTotal` is the plant area density
-    * ...
-    * `transmittance` is the voxel transmittance, given by a number between 0 and 1.
+    * `PADBVTotal` is the plant area density (m<sup>2</sup>/m<sup>3</sup>). **This parameter is used by HELIOS++ in the `transmittive` mode to calculate the return and in the `scaled` mode to determine the size of each voxel (see next sections)** 
+    * `bsEntering` is the entering beam surface
+    * `bsIntercepted` is the intercepted beam surface
+    * `bsPotential` is the potential beam surface
+    * `ground_distance` is the distance from voxel center to the ground (if the ground is not set, i.e., no DTM filter used, this value is the height of the voxel relative to a plane with equation Z = 0)
+    * `lMeanTotal` is the mean length of the optical path inside the voxel 
+    * `lgTotal` is the length sum of optical path inside the voxel
+    * `nbEchos` is the number of hits inside the voxel
+    * `nbSampling` is the number of (possibly attenuated) pulses entering the voxel
+    * `transmittance` is the estimated voxel transmittance (standardized per one meter optical path length)
+    * `attenuation` is the attenuation coefficient
+    * `attenuationBiasCorrection` is the attenuation coefficient after bias correction
+
+More in-depth explanations are given in the [AMAPVox 1.0.1 user guide](https://amap-dev.cirad.fr/attachments/download/1499/AMAPVox-1.0.1_userguide.pdf), page 28 and in the AMAPVox GUI tooltips.
 
 All following lines contain the voxel values with each line representing one voxel. Empty voxels (`PADBVTotal` = 0 and `transmittance` = 1) may or may not be explicitly defined.
 
@@ -215,10 +226,11 @@ There are three modes available for handling ray intersections with DetailedVoxe
 
 **1. Transmittive mode** (*default*)
 
-In transmittive mode, voxels are considered to be filled with transmittive turbid medium. Each voxel is filled with randomly distributed infinitely small sized leaf scatterers. Voxels are therefore defined by a leaf area density and a leaf angle distribution, from which the extinction coefficient is calculated (North 1996).
+In transmittive mode, voxels are considered to be filled with transmittive turbid medium. Each voxel is filled with randomly distributed infinitely small sized leaf scatterers. Voxels are therefore defined by a leaf area density ($\mu_L$) and a leaf angle distribution ($g_L$), from which the extinction coefficient $\sigma$ is calculated ([North 1996](https://doi.org/10.1109/36.508411)).
 
 ![formula](https://render.githubusercontent.com/render/math?math=\Large%20\sigma%20=%20\frac{\mu_L}{2\pi}%20\int_0^{2\pi}%20g_L%20\left|%20\Omega'%20\cdot%20\Omega_L%20\right|%20d\Omega_L)
 
+where $\Omega'$ is the unit direction vector of the photon path and $\Omega_L$ is the leaf normal vector.
 
 If a ray intersects a voxel, the distance before collision ![formula](https://render.githubusercontent.com/render/math?math=$s$) within the voxel is simulated from a random number ![formula](https://render.githubusercontent.com/render/math?math=$R$) with uniform distribution in the range ![formula](https://render.githubusercontent.com/render/math?math=$(0%20<%20R%20<%201)$) (North 1996):
 
