@@ -193,6 +193,56 @@ An example of how to configure the different frequencies for scene is presented 
 ```
 In the above example, the frequency for the dynamic scene is set to `20` while the frequency for the dynamic object is setted to `5`, which means that the dynamic object is updated each `20 x 5 = 100` simulation steps. The frequency for KDTree updates is `10`, which means the KDTree is updated after `10` dynamic object updates. In this case, the dynamic object has an infinite sequence that repeats the same translation. Thus, it is clear that the KDTree will be updated each `1000` simulation steps. Assuming a pulse frequency of `100000`, the dynamic moving object will apply the translation vector `1000` times per virtual second while the KDTree is updated `100` times per virtual second.
 
+### Dynamic time step
+
+The dynamic time step exploits the inverse relationship between time and frequency to provide an alternative specification. More concretely, the time step (inside $(0, 1]$) between iterations can be given instead of the discrete dynamic step. When using the time-based specification, the `dynTimeStep` and `kdtDynTimeStep` attributes must be used instead of their `dynStep` and `kdtDynStep` counterparts.
+
+Note also that the `dynTimeStep` and `kdtDynTimeStep` are given as direct time measurements. On the contrary, for the discrete steps, the `dynStep` of the object is relative to the `dynStep` of the scene, and the `kdtDynStep` of the KDT is relative to the `dynStep` of the object. Thus, when using the time-based specification, the `dynTimeStep` of the scene must be greater than or equal to the `dynTimeStep` of each scene part (object), and the `kdtDynTimeStep` should be greater than or equal to the `dynTimeStep` of the associated object. The reason is that they represent nested components. Intuitively, updating a KDT representing an object 100 times per second does not make sense when the object is only updated five times per second. Furthermore, values greater than one are not expected. The reason is that the dynamic time steps are the inverse of a frequency that represents the number of iterations per second in the main simulation loop. 
+
+The dynamic time steps can be straightforward to interpret. A dynamic scene with `dynTimeStep="0.0002"` will compute its dynamic simulation logic with a time step of 0.2 ms, a dynamic object with `dynTimeStep="0.001"` will run its logic with a time step of 1 ms, and a dynamic KDT with `dynTimeStep="0.01"` will be updated each 10 ms. When not given, the dynamic time step of the KDT is automatically equal to the dynamic time step of its associated object. Similarly, when the dynamic time step of an object is not given, it is automatically equal to the dynamic time step of the scene. Dynamic steps (discrete) and dynamic time steps (continuous) cannot be mixed in the same specification.
+
+The XML below yields the same simulation as the previous example but uses a time-based specification instead.
+
+```xml
+<scene id="dyn_cube_scene" name="DynCubeScene" dynTimeStep="0.0002">
+
+  <!--  Ground plane as a static object -->
+  <part>
+    <filter type="objloader">
+      <param type="string" key="filepath" value="data/sceneparts/basic/groundplane/groundplane.obj" />
+    </filter>
+    <filter type="scale">
+      <param type="double" key="scale" value="120" />
+    </filter>
+    <filter type="translate">
+      <param type="vec3" key="offset" value="50.0;0;0" />
+    </filter>
+  </part>
+
+  <!--  Cube as a dynamic object -->
+  <part dynTimeStep="0.001" kdtDynTimeStep="0.01">
+    <filter type="objloader">
+      <param type="string" key="filepath" value="data/sceneparts/toyblocks/cube.obj" />
+    </filter>
+    <filter type="rotate">
+      <param key="rotation" type="rotation">
+        <rot angle_deg="45" axis="z"/>
+      </param>
+    </filter>
+    <filter type="scale">
+      <param type="double" key="scale" value="0.75" />
+    </filter>
+    <filter type="translate">
+      <param type="vec3" key="offset" value="-40.0;-5.0;0" />
+    </filter>
+    <!-- The dynamic motion sequence for the cube -->
+    <dmotion id="cube_translation" loop="0">
+      <motion type="translation" vec="0.001;-0.003;0"/>
+    </dmotion>
+  </part>
+
+</scene>
+```
 
 
 
