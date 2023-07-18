@@ -22,10 +22,10 @@ A dynamic moving object can be specified through the scene's XML file. This requ
 
 | Rigid motion | XML type | XML attributes | Description |
 | ------ | ------ | ------ | ------ |
-| Translation | translation | vec | Add a translation vector |
+| Translation | translation | vec, autoCRS | Add a translation vector |
 | Reflection | reflection | ortho | Reflection with respect to a plane defined by its orthonormal vector |
 | Glide plane | glideplane | ortho, shift| Combination of reflection and translation |
-| Rotation | rotation | axis, angle, center | Rotation around given rotation axis (in degrees) around a rotation center (if specified) or around the origin O(0, 0, 0) |
+| Rotation | rotation | axis, angle, center, autoCRS | Rotation around given rotation axis (in degrees) around a rotation center (if specified) or around the origin O(0, 0, 0) |
 | Helical motion | helical | axis, angle, glide | Combination of rotation and translation (in degrees) |
 | Rotational symmetry | rotsym | axis, angle, center | Combination of rotation and reflection (in degrees) |
 
@@ -59,6 +59,11 @@ A **translation** can be defined as
 ```
 The vector components specify how many meters for axis `x`, `y` and `z` will be added to the object position at each iteration. It is, at each loop iteration the new position of a point `p` can be defined as `p' = p + (x, y, z)`.
 
+For the sake of simplicity, translations can use the `autoCRS` attribute to automatically align the translation with respect to the internal coordinate reference system of the simulator, e.g.:
+```xml
+<motion type="translation" vec="x;y;z" autoCRS="1" />
+```
+
 
 A **reflection** can be defined as
 ```xml
@@ -85,6 +90,13 @@ Optionally, a rotation `center` can be specified to rotate around a known point:
 ```xml
 <motion type="rotation" axis="x;y;z" angle="a" center="x;y;z"/>
 ```
+
+Moreover, the `autoCRS` attribute can be used to automatically translate the rotation center to the internal reference system of the simulation:
+
+```xml
+<motion type="rotation" axis="x;y;z" angle="a" center="x;y;z" autoCRS="1" />
+```
+
 
 A **helical motion** can be defined as:
 ```xml
