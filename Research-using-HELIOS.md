@@ -1,3 +1,5 @@
+Chen, Z., Shi, Y., Nan, L., Xiong, Z. & Zhu, X. (2023): PolyGNN: Polyhedron-based Graph Neural Network for 3D Building Reconstruction from Point Clouds. [Preprint] DOI: [10.48550/arXiv.2307.08636](https://doi.org/10.48550/arXiv.2307.08636) [cs.CV].
+
 Lytkin, S., Badenko, V., Fedotov, A., Vinogradov, K., Chervak, A., Milanov, Y. & Zotov, D. (2023): Saint Petersburg 3D: Creating a Large-Scale Hybrid Mobile LiDAR Point Cloud Dataset for Geospatial Applications. In: Remote Sensing 15(11), 2735. DOI: [10.3390/rs15112735](https://doi.org/10.3390/rs15112735).
 
 Schäfer, J., Weiser, H., Winiwarter, L., Höfle, B., Schmidtlein, S. & Fassnacht, F. E. (2023): Generating synthetic laser scanning data of forests by combining forest inventory information, a tree point cloud database and an open-source laser scanning simulator. In: Forestry: An International Journal of Forest Research, cpad006, DOI: [10.1093/forestry/cpad006](https://doi.org/10.1093/forestry/cpad006).
