@@ -1,3 +1,5 @@
+Winiwarter, L., Anders, K., Czerwonka-Schröder, D. & Höfle, B. (2023): Full four-dimensional change analysis of topographic point cloud time series using Kalman filtering. In: Earth Surface Dynamics 11, pp. 593-613. DOI: [10.5194/esurf-11-593-2023](https://doi.org/10.5194/esurf-11-593-2023).
+
 Chen, Z., Shi, Y., Nan, L., Xiong, Z. & Zhu, X. (2023): PolyGNN: Polyhedron-based Graph Neural Network for 3D Building Reconstruction from Point Clouds. [Preprint] DOI: [10.48550/arXiv.2307.08636](https://doi.org/10.48550/arXiv.2307.08636) [cs.CV].
 
 Lytkin, S., Badenko, V., Fedotov, A., Vinogradov, K., Chervak, A., Milanov, Y. & Zotov, D. (2023): Saint Petersburg 3D: Creating a Large-Scale Hybrid Mobile LiDAR Point Cloud Dataset for Geospatial Applications. In: Remote Sensing 15(11), 2735. DOI: [10.3390/rs15112735](https://doi.org/10.3390/rs15112735).
@@ -13,7 +15,7 @@ Liu, X., Ma, Q., Wu, X., Hu, T., Liu, Z., Liu, L., Guo, Q. & Su, Y. (2022): A no
 
 Richter, K. & Maas, H.-G. (2022): Radiometric enhancement of full-waveform airborne laser scanner data for volumetric representation in environmental applications. In: ISPRS Journal of Photogrammetry and Remote Sensing. DOI: [10.1016/j.isprsjprs.2021.10.021](https://doi.org/10.1016/j.isprsjprs.2021.10.021).
 
-Saeed Mafipour, M., Alici, C., Saadat Shakeel, S., Kalkavan, A. (2022): Semantic Segmentation of Real and Synthetic Point Cloud Data for Digital Twinning of Bridges. Proceedings of 33. ForumBauinformatik, 7–9 September 2022, p. 378-386. DOI: [10.14459/2022md1686600](https://doi.org/10.14459/2022md1686600).
+Saeed Mafipour, M., Alici, C., Saadat Shakeel, S., Kalkavan, A. (2022): Semantic Segmentation of Real and Synthetic Point Cloud Data for Digital Twinning of Bridges. Proceedings of 33. ForumBauinformatik, 7–9 September 2022, pp. 378-386. DOI: [10.14459/2022md1686600](https://doi.org/10.14459/2022md1686600).
 
 Wang, D., Puttonen, E. & Casella, E. (2022): PlantMove: A tool for quantifying motion fields of plant movements from point cloud time series</a>. In: International Journal of Applied Earth Observation and Geoinformation 110. DOI: [10.1016/j.jag.2022.102781](https://doi.org/10.1016/j.jag.2022.102781).
 
