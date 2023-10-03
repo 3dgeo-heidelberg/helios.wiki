@@ -1,3 +1,5 @@
+Zahs, V., Anders, K., Kohns, J., Stark, A. & Höfle, B. (2023): Classification of structural building damage grades from multi-temporal photogrammetric point clouds using a machine learning model trained on virtual laser scanning data. International Journal of Applied Earth Observation and Geoinformation 122, pp. 103406. DOI: [10.1016/j.jag.2023.103406](https://doi.org/10.1016/j.jag.2023.103406)
+
 Winiwarter, L., Anders, K., Czerwonka-Schröder, D. & Höfle, B. (2023): Full four-dimensional change analysis of topographic point cloud time series using Kalman filtering. In: Earth Surface Dynamics 11, pp. 593-613. DOI: [10.5194/esurf-11-593-2023](https://doi.org/10.5194/esurf-11-593-2023).
 
 Chen, Z., Shi, Y., Nan, L., Xiong, Z. & Zhu, X. (2023): PolyGNN: Polyhedron-based Graph Neural Network for 3D Building Reconstruction from Point Clouds. [Preprint] DOI: [10.48550/arXiv.2307.08636](https://doi.org/10.48550/arXiv.2307.08636) [cs.CV].
