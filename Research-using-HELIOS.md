@@ -1,3 +1,5 @@
+Collins, F.C., Braun, A. & Borrmann, A. (2024): [Finding Geometric and Topological Similarities in Building Elements for Large-Scale Pose Updates in Scan-vs-BIM](https://www.researchgate.net/publication/374331585_Finding_Geometric_and_Topological_Similarities_in_Building_Elements_for_Large-Scale_Pose_Updates_in_Scan-vs-BIM). In: Skatulla, S. & Beushausen, H. (eds): Advances in Information Technology in Civil and Building Engineering. ICCCBE 2022. Lecture Notes in Civil Engineering, Vol. 357, Springer, Cham. DOI: [10.1007/978-3-031-35399-4_37](http://dx.doi.org/10.1007/978-3-031-35399-4_37)
+
 Zahs, V., Anders, K., Kohns, J., Stark, A. & Höfle, B. (2023): Classification of structural building damage grades from multi-temporal photogrammetric point clouds using a machine learning model trained on virtual laser scanning data. International Journal of Applied Earth Observation and Geoinformation 122, pp. 103406. DOI: [10.1016/j.jag.2023.103406](https://doi.org/10.1016/j.jag.2023.103406)
 
 Winiwarter, L., Anders, K., Czerwonka-Schröder, D. & Höfle, B. (2023): Full four-dimensional change analysis of topographic point cloud time series using Kalman filtering. In: Earth Surface Dynamics 11, pp. 593-613. DOI: [10.5194/esurf-11-593-2023](https://doi.org/10.5194/esurf-11-593-2023).
@@ -19,7 +21,7 @@ Richter, K. & Maas, H.-G. (2022): Radiometric enhancement of full-waveform airbo
 
 Saeed Mafipour, M., Alici, C., Saadat Shakeel, S., Kalkavan, A. (2022): Semantic Segmentation of Real and Synthetic Point Cloud Data for Digital Twinning of Bridges. Proceedings of 33. ForumBauinformatik, 7–9 September 2022, pp. 378-386. DOI: [10.14459/2022md1686600](https://doi.org/10.14459/2022md1686600).
 
-Wang, D., Puttonen, E. & Casella, E. (2022): PlantMove: A tool for quantifying motion fields of plant movements from point cloud time series</a>. In: International Journal of Applied Earth Observation and Geoinformation 110. DOI: [10.1016/j.jag.2022.102781](https://doi.org/10.1016/j.jag.2022.102781).
+Wang, D., Puttonen, E. & Casella, E. (2022): PlantMove: A tool for quantifying motion fields of plant movements from point cloud time series. In: International Journal of Applied Earth Observation and Geoinformation 110. DOI: [10.1016/j.jag.2022.102781](https://doi.org/10.1016/j.jag.2022.102781).
 
 Winiwarter, L., Anders, K., Schröder, D. & Höfle, B. (2022): Virtual Laser Scanning of Dynamic Scenes Created From Real 4D Topographic Point Cloud Data. ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences. Vol. V-2-2022, pp. 79-86. DOI: [10.5194/isprs-annals-V-2-2022-79-2022](https://doi.org/10.5194/isprs-annals-V-2-2022-79-2022).
 
@@ -27,7 +29,7 @@ Weiser, H., Winiwarter, L., Anders, K., Fassnacht, F.E. & Höfle, B. (2021): Opa
 
 Lecigne, B., Delagrange, S. &amp; Taugourdeau, O. (2021): Annual Shoot Segmentation and Physiological Age Classification from TLS Data in Trees with Acrotonic Growth. In: Forests 12(4). DOI: [10.3390/f12040391](https://doi.org/10.3390/f12040391).
 
-Noichel, F., Braun, A. &amp; Borrmann, A. (2021): BIM-to-Scan" for Scan-to-BIM: Generating Realistic Synthetic Ground Truth Point Clouds based on Industrial 3D Models</a>. 2021 European Conference on Computing in Construction, 27-28 July 2021, pp. 1-9. DOI: [10.35490/EC3.2021.166](http://www.doi.org/10.35490/EC3.2021.166).
+Noichel, F., Braun, A. &amp; Borrmann, A. (2021): BIM-to-Scan" for Scan-to-BIM: Generating Realistic Synthetic Ground Truth Point Clouds based on Industrial 3D Models. 2021 European Conference on Computing in Construction, 27-28 July 2021, pp. 1-9. DOI: [10.35490/EC3.2021.166](http://www.doi.org/10.35490/EC3.2021.166).
 [Link to conference video](https://www.youtube.com/watch?v=X51HKfzFlQI&t=2s).
 
 Reitmann, S., Neumann, L. & Jung, B. (2021): BLAINDER - A Blender AI Add-On for Generation of Semantically Labeled Depth-Sensing Data. In: Sensors 21(6), 2144. DOI: [10.3390/s21062144](https://doi.org/10.3390/s21062144).
