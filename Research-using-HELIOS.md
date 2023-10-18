@@ -1,6 +1,6 @@
-Collins, F.C., Braun, A. & Borrmann, A. (2024): [Finding Geometric and Topological Similarities in Building Elements for Large-Scale Pose Updates in Scan-vs-BIM](https://www.researchgate.net/publication/374331585_Finding_Geometric_and_Topological_Similarities_in_Building_Elements_for_Large-Scale_Pose_Updates_in_Scan-vs-BIM). In: Skatulla, S. & Beushausen, H. (eds): Advances in Information Technology in Civil and Building Engineering. ICCCBE 2022. Lecture Notes in Civil Engineering, Vol. 357, Springer, Cham. DOI: [10.1007/978-3-031-35399-4_37](http://dx.doi.org/10.1007/978-3-031-35399-4_37)
+Collins, F.C., Braun, A. & Borrmann, A. (2024): [Finding Geometric and Topological Similarities in Building Elements for Large-Scale Pose Updates in Scan-vs-BIM](https://www.researchgate.net/publication/374331585_Finding_Geometric_and_Topological_Similarities_in_Building_Elements_for_Large-Scale_Pose_Updates_in_Scan-vs-BIM). In: Skatulla, S. & Beushausen, H. (eds): Advances in Information Technology in Civil and Building Engineering. ICCCBE 2022. Lecture Notes in Civil Engineering, Vol. 357, Springer, Cham. DOI: [10.1007/978-3-031-35399-4_37](http://dx.doi.org/10.1007/978-3-031-35399-4_37).
 
-Zahs, V., Anders, K., Kohns, J., Stark, A. & Höfle, B. (2023): Classification of structural building damage grades from multi-temporal photogrammetric point clouds using a machine learning model trained on virtual laser scanning data. International Journal of Applied Earth Observation and Geoinformation 122, pp. 103406. DOI: [10.1016/j.jag.2023.103406](https://doi.org/10.1016/j.jag.2023.103406)
+Zahs, V., Anders, K., Kohns, J., Stark, A. & Höfle, B. (2023): Classification of structural building damage grades from multi-temporal photogrammetric point clouds using a machine learning model trained on virtual laser scanning data. International Journal of Applied Earth Observation and Geoinformation 122, pp. 103406. DOI: [10.1016/j.jag.2023.103406](https://doi.org/10.1016/j.jag.2023.103406).
 
 Winiwarter, L., Anders, K., Czerwonka-Schröder, D. & Höfle, B. (2023): Full four-dimensional change analysis of topographic point cloud time series using Kalman filtering. In: Earth Surface Dynamics 11, pp. 593-613. DOI: [10.5194/esurf-11-593-2023](https://doi.org/10.5194/esurf-11-593-2023).
 
@@ -15,7 +15,7 @@ Eickeler, F. & Borrmann, A. (2022): Enhancing Railway Detection by Priming Neura
 Kosse S., Vogt O., Wolf M, König M. & Gerhard D. (2022): Digital Twin
 Framework for Enabling Serial Construction. In: Frontiers in Built Environment 8. DOI: [10.3389/fbuil.2022.864722](https://doi.org/10.3389/fbuil.2022.864722).
 
-Liu, X., Ma, Q., Wu, X., Hu, T., Liu, Z., Liu, L., Guo, Q. & Su, Y. (2022): A novel entropy-based method to quantify forest canopy structural complexity from multiplatform lidar point clouds. In: Remote Sensing of Environment 282. DOI: [10.1016/j.rse.2022.113280](https://doi.org/10.1016/j.rse.2022.113280)
+Liu, X., Ma, Q., Wu, X., Hu, T., Liu, Z., Liu, L., Guo, Q. & Su, Y. (2022): A novel entropy-based method to quantify forest canopy structural complexity from multiplatform lidar point clouds. In: Remote Sensing of Environment 282. DOI: [10.1016/j.rse.2022.113280](https://doi.org/10.1016/j.rse.2022.113280).
 
 Richter, K. & Maas, H.-G. (2022): Radiometric enhancement of full-waveform airborne laser scanner data for volumetric representation in environmental applications. In: ISPRS Journal of Photogrammetry and Remote Sensing. DOI: [10.1016/j.isprsjprs.2021.10.021](https://doi.org/10.1016/j.isprsjprs.2021.10.021).
 
