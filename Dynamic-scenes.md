@@ -1,4 +1,4 @@
-For better understanding of what is a scene for HELIOS++, please check out the [Scene page of the wiki](https://github.com/3dgeo-heidelberg/helios/wiki/Scene).
+For a better understanding of what a scene is for HELIOS++, please refer to the [Scene page of the wiki](Scene).
 
 
 
