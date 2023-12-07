@@ -199,7 +199,7 @@ The file (as of version 1.4.3) uses space as separator and has six header lines.
 
 * Lines 2 and 3 define the axis aligned bounding box with the xyz coordinates of the minimum and maximum corners (`#min_corner` and `#max_corner`).
 * Line 4 gives the number of voxels in x, y and z direction (`#split`).
-* Line 5 defines the resolution (`#res`), the leaf area density type (`#lad_type`) and the maximum plant area density value (`#max_pad`). It can furthermore contain additional information which are not read by `HELIOS++`.
+* Line 5 defines the resolution (`#res`), the leaf angle distribution type (`#lad_type`) and the maximum plant area density value (`#max_pad`). It can furthermore contain additional information which are not read by `HELIOS++`.
 * Line 6 contains the column names. 
     * `i`, `j` and `k` are the voxel indices in x, y and z direction
     * `PADBVTotal` is the plant area density (m<sup>2</sup>/m<sup>3</sup>). **This parameter is used by HELIOS++ in the `transmittive` mode to calculate the return and in the `scaled` mode to determine the size of each voxel (see next sections)** 
