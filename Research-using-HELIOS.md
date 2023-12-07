@@ -1,8 +1,10 @@
 Collins, F.C., Braun, A. & Borrmann, A. (2024): [Finding Geometric and Topological Similarities in Building Elements for Large-Scale Pose Updates in Scan-vs-BIM](https://www.researchgate.net/publication/374331585_Finding_Geometric_and_Topological_Similarities_in_Building_Elements_for_Large-Scale_Pose_Updates_in_Scan-vs-BIM). In: Skatulla, S. & Beushausen, H. (eds): Advances in Information Technology in Civil and Building Engineering. ICCCBE 2022. Lecture Notes in Civil Engineering, Vol. 357, Springer, Cham. DOI: [10.1007/978-3-031-35399-4_37](http://dx.doi.org/10.1007/978-3-031-35399-4_37).
 
+Schäfer, J., Winiwarter, L., Weiser, H., Novotný, J., Höfle, B., Schmidtlein, S., Henniger, H., Krok, G., Stereńczak, K. & Fassnacht, F.E. (2023): Assessing the potential of synthetic and ex situ airborne laser scanning and ground plot data to train forest biomass models. In: Forestry: An International Journal of Forest Research. cpad061, pp. 1-19. DOI: [10.1093/forestry/cpad061](https://doi.org/10.1093/forestry/cpad061)
+
 Stocker, O., Kouhi, R. M., Guilbert, E., Ferraz, A. & Badard, T. (2023): Investigating the Impact of Point Cloud Density on Semantic Segmentation Performance Using Virtual Lidar in Boreal Forest. IGARSS 2023 - 2023 IEEE International Geoscience and Remote Sensing Symposium, Pasadena, CA, USA, pp. 978-981. DOI: [10.1109/IGARSS52108.2023.10282100](https://doi.org/10.1109/IGARSS52108.2023.10282100).
 
-Zahs, V., Anders, K., Kohns, J., Stark, A. & Höfle, B. (2023): Classification of structural building damage grades from multi-temporal photogrammetric point clouds using a machine learning model trained on virtual laser scanning data. International Journal of Applied Earth Observation and Geoinformation 122, pp. 103406. DOI: [10.1016/j.jag.2023.103406](https://doi.org/10.1016/j.jag.2023.103406).
+Zahs, V., Anders, K., Kohns, J., Stark, A. & Höfle, B. (2023): Classification of structural building damage grades from multi-temporal photogrammetric point clouds using a machine learning model trained on virtual laser scanning data. In: International Journal of Applied Earth Observation and Geoinformation 122, pp. 103406. DOI: [10.1016/j.jag.2023.103406](https://doi.org/10.1016/j.jag.2023.103406).
 
 Winiwarter, L., Anders, K., Czerwonka-Schröder, D. & Höfle, B. (2023): Full four-dimensional change analysis of topographic point cloud time series using Kalman filtering. In: Earth Surface Dynamics 11, pp. 593-613. DOI: [10.5194/esurf-11-593-2023](https://doi.org/10.5194/esurf-11-593-2023).
 
@@ -10,7 +12,7 @@ Chen, Z., Shi, Y., Nan, L., Xiong, Z. & Zhu, X. (2023): PolyGNN: Polyhedron-base
 
 Lytkin, S., Badenko, V., Fedotov, A., Vinogradov, K., Chervak, A., Milanov, Y. & Zotov, D. (2023): Saint Petersburg 3D: Creating a Large-Scale Hybrid Mobile LiDAR Point Cloud Dataset for Geospatial Applications. In: Remote Sensing 15(11), 2735. DOI: [10.3390/rs15112735](https://doi.org/10.3390/rs15112735).
 
-Schäfer, J., Weiser, H., Winiwarter, L., Höfle, B., Schmidtlein, S. & Fassnacht, F. E. (2023): Generating synthetic laser scanning data of forests by combining forest inventory information, a tree point cloud database and an open-source laser scanning simulator. In: Forestry: An International Journal of Forest Research, cpad006, DOI: [10.1093/forestry/cpad006](https://doi.org/10.1093/forestry/cpad006).
+Schäfer, J., Weiser, H., Winiwarter, L., Höfle, B., Schmidtlein, S. & Fassnacht, F. E. (2023): Generating synthetic laser scanning data of forests by combining forest inventory information, a tree point cloud database and an open-source laser scanning simulator. In: Forestry: An International Journal of Forest Research 96(5). DOI: [10.1093/forestry/cpad006](https://doi.org/10.1093/forestry/cpad006).
 
 Eickeler, F. & Borrmann, A. (2022): Enhancing Railway Detection by Priming Neural Networks with Project Exaptations. In: Remote Sensing 14(21), 5482. DOI: [10.3390/rs14215482](https://doi.org/10.3390/rs14215482).
 
