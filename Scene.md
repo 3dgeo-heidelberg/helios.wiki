@@ -228,28 +228,27 @@ There are three modes available for handling ray intersections with DetailedVoxe
 
 In transmittive mode, voxels are considered to be filled with transmittive turbid medium. Each voxel is filled with randomly distributed infinitely small sized leaf scatterers. Voxels are therefore defined by a leaf area density ($\mu_L$) and a leaf angle distribution ($g_L$), from which the extinction coefficient $\sigma$ is calculated ([North 1996](https://doi.org/10.1109/36.508411)).
 
-![formula](https://render.githubusercontent.com/render/math?math=\Large%20\sigma%20=%20\frac{\mu_L}{2\pi}%20\int_0^{2\pi}%20g_L%20\left|%20\Omega'%20\cdot%20\Omega_L%20\right|%20d\Omega_L)
+$$\sigma = \frac{\mu_L}{2\pi} \int_0^{2\pi} g_L \left| \Omega' \cdot \Omega_L \right| d\Omega_L$$
 
 where $\Omega'$ is the unit direction vector of the photon path and $\Omega_L$ is the leaf normal vector.
 
-If a ray intersects a voxel, the distance before collision ![formula](https://render.githubusercontent.com/render/math?math=$s$) within the voxel is simulated from a random number ![formula](https://render.githubusercontent.com/render/math?math=$R$) with uniform distribution in the range ![formula](https://render.githubusercontent.com/render/math?math=$(0%20<%20R%20<%201)$) (North 1996):
+If a ray intersects a voxel, the distance before collision $s$ within the voxel is simulated from a random number $R$ with uniform distribution in the range $(0 < R < 1)$ (North 1996):
 
-![formula](https://render.githubusercontent.com/render/math?math=\Large%20s%20=%20\frac{-\ln%20(R)}{\sigma})
+$$s = \frac{-\ln (R)}{\sigma}$$
 
+If the distance $s$ is larger than the $intersectionLength$, the ray continues through the voxel without generating a return (and may create a return when intersecting another geometry later on). If $s$ is smaller than the $intersectionLength$, the return within the voxel is calculated as:
 
-If the distance ![formula](https://render.githubusercontent.com/render/math?math=$s$) is larger than the ![formula](https://render.githubusercontent.com/render/math?math=$intersectionLength$), the ray continues through the voxel without generating a return (and may create a return when intersecting another geometry later on). If ![formula](https://render.githubusercontent.com/render/math?math=$s$) is smaller than the ![formula](https://render.githubusercontent.com/render/math?math=$intersectionLength$), the return within the voxel is calculated as:
-
-![formula](https://render.githubusercontent.com/render/math?math=\Large%20IntersectionPoint%20=%20EntryPoint%20+%20s%20\cdot%20rayDirection)
+$$IntersectionPoint = EntryPoint + s \cdot rayDirection$$
 
 
 **2. Scaled mode**
 
 In scaled mode, each voxel is considered to be solid (non-transmittive) and of a specific size determined by the leaf area density according to the equation (adapted from [AMAPVox](https://amap-dev.cirad.fr/projects/amapvox) OBJ export tool):
 
-![formula](https://render.githubusercontent.com/render/math?math=\Large%20voxelSize=%20voxelResolution%20\cdot%20\left(%20\frac{pad}{pad_{max}}%20\right)^\alpha)
+$$voxelSize= voxelResolution \cdot \left( \frac{pad}{pad_{max}} \right)^\alpha$$
 
 
-where ![formula](https://render.githubusercontent.com/render/math?math=$voxelResolution$) and ![formula](https://render.githubusercontent.com/render/math?math=$pad_{max}$) are defined in header line 5, ![formula](https://render.githubusercontent.com/render/math?math=$pad$) is the value read from the column `PADBVTotal` and alpha is a scaling factor (default: 0.5). If a ray intersects a scaled voxel, the intersection point is returned. 
+where $voxelResolution$ and $pad_{max}$ are defined in header line 5, $pad$ is the value read from the column `PADBVTotal` and alpha is a scaling factor (default: 0.5). If a ray intersects a scaled voxel, the intersection point is returned. 
 
 Scaled mode is activated by passing the value `scaled` to `intersectionMode`:
 
