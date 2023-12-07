@@ -12,12 +12,11 @@ The quality of the simulation can be adjusted by the `beamSampleQuality` attribu
 | `maxFullwaveRange_ns` | 0 | maximum time to record for a single pulse. 0 means no limit. (wait for last pulse) |
 | `winSize_ns` | `pulseLength_ns`/4 | `pulseLength` as defined in the scanner |
 
-The `beamSampleQuality` ![formula](https://render.githubusercontent.com/render/math?math=$bSQ$) is the number of concentric circles where subrays are sampled from. The actual (angular) distance of circle ![formula](https://render.githubusercontent.com/render/math?math=$i$) depends on the beam divergence ![formula](https://render.githubusercontent.com/render/math?math=$\beta$) and is calculated as ![formula](https://render.githubusercontent.com/render/math?math=$i%20\beta%20/%20bSQ$), so the outermost circle lies at an angular distance of twice the beam divergence (assumed to be defined at the ![formula](https://render.githubusercontent.com/render/math?math=$1/e^2$) points of the maximum energy).
+The `beamSampleQuality` $bSQ$ is the number of concentric circles where subrays are sampled from. The actual (angular) distance of circle $i$ depends on the beam divergence $\beta$ and is calculated as $i \beta / bSQ$, so the outermost circle lies at an angular distance of twice the beam divergence (assumed to be defined at the $1/e^2$ points of the maximum energy).
 
-On one of these circles, ![formula](https://render.githubusercontent.com/render/math?math=$k$) subrays are sampled, where ![formula](https://render.githubusercontent.com/render/math?math=$k=\lfloor2%20\pi%20n\rfloor$). The subrays are distributed evenly on the circle. The number of subrays for a certain ![formula](https://render.githubusercontent.com/render/math?math=$bSQ$) can be calculated as:
+On one of these circles, $k$ subrays are sampled, where $k=\lfloor2 \pi n\rfloor$. The subrays are distributed evenly on the circle. The number of subrays for a certain $bSQ$ can be calculated as:
 
-
-![formula](https://render.githubusercontent.com/render/math?math=\Large%20n_{Rays}%20=%201+%20\sum_{i=1}^{bSQ}%20\lfloor%202%20\pi%20i%20\rfloor)
+$$\Large n_{Rays} = 1+ \sum_{i=1}^{bSQ} \lfloor 2 \pi i \rfloor$$
 
 For example, the subrays for a `beamSampleQuality` of three look like this (color represents relative amplitude, see next section):  
 ![image](uploads/0bc97efaf5570a8417847c42a8972238/image.png)
@@ -29,40 +28,40 @@ The received amplitude is derived from the LiDAR equation, considering the follo
 
 1. **Transmitted energy**: The energy at a certain offset from the center ray is calculated as follows:
 
-![formula](https://render.githubusercontent.com/render/math?math=$w_0$) ... beam waist radius (see explanation on the [Scanner](Scanners) page), 
+$w_0$ ... beam waist radius (see explanation on the [Scanner](Scanners) page), 
 
-![formula](https://render.githubusercontent.com/render/math?math=$\lambda$) ... wavelength, 
+$\lambda$ ... wavelength, 
 
-![formula](https://render.githubusercontent.com/render/math?math=$r$) ... radius (offset from center beam), 
+$r$ ... radius (offset from center beam), 
 
-![formula](https://render.githubusercontent.com/render/math?math=$R$) ... target range, 
+$R$ ... target range, 
 
-![formula](https://render.githubusercontent.com/render/math?math=$R_0$) ... minimum range (range of beam waist), 
+$R_0$ ... minimum range (range of beam waist), 
 
-![formula](https://render.githubusercontent.com/render/math?math=$I_0$) ... average power, 
-
-
-![formula](https://render.githubusercontent.com/render/math?math=\Large%20\omega%20=%20\frac{\lambda%20R}{\pi%20w_0^2})
+$I_0$ ... average power, 
 
 
-![formula](https://render.githubusercontent.com/render/math?math=\Large%20\omega_0%20=%20\frac{\lambda%20R_0}{\pi%20w_0^2})
+$\omega = \frac{\lambda R}{\pi w_0^2}$
+
+
+$\omega_0 = \frac{\lambda R_0}{\pi w_0^2}$
 
  
-![formula](https://render.githubusercontent.com/render/math?math=\Large%20w%20=%20w_0%20\sqrt{\omega_0^2%20+%20\omega^2})
+$w = w_0 \sqrt{\omega_0^2 + \omega^2}$
 
 
-![formula](https://render.githubusercontent.com/render/math?math=\Large%20I%20=%20I_0%20\exp{-2r^2%20/%20w^2})
+$I = I_0 \exp{-2r^2 / w^2}$
 
 
-where ![formula](https://render.githubusercontent.com/render/math?math=$I$) is the power of the subray (Carlsson et al. 2001).
+where $I$) is the power of the subray (Carlsson et al. 2001).
 
 2. **Material** - see different options and material definitions on the [Scene page](Scene), using Phong's Bi-Directional Reflection Distribution Function (BDRF)(Phong, 1975)
 3. **Target cross section**, using the area illuminated by the subray and the local incidence angle
 4. **Atmospheric and system efficiency**.
 
-In the **time** domain, the beam is modelled with the following function, where ![formula](https://render.githubusercontent.com/render/math?math=$t_\tau%20=%20t%20/%20\tau$) and ![formula](https://render.githubusercontent.com/render/math?math=$\tau=pulseLength%20/%201.75$) (Carlsson et al. 2001):   
+In the **time** domain, the beam is modelled with the following function, where $t_\tau = t / \tau$ and $\tau=pulseLength / 1.75$ (Carlsson et al. 2001):   
 
-![formula](https://render.githubusercontent.com/render/math?math=\Large%20P(t)%20=%20t_\tau^2%20\exp{-t_\tau})
+$`P(t) = t_\tau^2 \exp{-t_\tau}`$
 
 which gives the following shape:
 
