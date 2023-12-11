@@ -97,7 +97,7 @@ Other parameters:
     * `binSize_ns`
     * `maxFullwaveRange_ns`
     * `winSize_ns`
-* `beamQualityFactor`: How well the beam is focussed. The beam waist radius $w_0$ is calculated as $`\Large $`w_0=\frac{beamQualityFactor \cdot \lambda}{\pi beamDivergence}`$ and is assumed at the minimum range as defined above. Do not confuse with the `beamSampleQuality`, which defines the number of subrays used (default: 1.0).
+* `beamQualityFactor`: How well the beam is focussed. The beam waist radius $w_0$ is calculated as $`\Large w_0=\frac{beamQualityFactor \cdot \lambda}{\pi \cdot beamDivergence}`$ and is assumed at the minimum range as defined above. Do not confuse with the `beamSampleQuality`, which defines the number of subrays used (default: 1.0).
 * `opticalEfficiency`: Efficiency of the scanner, i.e. $\eta_{Sys}$ in the LiDAR Equation (Höfle & Pfeifer 2007) (default: 0.99).
 * `atmosphericVisibility_km`: Used to calculate atmospheric attenuation, i.e. $\eta_{Atm}$ by Carlsson et al. (2001). The calculation depends on the wavelength (default: 23.0 km).
 * `receiverDiameter_m`: Unused (default: 0.15 m).
@@ -216,7 +216,7 @@ There is a number of full waveform (FWF) settings that are specified in the `<FW
 * `maxFullwaveRange_ns`: Maximum range of the full waveform [ns]. It is used to avoid negative influences on runtime in case of large ranges. Information after `minHitTime_ns`+`maxFullwaveRange` is discarded and a warning message is displayed. The `maxFullwaveRange_ns` is only applied if it is larger than 0 (default: 0).
 * `winSize_ns`: Number of neigbhoring samples to check (i.e. 1D window size) when finding local maxima for Gaussian decomposition (default: `pulseLength_ns`/4, see Scanner definition (above)).
 * `beamSampleQuality`: Quality of spatial discretization of the subrays (higher value = more subrays within the laser cone). (default: 3 ( = 19 subrays)). For details, see the page on [Fullwave processing](Fullwave). The number of subrays can be calculated as follows:   
-$`n_{Rays} = 1+ \sum_{i=1}^{bSQ} \lfloor 2 \pi i \rfloor`$
+$$n_{Rays} = 1 + \sum_{i=1}^{bSQ} \lfloor 2 \pi i \rfloor$$
 
 <img src="uploads/660ffa38c8755dfb744f92bdc9256ad3/beamDivergence_assembled.png" width="400">   
 
