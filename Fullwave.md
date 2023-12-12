@@ -41,19 +41,19 @@ $R_0$ ... minimum range (range of beam waist),
 $I_0$ ... average power, 
 
 
-$\omega = \frac{\lambda R}{\pi w_0^2}$
+$\Omega = \frac{\lambda R}{\pi w_0^2}$
 
 
-$\omega_0 = \frac{\lambda R_0}{\pi w_0^2}$
+$\Omega_0 = 1-\frac{R}{R_0}$
 
  
-$w = w_0 \sqrt{\omega_0^2 + \omega^2}$
+$w = w_0 \sqrt{\Omega_0^2 + \Omega^2}$
 
 
 $I = I_0 \exp{-2r^2 / w^2}$
 
 
-where $I$) is the power of the subray (Carlsson et al. 2001).
+where $I$ is the power of the subray (Carlsson et al. 2001).
 
 2. **Material** - see different options and material definitions on the [Scene page](Scene), using Phong's Bi-Directional Reflection Distribution Function (BDRF)(Phong, 1975)
 3. **Target cross section**, using the area illuminated by the subray and the local incidence angle
