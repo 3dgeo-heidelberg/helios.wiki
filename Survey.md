@@ -158,7 +158,7 @@ This platform would be compatible with e.g., the `riegl_vux-1uav`. Using the rot
 | `scanFreq_hz` | 0 | |
 | `verticalResolution_deg` | 0 | Alternative to `scanFreq_hz` |
 | `beamDivergence_rad` | 0.0003 | |
-| `scanAngle_deg` | 0 | (Vertical) half scan angle, recommended for ALS surveys |
+| `scanAngle_deg` | 0 | (Vertical) half scan angle, recommended for ALS surveys; has no effect for scanners with `optics = "conic"` |
 | `verticalAngleMin_deg` | 0 | Recommended for TLS surveys, see also [Scanner settings](Scanners#scanner-settings) |
 | `verticalAngleMax_deg` | 0 | Recommended for TLS surveys |
 | `headRotatePerSec_deg` | 0 | Recommended for TLS surveys |
@@ -241,7 +241,7 @@ This platform would be compatible with e.g., the `riegl_vux-1uav`. Using the rot
 | `pulseFreq_hz` | First value of the list of `pulseFreq_hz` as defined in the scanner XML file (see [scanner XML file](https://github.com/3dgeo-heidelberg/helios/wiki/Scanners#scanner-system-definitions)). | |
 | `scanFreq_hz` | 0 | |
 | `beamDivergence_rad` | 0.0003 | |
-| `scanAngle_deg` | 0 | (Vertical) half scan angle, recommended for ALS surveys |
+| `scanAngle_deg` | 0 | (Vertical) half scan angle, recommended for ALS surveys; has no effect for scanners with `optics = "conic"` |
 | `verticalAngleMin_deg` | 0 | Recommended for TLS surveys, see also [Scanner settings](Scanners#scanner-settings) |
 | `verticalAngleMax_deg` | 0 | Recommended for TLS surveys |
 | `headRotatePerSec_deg` | 0 | Recommended for TLS surveys |
