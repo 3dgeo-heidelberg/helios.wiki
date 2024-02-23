@@ -18,6 +18,8 @@ Lytkin, S., Badenko, V., Fedotov, A., Vinogradov, K., Chervak, A., Milanov, Y. &
 
 Schäfer, J., Weiser, H., Winiwarter, L., Höfle, B., Schmidtlein, S. & Fassnacht, F. E. (2023): Generating synthetic laser scanning data of forests by combining forest inventory information, a tree point cloud database and an open-source laser scanning simulator. Forestry: An International Journal of Forest Research 96(5). DOI: [10.1093/forestry/cpad006](https://doi.org/10.1093/forestry/cpad006).
 
+Neumann, M., Borrmann, D., Nüchter, A. (2023). Semantic Classification in Uncolored 3D Point Clouds Using Multiscale Features. In: Petrovic, I., Menegatti, E., Marković, I. (eds) Intelligent Autonomous Systems 17. IAS 2022. Lecture Notes in Networks and Systems, vol 577. Springer, Cham. DOI: [10.1007/978-3-031-22216-0_24](https://doi.org/10.1007/978-3-031-22216-0_24).
+
 Eickeler, F. & Borrmann, A. (2022): Enhancing Railway Detection by Priming Neural Networks with Project Exaptations. Remote Sensing 14(21), 5482. DOI: [10.3390/rs14215482](https://doi.org/10.3390/rs14215482).
 
 Kosse S., Vogt O., Wolf M, König M. & Gerhard D. (2022): Digital Twin
