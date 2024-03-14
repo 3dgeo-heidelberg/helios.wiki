@@ -1,12 +1,6 @@
 For a better understanding of what a scene is for HELIOS++, please refer to the [Scene page of the wiki](Scene).
 
 
-
-
-
-
-
-
 # Dynamic scenes
 
 A dynamic scene is a scene that experiences some type of update during the simulation. In other words, any scene for which at least one of its components mutates its state at least one time during simulation. For example, a scene whose geometry represents the road, the sidewalks and the buildings of a city would be a typical static scene. However, if a car moving on the road is added to the scene, then it is a dynamic scene. More specifically, it is a scene with dynamic moving objects. Dynamic moving objects are scene parts which experience at least one type of rigid motion during the simulation.
@@ -25,7 +19,7 @@ A dynamic moving object can be specified through the scene's XML file. This requ
 | Translation | translation | vec, autoCRS | Add a translation vector |
 | Reflection | reflection | ortho | Reflection with respect to a plane defined by its orthonormal vector |
 | Glide plane | glideplane | ortho, shift| Combination of reflection and translation |
-| Rotation | rotation | axis, angle, center, autoCRS | Rotation around given rotation axis (in degrees) around a rotation center (if specified) or around the origin O(0, 0, 0) |
+| Rotation | rotation | axis, angle, center, autoCRS, selfMode | Rotation around given rotation axis (in degrees) around a rotation center (if specified) or around the origin O(0, 0, 0) |
 | Helical motion | helical | axis, angle, glide | Combination of rotation and translation (in degrees) |
 | Rotational symmetry | rotsym | axis, angle, center | Combination of rotation and reflection (in degrees) |
 
@@ -97,6 +91,11 @@ Moreover, the `autoCRS` attribute can be used to automatically translate the rot
 <motion type="rotation" axis="x;y;z" angle="a" center="x;y;z" autoCRS="1" />
 ```
 
+To position the rotation center to the object center, use the `selfMode` argument:
+
+```xml
+<motion type="rotation" axis="x;y;z" angle="a" selfMode="true" />
+```
 
 A **helical motion** can be defined as:
 ```xml
