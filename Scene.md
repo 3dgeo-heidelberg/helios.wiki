@@ -1,4 +1,5 @@
-For an overview of tools to obtain your virtual scene or individual sceneparts, check out the [Supplementary tools for scene generation](Supplementary-tools-for-scene-generation).
+For an overview of tools to obtain your virtual scene or individual sceneparts, check out the [Supplementary tools for scene generation](Supplementary-tools-for-scene-generation). \
+For infos on dynamic scenes, visit the extra page [Dynamic scenes](Dynamic-scenes).
 
 # Scene definition
 
