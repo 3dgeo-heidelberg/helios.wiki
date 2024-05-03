@@ -1,8 +1,24 @@
+### 2024
+
+Höfle, B., Tabernig, R., Zahs, V., Esmorís Pena, A. M., Winiwarter, L. & Weiser, H. (2024): Machine-learning based 3D point cloud classification and multitemporal change analysis with simulated laser scanning data using open source scientific software. EGU General Assembly 2024, Vienna, Austria, 14–19 Apr 2024, EGU24-1261. DOI:[10.5194/egusphere-egu24-1261](https://doi.org/10.5194/egusphere-egu24-1261).
+
+Tabernig, R., Zahs, V., Weiser, H. & Höfle, B. (2024): Simulating 4D scenes of rockfall and landslide activity for improved 3D point cloud-based change detection using machine learning. EGU General Assembly 2024, Vienna, Austria, 14–19 Apr 2024, EGU24-1613. DOI:[10.5194/egusphere-egu24-1613](https://doi.org/10.5194/egusphere-egu24-1613).
+
+Weiser, H., Esmorís Pena, A. M. & Höfle, B. (2024): How Tree Movement Influences Tree Metrics Derived from Laser Scanning Point Clouds. EGU General Assembly 2024, Vienna, Austria, 14–19 Apr 2024, EGU24-1633. DOI:[10.5194/egusphere-egu24-1633](https://doi.org/10.5194/egusphere-egu24-1633).
+
+Zahs, V., Höfle, B., Federer, M., Weiser, H., Tabernig, R. & Anders, K. (2024): Automatic Classification of Surface Activity Types from Geographic 4D Monitoring Combining Virtual Laser Scanning, Change Analysis and Machine Learning. EGU General Assembly 2024, Vienna, Austria, 14–19 Apr 2024, EGU24-1640. DOI: [10.5194/egusphere-egu24-1640](https://doi.org/10.5194/egusphere-egu24-1640).
+
+Cai, S., Zhang, W., Zhang, S., Yu, S. & Liang, X. (2024): Branch architecture quantification of large-scale coniferous forest plots using UAV-LiDAR data. Remote Sensing of Environment 306(1), 114121. DOI: [10.1016/j.rse.2024.114121](https://doi.org/10.1016/j.rse.2024.114121).
+
+Comesaña-Cebral L., Martínez-Sánchez J., Seoane A.N. & Arias P. (2024): Transport Infrastructure Management Based on LiDAR Synthetic Data: A Deep Learning Approach with a ROADSENSE Simulator. Infrastructures 9(3), 58. DOI: [10.3390/infrastructures9030058](https://doi.org/10.3390/infrastructures9030058).
+
 Esmorís, A.M., Weiser, H., Winiwarter, L., Cabaleiro, J.C. & Höfle, B. (2024): Deep learning with simulated laser scanning data for 3D point cloud classification. EarthArXiv. DOI: [10.31223/X53Q3Q](https://doi.org/10.31223/X53Q3Q).
 
 Noichl, F., Collins, F. C., Braun, A. & Borrmann, A. (2024): Enhancing point cloud semantic segmentation in the data-scarce domain of industrial plants through synthetic data. Computer-Aided Civil and Infrastructure Engineering, 1–20. DOI: [10.1111/mice.13153](https://doi.org/10.1111/mice.13153).
 
-Collins, F.C., Braun, A. & Borrmann, A. (2024): [Finding Geometric and Topological Similarities in Building Elements for Large-Scale Pose Updates in Scan-vs-BIM](https://www.researchgate.net/publication/374331585_Finding_Geometric_and_Topological_Similarities_in_Building_Elements_for_Large-Scale_Pose_Updates_in_Scan-vs-BIM). In: Skatulla, S. & Beushausen, H. (eds): Advances in Information Technology in Civil and Building Engineering. ICCCBE 2022. Lecture Notes in Civil Engineering, Vol. 357, Springer, Cham. DOI: [10.1007/978-3-031-35399-4_37](http://dx.doi.org/10.1007/978-3-031-35399-4_37).
+Collins, F.C., Braun, A. & Borrmann, A. (2024): [Finding Geometric and Topological Similarities in Building Elements for Large-Scale Pose Updates in Scan-vs-BIM](https://www.researchgate.net/publication/374331585_Finding_Geometric_and_Topological_Similarities_in_Building_Elements_for_Large-Scale_Pose_Updates_in_Scan-vs-BIM). In: Skatulla, S. & Beushausen, H. (eds): Advances in Information Technology in Civil and Building Engineering. ICCCBE 2022. Lecture Notes in Civil Engineering 357, Springer, Cham. DOI: [10.1007/978-3-031-35399-4_37](http://dx.doi.org/10.1007/978-3-031-35399-4_37).
+
+### 2023
 
 Schäfer, J., Winiwarter, L., Weiser, H., Novotný, J., Höfle, B., Schmidtlein, S., Henniger, H., Krok, G., Stereńczak, K. & Fassnacht, F.E. (2023): Assessing the potential of synthetic and ex situ airborne laser scanning and ground plot data to train forest biomass models. Forestry: An International Journal of Forest Research. cpad061, pp. 1-19. DOI: [10.1093/forestry/cpad061](https://doi.org/10.1093/forestry/cpad061)
 
@@ -18,7 +34,9 @@ Lytkin, S., Badenko, V., Fedotov, A., Vinogradov, K., Chervak, A., Milanov, Y. &
 
 Schäfer, J., Weiser, H., Winiwarter, L., Höfle, B., Schmidtlein, S. & Fassnacht, F. E. (2023): Generating synthetic laser scanning data of forests by combining forest inventory information, a tree point cloud database and an open-source laser scanning simulator. Forestry: An International Journal of Forest Research 96(5). DOI: [10.1093/forestry/cpad006](https://doi.org/10.1093/forestry/cpad006).
 
-Neumann, M., Borrmann, D., Nüchter, A. (2023). Semantic Classification in Uncolored 3D Point Clouds Using Multiscale Features. In: Petrovic, I., Menegatti, E., Marković, I. (eds) Intelligent Autonomous Systems 17. IAS 2022. Lecture Notes in Networks and Systems, vol 577. Springer, Cham. DOI: [10.1007/978-3-031-22216-0_24](https://doi.org/10.1007/978-3-031-22216-0_24).
+Neumann, M., Borrmann, D., Nüchter, A. (2023). Semantic Classification in Uncolored 3D Point Clouds Using Multiscale Features. In: Petrovic, I., Menegatti, E., Marković, I. (eds) Intelligent Autonomous Systems 17. IAS 2022. Lecture Notes in Networks and Systems 577. Springer, Cham. DOI: [10.1007/978-3-031-22216-0_24](https://doi.org/10.1007/978-3-031-22216-0_24).
+
+### 2022
 
 Eickeler, F. & Borrmann, A. (2022): Enhancing Railway Detection by Priming Neural Networks with Project Exaptations. Remote Sensing 14(21), 5482. DOI: [10.3390/rs14215482](https://doi.org/10.3390/rs14215482).
 
@@ -33,7 +51,9 @@ Saeed Mafipour, M., Alici, C., Saadat Shakeel, S., Kalkavan, A. (2022): Semantic
 
 Wang, D., Puttonen, E. & Casella, E. (2022): PlantMove: A tool for quantifying motion fields of plant movements from point cloud time series. International Journal of Applied Earth Observation and Geoinformation 110. DOI: [10.1016/j.jag.2022.102781](https://doi.org/10.1016/j.jag.2022.102781).
 
-Winiwarter, L., Anders, K., Schröder, D. & Höfle, B. (2022): Virtual Laser Scanning of Dynamic Scenes Created From Real 4D Topographic Point Cloud Data. ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences. Vol. V-2-2022, pp. 79-86. DOI: [10.5194/isprs-annals-V-2-2022-79-2022](https://doi.org/10.5194/isprs-annals-V-2-2022-79-2022).
+Winiwarter, L., Anders, K., Schröder, D. & Höfle, B. (2022): Virtual Laser Scanning of Dynamic Scenes Created From Real 4D Topographic Point Cloud Data. ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences V-2-2022, pp. 79-86. DOI: [10.5194/isprs-annals-V-2-2022-79-2022](https://doi.org/10.5194/isprs-annals-V-2-2022-79-2022).
+
+### 2021
 
 Weiser, H., Winiwarter, L., Anders, K., Fassnacht, F.E. & Höfle, B. (2021): Opaque voxel-based tree models for virtual laser scanning in forestry applications. Remote Sensing of Environment 265, pp. 112641. DOI: [10.1016/j.rse.2021.112641](https://doi.org/10.1016/j.rse.2021.112641).
 
@@ -46,6 +66,8 @@ Reitmann, S., Neumann, L. & Jung, B. (2021): BLAINDER - A Blender AI Add-On for 
 
 Wu, B., Zheng, G., Chen, Y. & Yu, D. (2021): Assessing inclination angles of tree branches from terrestrial laser scan data using a skeleton extraction method. International Journal of Applied Earth Observation and Geoinformation 104. DOI: [10.1016/j.jag.2021.102589](https://doi.org/10.1016/j.jag.2021.102589). 
 
+### 2020
+
 Li, L., Mu, X., Soma, M., Wan, P., Qi, J., Hu, R., Zhang, W., Tong, Y. & Yan, G. (2020): An Iterative-Mode Scan Design of Terrestrial Laser Scanning in Forests for Minimizing Occlusion Effects. IEEE Transactions on Geoscience and Remote Sensing. DOI: [10.1109/TGRS.2020.3018643](https://doi.org/10.1109/TGRS.2020.3018643).  
 
 Park, M., Baek, Y., Dinare, M., Lee, D., Park, K.-H., Ahn, J., Kim, D., Medina, J., Choi, W.-J., Kim, S., Zhou, C., Heo, J. & Lee, K. (2020): Hetero-integration enables fast switching time-of-flight sensors for light detection and ranging. Sci Rep 10, 2764 (2020), pp. 1-8. DOI: [10.1038/s41598-020-59677-x](https://doi.org/10.1038/s41598-020-59677-x).
@@ -55,6 +77,8 @@ Wang, D. (2020): Unsupervised semantic and instance segmentation of forest point
 Wang, D., Schraik, D., Hovi, A. & Rautiainen, M. (2020): Direct estimation of photon recollision probability using terrestrial laser scanning. Remote Sensing of Environment 247 (2020), pp. 1-12. DOI: [10.1016/j.rse.2020.111932](https://doi.org/10.1016/j.rse.2020.111932).
 
 Zhu, X., Liu, J., Skidmore, A.K., Premier, J. & Heurich, M. (2020): A voxel matching method for effective leaf area index estimation in temperate deciduous forests from leaf-on and leaf-off airborne LiDAR data. Remote Sensing of Environment, 240. DOI: [10.1016/j.rse.2020.111696](https://doi.org/10.1016/j.rse.2020.111696).
+
+### 2019
 
 Lin, C.-H. & Wang, C.-K. (2019): [Point Density Simulation for ALS Survey](https://www.geog.uni-heidelberg.de/md/chemgeo/geog/gis/mmt2019-lin_and_wang_compr.pdf). Proceedings of the 11th International Conference on Mobile Mapping Technology (MMT2019), Shenzhen, China. pp. 157-160.
 
@@ -70,8 +94,12 @@ Xiao, W., Zaforemska, A., Smigaj, M., Wang, Y. & Gaulton, R. (2019): Mean Shift 
 
 Zhang, Z., Li, J., Guo, Y., Yang, C., & Wang, C. (2019): 3D Highway Curve Reconstruction From Mobile Laser Scanning Point Clouds. IEEE Transactions on Intelligent Transportation Systems. DOI: [10.1109/TITS.2019.2946259](https://doi.org/10.1109/TITS.2019.2946259).
 
+### 2017
+
 Hämmerle, M., Lukač, N., Chen, K.-C., Koma, Zs., Wang, C.-K., Anders, K., & Höfle, B. (2017): Simulating Various Terrestrial and UAV LiDAR Scanning Configurations for Understory Forest Structure Modelling. ISPRS Ann. Photogramm. Remote Sens. Spatial Inf. Sci., IV-2/W4, pp. 59-65. DOI: [10.5194/isprs-annals-IV-2-W4-59-2017](https://doi.org/10.5194/isprs-annals-IV-2-W4-59-2017).
 
 Rebolj, D., Pučko, Z., Babič, N.Č., Bizjak, M. & Mongus, D. (2017): Point cloud quality requirements for Scan-vs-BIM based automated construction progress monitoring. Automation in Construction, 84, pp. 323-334. DOI: [10.1016/j.autcon.2017.09.021](https://doi.org/10.1016/j.autcon.2017.09.021).
+
+### 2016
 
 Bechtold, S., Hämmerle, M. & Höfle, B. (2016): [Simulated full-waveform laser scanning of outcrops for development of point cloud analysis algorithms and survey planning: An application for the HELIOS lidar simulation framework](https://lvisa.geog.uni-heidelberg.de/papers/2016/Bechtold_et_al_2016.pdf). Proceedings of the 2nd Virtual Geoscience Conference, Bergen, Norway, 21-23 September 2016, pp. 57-58.
