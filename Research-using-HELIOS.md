@@ -1,10 +1,10 @@
 ### 2024
 
-Höfle, B., Tabernig, R., Zahs, V., Esmorís Pena, A. M., Winiwarter, L. & Weiser, H. (2024): Machine-learning based 3D point cloud classification and multitemporal change analysis with simulated laser scanning data using open source scientific software. EGU General Assembly 2024, Vienna, Austria, 14–19 Apr 2024, EGU24-1261. DOI:[10.5194/egusphere-egu24-1261](https://doi.org/10.5194/egusphere-egu24-1261).
+Höfle, B., Tabernig, R., Zahs, V., Esmorís Pena, A. M., Winiwarter, L. & Weiser, H. (2024): Machine-learning based 3D point cloud classification and multitemporal change analysis with simulated laser scanning data using open source scientific software. EGU General Assembly 2024, Vienna, Austria, 14–19 Apr 2024, EGU24-1261. DOI: [10.5194/egusphere-egu24-1261](https://doi.org/10.5194/egusphere-egu24-1261).
 
-Tabernig, R., Zahs, V., Weiser, H. & Höfle, B. (2024): Simulating 4D scenes of rockfall and landslide activity for improved 3D point cloud-based change detection using machine learning. EGU General Assembly 2024, Vienna, Austria, 14–19 Apr 2024, EGU24-1613. DOI:[10.5194/egusphere-egu24-1613](https://doi.org/10.5194/egusphere-egu24-1613).
+Tabernig, R., Zahs, V., Weiser, H. & Höfle, B. (2024): Simulating 4D scenes of rockfall and landslide activity for improved 3D point cloud-based change detection using machine learning. EGU General Assembly 2024, Vienna, Austria, 14–19 Apr 2024, EGU24-1613. DOI: [10.5194/egusphere-egu24-1613](https://doi.org/10.5194/egusphere-egu24-1613).
 
-Weiser, H., Esmorís Pena, A. M. & Höfle, B. (2024): How Tree Movement Influences Tree Metrics Derived from Laser Scanning Point Clouds. EGU General Assembly 2024, Vienna, Austria, 14–19 Apr 2024, EGU24-1633. DOI:[10.5194/egusphere-egu24-1633](https://doi.org/10.5194/egusphere-egu24-1633).
+Weiser, H., Esmorís Pena, A. M. & Höfle, B. (2024): How Tree Movement Influences Tree Metrics Derived from Laser Scanning Point Clouds. EGU General Assembly 2024, Vienna, Austria, 14–19 Apr 2024, EGU24-1633. DOI: [10.5194/egusphere-egu24-1633](https://doi.org/10.5194/egusphere-egu24-1633).
 
 Zahs, V., Höfle, B., Federer, M., Weiser, H., Tabernig, R. & Anders, K. (2024): Automatic Classification of Surface Activity Types from Geographic 4D Monitoring Combining Virtual Laser Scanning, Change Analysis and Machine Learning. EGU General Assembly 2024, Vienna, Austria, 14–19 Apr 2024, EGU24-1640. DOI: [10.5194/egusphere-egu24-1640](https://doi.org/10.5194/egusphere-egu24-1640).
 
