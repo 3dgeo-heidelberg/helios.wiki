@@ -25,6 +25,11 @@
  [Python bindings 🐍 Details](Python-bindings-🐍-Details)
 
  [pyhelios 🐍 The util subpackage](pyhelios-🐍-The-util-subpackage)
+  
+  - [xmlchecker](pyhelios-🐍-The-util-subpackage#xmlchecker)
+  - [archiver](pyhelios-🐍-The-util-subpackage#the-archiver)
+  - [scene_writer](pyhelios-🐍-The-util-subpackage#the-scene-writer)
+  - [flight_planner](pyhelios-🐍-The-util-subpackage#the-flight-planner)
 
  [Dealing with large scenes](Dealing-with-large-scenes)
 
