@@ -26,7 +26,7 @@
 
  [pyhelios 🐍 The util subpackage](pyhelios-🐍-The-util-subpackage)
   
-  - [xmlchecker](pyhelios-🐍-The-util-subpackage#xmlchecker)
+  - [xmlchecker](pyhelios-🐍-The-util-subpackage#the-xml-checker)
   - [archiver](pyhelios-🐍-The-util-subpackage#the-archiver)
   - [scene_writer](pyhelios-🐍-The-util-subpackage#the-scene-writer)
   - [flight_planner](pyhelios-🐍-The-util-subpackage#the-flight-planner)
@@ -44,3 +44,5 @@
  [Change log](Change-log)
 
  [Supplementary tools for scene generation](Supplementary-tools-for-scene-generation)
+
+  - [Export Blender scenes for HELIOS++](Supplementary-tools-for-scene-generation#howto-1-export-blender-scenes-for-helios---two-ways)
