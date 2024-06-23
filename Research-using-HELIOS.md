@@ -1,5 +1,7 @@
 ### 2024
 
+Yang, T., Zou, Y., Yang, X. & del Rey Castillo, E. (2024): Domain knowledge-enhanced region growing framework for semantic segmentation of bridge point clouds. Automation in Construction 165, 105572. DOI: [10.1016/j.autcon.2024.105572](https://doi.org/10.1016/j.autcon.2024.105572).
+
 Tang, S., Ao, Z., Li, Y., Huang, H., Xie, L., Wang, R., Wang, W. & Guo, R. (2024): TreeNet3D : A large scale tree benchmark for 3D tree modeling, carbon storage estimation and tree segmentation. International Journal of Applied Earth Observation and Geoinformation 130, 103903. DOI: [10.1016/j.jag.2024.103903](https://doi.org/10.1016/j.jag.2024.103903).
 
 Höfle, B., Tabernig, R., Zahs, V., Esmorís Pena, A. M., Winiwarter, L. & Weiser, H. (2024): Machine-learning based 3D point cloud classification and multitemporal change analysis with simulated laser scanning data using open source scientific software. EGU General Assembly 2024, Vienna, Austria, 14–19 Apr 2024, EGU24-1261. DOI: [10.5194/egusphere-egu24-1261](https://doi.org/10.5194/egusphere-egu24-1261).
