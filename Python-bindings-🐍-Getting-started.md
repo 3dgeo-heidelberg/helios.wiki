@@ -164,8 +164,8 @@ measurements_array, trajectory_array = pyhelios.outputToNumpy(output)
 
 Columns of the measurements array:
 ```
-   0      1      2      3      4      5      6      7      8        9         10            11              12            13              14          15         16 
-[pos.x, pos.y, pos.z, ori.x, ori.y, ori.z, dir.x, dir.y, dir.z, intensity, echoWidth, NumberOfReturns, ReturnNumber, FullwaveIndex, classification, gpsTime, hitObjectId]
+   0      1      2      3      4      5      6      7      8        9         10            11              12            13            14              15         16 
+[pos.x, pos.y, pos.z, ori.x, ori.y, ori.z, dir.x, dir.y, dir.z, intensity, echoWidth, NumberOfReturns, ReturnNumber, FullwaveIndex, hitObjectId, classification, gpsTime]
 ```
 
 Columns of the trajectories array:
