@@ -164,8 +164,8 @@ measurements_array, trajectory_array = pyhelios.outputToNumpy(output)
 
 Columns of the measurements array:
 ```
-   0      1      2      3      4      5      6      7      8        9         10            11              12            13              14          15 
-[pos.x, pos.y, pos.z, ori.x, ori.y, ori.z, dir.x, dir.y, dir.z, intensity, echoWidth, NumberOfReturns, ReturnNumber, FullwaveIndex, classification, gpsTime]
+   0      1      2      3      4      5      6      7      8        9         10            11              12            13              14          15         16 
+[pos.x, pos.y, pos.z, ori.x, ori.y, ori.z, dir.x, dir.y, dir.z, intensity, echoWidth, NumberOfReturns, ReturnNumber, FullwaveIndex, classification, gpsTime, hitObjectId]
 ```
 
 Columns of the trajectories array:
@@ -178,12 +178,6 @@ Consequently, to obtain x, y and z coordinates of the measurement ouput, you can
 ```python
 coords = measurements_array[:, :3]
 ```
-
-Hint: If the `hitObjectId` should be included in the measurements array and numerical scenepart IDs are used, line 37 in `pyhelios\output_handling` can be changed to:
-```python
-int(meas.hitObjectId)
-```
-
 
 # Next steps
 
