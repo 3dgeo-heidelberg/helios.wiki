@@ -1,5 +1,7 @@
 ### 2024
 
+Bornand, A., Abegg, M., Morsdorf, F., & Rehush, N. (2024): Completing 3D point clouds of individual trees using deep learning. Methods in Ecology and Evolution, 00, 1–14. DOI: [10.1111/2041-210X.14412](https://doi.org/10.1111/2041-210X.14412).
+
 Schäfer, J., Winiwarter, L., Weiser, H., Höfle, B., Schmidtlein, S., Novotný, J., Krok, G., Stereńczak, K., Hollaus, M. & Fassnacht, F.E. (2024): CNN-based transfer learning for forest aboveground biomass prediction from ALS point cloud tomography. European Journal of Remote Sensing, pp. 1-18. DOI: [10.1080/22797254.2024.2396932](https://doi.org/10.1080/22797254.2024.2396932).
 
 Yang, T., Zou, Y., Yang, X. & del Rey Castillo, E. (2024): Domain knowledge-enhanced region growing framework for semantic segmentation of bridge point clouds. Automation in Construction 165, 105572. DOI: [10.1016/j.autcon.2024.105572](https://doi.org/10.1016/j.autcon.2024.105572).
