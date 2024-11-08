@@ -9,6 +9,7 @@
  [Scene](Scene)
 
    - [Dynamic scene](Dynamic-scenes)
+   - [Scene swaps](Scene-swaps)
 
  [Platforms](Platforms)
 
