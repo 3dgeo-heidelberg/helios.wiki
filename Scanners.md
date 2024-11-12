@@ -154,7 +154,7 @@ If the `verticalResolution_deg` or `horizontalResolution_deg` cannot be achieved
 
 Horizontal Field of View (FOV):
 
-* `headRotateStart_deg` and `headRotateStop_deg`: Angles to start and stop scanner head rotation to define the horizontal FOV. 0° is pointing to the primary (i.e. X-) axis of the scene coordinate system. If using a projected coordinate system like UTM, the primary axis is pointing **north**. Angles are assumed mathematically positive, i.e. **going counter-clockwise**, which is contrary to an azimuth value.
+* `headRotateStart_deg` and `headRotateStop_deg`: Angles to start and stop scanner head rotation to define the horizontal FOV. The angle is counted **counter-clockwise* from the positive y-Axis (= 0°). In contrast to a geodetic interpretation, we consider the y-Axis to be pointing **North** when working with georeferenced scene data, i.e., GeoTiff Inputs. Angles are assumed mathematically positive, i.e. **going counter-clockwise**, which is contrary to an azimuth value.
 
 * `headRotatePerSec_deg`: Speed of scanner head rotation in degrees per second. Can be positive for counterclockwise rotation or negative for clockwise rotation. Make sure that `headRotateStart_deg` is larger than `headRotateStop_deg` if setting a negative value. 
 
