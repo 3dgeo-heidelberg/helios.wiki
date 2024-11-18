@@ -1,5 +1,7 @@
 ### 2024
 
+Bryson, M., Ravendran, A., Mercier, C., Frickey, T., Jayathunga, S., Pearse, G. & Hartley, R. J. L. (2024): Domain adaptation of deep neural networks for tree part segmentation using synthetic forest trees. ISPRS Open Journal of Photogrammetry and Remote Sensing. DOI: [10.1016/j.ophoto.2024.100078](https://doi.org/10.1016/j.ophoto.2024.100078).
+
 Bornand, A., Abegg, M., Morsdorf, F., & Rehush, N. (2024): Completing 3D point clouds of individual trees using deep learning. Methods in Ecology and Evolution, 00, 1–14. DOI: [10.1111/2041-210X.14412](https://doi.org/10.1111/2041-210X.14412).
 
 Schäfer, J., Winiwarter, L., Weiser, H., Höfle, B., Schmidtlein, S., Novotný, J., Krok, G., Stereńczak, K., Hollaus, M. & Fassnacht, F.E. (2024): CNN-based transfer learning for forest aboveground biomass prediction from ALS point cloud tomography. European Journal of Remote Sensing, pp. 1-18. DOI: [10.1080/22797254.2024.2396932](https://doi.org/10.1080/22797254.2024.2396932).
