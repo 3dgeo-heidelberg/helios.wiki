@@ -10,6 +10,8 @@ Yang, T., Zou, Y., Yang, X. & del Rey Castillo, E. (2024): Domain knowledge-enha
 
 Tang, S., Ao, Z., Li, Y., Huang, H., Xie, L., Wang, R., Wang, W. & Guo, R. (2024): TreeNet3D : A large scale tree benchmark for 3D tree modeling, carbon storage estimation and tree segmentation. International Journal of Applied Earth Observation and Geoinformation 130, 103903. DOI: [10.1016/j.jag.2024.103903](https://doi.org/10.1016/j.jag.2024.103903).
 
+Esmorís, A.M., Weiser, H., Winiwarter, L., Cabaleiro, J.C. & Höfle, B. (2024): Deep learning with simulated laser scanning data for 3D point cloud classification. ISPRS Journal of Photogrammetry and Remote Sensing. Vol. 215, pp. 192-213. DOI: [10.1016/j.isprsjprs.2024.06.018](https://doi.org/10.1016/j.isprsjprs.2024.06.018).
+
 Höfle, B., Tabernig, R., Zahs, V., Esmorís Pena, A. M., Winiwarter, L. & Weiser, H. (2024): Machine-learning based 3D point cloud classification and multitemporal change analysis with simulated laser scanning data using open source scientific software. EGU General Assembly 2024, Vienna, Austria, 14–19 Apr 2024, EGU24-1261. DOI: [10.5194/egusphere-egu24-1261](https://doi.org/10.5194/egusphere-egu24-1261).
 
 Tabernig, R., Zahs, V., Weiser, H. & Höfle, B. (2024): Simulating 4D scenes of rockfall and landslide activity for improved 3D point cloud-based change detection using machine learning. EGU General Assembly 2024, Vienna, Austria, 14–19 Apr 2024, EGU24-1613. DOI: [10.5194/egusphere-egu24-1613](https://doi.org/10.5194/egusphere-egu24-1613).
@@ -21,8 +23,6 @@ Zahs, V., Höfle, B., Federer, M., Weiser, H., Tabernig, R. & Anders, K. (2024):
 Cai, S., Zhang, W., Zhang, S., Yu, S. & Liang, X. (2024): Branch architecture quantification of large-scale coniferous forest plots using UAV-LiDAR data. Remote Sensing of Environment 306(1), 114121. DOI: [10.1016/j.rse.2024.114121](https://doi.org/10.1016/j.rse.2024.114121).
 
 Comesaña-Cebral L., Martínez-Sánchez J., Seoane A.N. & Arias P. (2024): Transport Infrastructure Management Based on LiDAR Synthetic Data: A Deep Learning Approach with a ROADSENSE Simulator. Infrastructures 9(3), 58. DOI: [10.3390/infrastructures9030058](https://doi.org/10.3390/infrastructures9030058).
-
-Esmorís, A.M., Weiser, H., Winiwarter, L., Cabaleiro, J.C. & Höfle, B. (2024): Deep learning with simulated laser scanning data for 3D point cloud classification. EarthArXiv. DOI: [10.31223/X53Q3Q](https://doi.org/10.31223/X53Q3Q).
 
 Noichl, F., Collins, F. C., Braun, A. & Borrmann, A. (2024): Enhancing point cloud semantic segmentation in the data-scarce domain of industrial plants through synthetic data. Computer-Aided Civil and Infrastructure Engineering, 1–20. DOI: [10.1111/mice.13153](https://doi.org/10.1111/mice.13153).
 
