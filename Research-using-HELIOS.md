@@ -1,5 +1,7 @@
 ### 2024
 
+Chen, Z., Shi, Y., Nan, L., Xiong, Z. & Zhu, X. (2023): PolyGNN: Polyhedron-based Graph Neural Network for 3D Building Reconstruction from Point Clouds. ISPRS Journal of Photogrammetry and Remote Sensing 218(A), pp. 693-706. DOI: [10.1016/j.isprsjprs.2024.09.031](https://doi.org/10.1016/j.isprsjprs.2024.09.031).
+
 Bryson, M., Ravendran, A., Mercier, C., Frickey, T., Jayathunga, S., Pearse, G. & Hartley, R. J. L. (2024): Domain adaptation of deep neural networks for tree part segmentation using synthetic forest trees. ISPRS Open Journal of Photogrammetry and Remote Sensing. DOI: [10.1016/j.ophoto.2024.100078](https://doi.org/10.1016/j.ophoto.2024.100078).
 
 Bornand, A., Abegg, M., Morsdorf, F., & Rehush, N. (2024): Completing 3D point clouds of individual trees using deep learning. Methods in Ecology and Evolution, 00, 1–14. DOI: [10.1111/2041-210X.14412](https://doi.org/10.1111/2041-210X.14412).
@@ -37,8 +39,6 @@ Stocker, O., Kouhi, R. M., Guilbert, E., Ferraz, A. & Badard, T. (2023): Investi
 Zahs, V., Anders, K., Kohns, J., Stark, A. & Höfle, B. (2023): Classification of structural building damage grades from multi-temporal photogrammetric point clouds using a machine learning model trained on virtual laser scanning data. International Journal of Applied Earth Observation and Geoinformation 122, pp. 103406. DOI: [10.1016/j.jag.2023.103406](https://doi.org/10.1016/j.jag.2023.103406).
 
 Winiwarter, L., Anders, K., Czerwonka-Schröder, D. & Höfle, B. (2023): Full four-dimensional change analysis of topographic point cloud time series using Kalman filtering. Earth Surface Dynamics 11, pp. 593-613. DOI: [10.5194/esurf-11-593-2023](https://doi.org/10.5194/esurf-11-593-2023).
-
-Chen, Z., Shi, Y., Nan, L., Xiong, Z. & Zhu, X. (2023): PolyGNN: Polyhedron-based Graph Neural Network for 3D Building Reconstruction from Point Clouds. [Preprint] DOI: [10.48550/arXiv.2307.08636](https://doi.org/10.48550/arXiv.2307.08636) [cs.CV].
 
 Lytkin, S., Badenko, V., Fedotov, A., Vinogradov, K., Chervak, A., Milanov, Y. & Zotov, D. (2023): Saint Petersburg 3D: Creating a Large-Scale Hybrid Mobile LiDAR Point Cloud Dataset for Geospatial Applications. Remote Sensing 15(11), 2735. DOI: [10.3390/rs15112735](https://doi.org/10.3390/rs15112735).
 
