@@ -1,40 +1,51 @@
 # First steps and examples
 ## Installation
-### Pre-built binaries (Windows)
-`HELIOS++` is delivered to you as a zipped folder, including all the required libraries. Unzip the folder to a path where you have write permission. In the `run` subfolder, you will find `helios.exe`, which is the main executable.
+### Conda installation
+The recommended way to install Helios++ is via the [conda package manager](https://docs.conda.io/en/latest/).
 
-You will also find a `data` subfolder with a number of example surveys, scanners, platforms and scenes. They provide a good starting point for experimentation and are required to pass some of the [test cases](#running-test-cases).
+The following software is required for installation of Helios++:
 
+* a Conda installation, we recommend [mamba](https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html), [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html), or [miniconda](https://docs.anaconda.com/free/miniconda/).
 
-### Pre-built binaries (Linux)
-The binaries have been built for Ubuntu 20.04, but may work on other/similar _debian_ systems. Some (less common) libraries are bundled and provided in the .tar.gz file.
+Helios++ can then be installed with:
 
-To extract the files, run
-```tar -xzvf helios_plusplus_lin.tar.gz```
+`conda install -c conda-forge helios`
 
-Then, add the `run` folder to the `LD_LIBRARY_PATH` environment variable. *You need to do this every time you open a new shell or restart your computer!*
+### Development installation
 
-```
-cd helios_plusplus_lin/run
-export LD_LIBRARY_PATH=$(pwd):$LD_LIBRARY_PATH
-cd ..
-```
-
-You should then be able to run `helios++`:
+If you intend to contribute to the development of HELIOS++, we recommend a locally compiled version using these instructions.
 
 ```
-run/helios <path to survey file>
+git clone https://github.com/3dgeo-heidelberg/helios.git
+cd helios
+conda env create -f environment-dev.yml
+conda activate helios-dev
+
+# On Linux, the following line is recommended, to go with a Conda-provided compiler.
+# We had issues with incompatible system compilers before.
+conda install -c conda-forge gcc gxx
+
+python -m pip install --no-deps -v -e .
 ```
 
-### Compile from source (Windows, Linux)
-To compile `HELIOS++` from source, please follow the instructions given in the `BUILDME` file of the repository. Setting up the complete build chain from scratch should be possible in a few hours (including download times).
+If you explicitly require a manual CMake build, you can create it like this:
+
+```
+mkdir build
+cd build
+cmake -DCMAKE_PREFIX_PATH=<conda-env-root> ..
+make
+```
 
 ## Running test cases
-To avoid unexpected behavior, we suggest to run the test cases after installation. To do this, open a Command Prompt or PowerShell Window (or another terminal application), navigate to the path where you have extracted `HELIOS++`, and run
 
-    run\helios --test
+To avoid unexpected behavior, we suggest to run the test cases after installation. To do this, open a terminal and clone the repository. Then navigate to the HELIOS++ root directory and run `run\helios --test`:
 
-The output should show that all tests are [PASSED]:
+``` 
+git clone https://github.com/3dgeo-heidelberg/helios.git
+cd helios
+run\helios --test
+```
 
 ```
 > run\helios.exe --test
@@ -52,6 +63,7 @@ TEST LadLut test                                          [PASSED]
 TEST Platform physics test                                [PASSED]
 TEST Functional platform test                             [PASSED]
 TEST Scene part split test                                [PASSED]
+TEST Expression tree test                                 [PASSED]
 TEST Rigid motion test                                    [PASSED]
 TEST Fluxionum test                                       [PASSED]
 TEST Energy models test                                   [PASSED]
@@ -64,24 +76,27 @@ Be sure to also check if the return code is zero (environment variable ERRORLEVE
 > echo %ERRORLEVEL%
 0
 ```
-If you have extracted the data folder to a different path, make sure that `HELIOS++` can find the folder, e.g. by running it from the parent directory of the `data` folder (and running `helios` with an absolute path).
+
+In the HELIOS++ repo, you will also find a `data` subfolder with a number of example surveys, scanners, platforms and scenes. They provide a good starting point for experimentation and are required to pass some of the [test cases](#running-test-cases).
 
 ## Start your first simulation
 
 Starting `HELIOS++` is done in a command line by telling it where to find the survey file.
 
-Open a command prompt and navigate to the folder where you extracted `helios` to.
-
 Type
 
-    run\helios [survey-file]
+    helios [survey-file]
 
 and hit the Enter button to start the simulation.
 
-The software has a modular architecture, where the simulation assets (i.e. platform, scene and scanner) are read from [XML files](#xml-file-structure) and linked scenepart files. `[survey-file]` is the absolute or relative path to a survey XML file. In this XML file, paths pointing to the scene XML, the platform XML and the scanner XML are provided. Sample scenes, platforms and scanners are provided in the `data` directory. For example, run
+The software has a modular architecture, where the simulation assets (i.e. platform, scene and scanner) are read from [XML files](#xml-file-structure) and linked scenepart files. `[survey-file]` is the absolute or relative path to a survey XML file. In this XML file, paths pointing to the scene XML, the platform XML and the scanner XML are provided. If those paths are relative (recommended for sharing), their base directory needs to be in the list of HELIOS++ `assetsPath`s. This way, it can be sufficient to only specify filepaths in the XML survey and scene files and then adding seach folders to the `assetPath` list. To do so, add one or multiple file paths via the `--assets` argument, e.g., 
+
+    helios [survey-file] --assets <path/to/my/scenes> --assets <path/to/my/sceneparts>
+
+Sample scenes, platforms and scanners are provided in the `data` directory. For example, from the HELIOS++ root directory, run
 
 ```
-run\helios data\surveys\demo\tls_arbaro_demo.xml
+helios data\surveys\demo\tls_arbaro_demo.xml
 ```
 
 which will run a simulation of a TLS scan of two trees from two scan positions. The output will be created in the `output/Survey Playback/Arbaro Demo` - folder under the timestamp of the simulation start. This point cloud can be visualized e.g. using [Cloud Compare](https://www.cloudcompare.org), and may look like this:
@@ -115,11 +130,11 @@ The **scanner XML** contains scanner specifications like beam divergence, accura
 
 ![Screenshot 2021-12-29 222858](https://user-images.githubusercontent.com/41050948/147704795-86fb085d-3148-464d-aa38-6092777be81f.png)
 
-The paths pointing from the **survey XML** file to the other XML files can be set *relative* or *absolute*. Note that *relative* paths always **relate to the current working directory**, i.e. the directory where `helios` was called from. They hence usually start with `data/`, when following the suggested folder structure.
+The paths pointing from the **survey XML** file to the other XML files can be set *relative* or *absolute*. Note that for *relative* paths, HELIOS++ will search in any paths that are in the `assetPath` list, which is also logged when you run a survey. By providing the base directories using the `--assets` argument, your files can also be located in different locations.
 
 ## Results/Output
 
-The software loads the geometries and performs a simulation according to the specified input configurations. The [output](Output) is written to `output/Survey Playback`. Separate folders are created for each survey and for each time the survey is executed. Points are written to XYZ ASCII files (default) or LAS files (using the `--lasOutput` argument), with one file per leg (i.e. per scan position, flight line or path), respectively. Optionally, the full waveform can be exported, by adding `--writeWaveform` as command line argument.
+The software loads the geometries and performs a simulation according to the specified input configurations. By default, the [output](Output) is written to `output/Survey Playback` (see Optional Argument `--output`). Separate folders are created for each survey and for each time the survey is executed. Points are written to XYZ ASCII files (default) or LAS files (using the `--lasOutput` argument), with one file per leg (i.e. per scan position, flight line or path), respectively. Optionally, the full waveform can be exported, by adding `--writeWaveform` as command line argument.
 
 Accordingly, a more elaborate example to start a simulation would be:
 
@@ -155,6 +170,8 @@ We have created a number of example jupyter notebooks that show you how to use H
 | [![Example 13](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/example13_thumbnail.png?raw=true)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/13-interpolated_trajectory.ipynb)   |  ALS is simulated using a trajectory as input, from which platform position and platform attitude at a given time is read. HELIOS++ interpolated between the time values. The trajectory interpolation is demonstrated with simple examples using the box scene.  |
 | [![Example 14](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/example14_thumbnail.png?raw=true)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/14-urban_mls_dynamic.ipynb)   | An urban scene with two moving vehicles is scanned using mobile laser scanning (MLS) from a car. The scene is [dynamic](https://github.com/3dgeo-heidelberg/helios/wiki/Dynamic-scenes), which means that the scene parts undergo rigid motion (translation, rotation) during the scan simulation. |
 | [![Example 15](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/example15_thumbnail.png?raw=true)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/15-tls_tree_dynamic.ipynb)   |  A tree with fluttering leaves is scanned using terrestrial laser scanning (TLS) from multiple scan positions. Leaf flutter is implemented by rotating the leaves during the virtual scans, see [Dynamic Scenes](https://github.com/3dgeo-heidelberg/helios/wiki/Dynamic-scenes).  |
+| [![Example 16](https://github.com/3dgeo-heidelberg/helios/blob/dev/img/example16_thumbnail.png?raw=true)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/16-dyn_geom_swap.ipynb)   |  An ALS simulation over a toyblocks scene is repeated for four epochs ("swaps"). Each scene part undergoes changes between the "swaps", where either the geometry is replaced, the coordinate transformation is modified, or the scene parts disappears, see [Scene Swaps](https://github.com/3dgeo-heidelberg/helios/wiki/Scene-swaps). |
+
 
 ### pyhelios
 |                                                                                                                                                      |   |
