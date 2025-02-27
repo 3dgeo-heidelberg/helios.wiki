@@ -93,7 +93,7 @@ This way, the geometry from each file will receive a unique incremental ID*. Alt
 
 This loader reads polygon meshes with associated material definitions from a *Wavefront Object* (.obj) file. 
 
-The orientation of the mesh can be specified with the `up` parameter within a separate `param`-tag. Often, the default `value="z"` will be suitable. However, some software (e.g., Blender) exports meshes with the y-axis pointing upwards per default, so here we would specify `value="y"`. For a demonstration of this parameter, see [data/scenes/arbaro_demo.xml](https://github.com/3dgeo-heidelberg/helios/blob/dev/data/scenes/demo/arbaro_demo.xml):
+The orientation of the mesh can be specified with the `up` parameter within a separate `param`-tag. Often, the default `value="z"` will be suitable. However, some software (e.g., Blender) exports meshes with the y-axis pointing upwards per default, so here we would specify `value="y"`. For a demonstration of this parameter, see [data/scenes/arbaro_demo.xml](https://github.com/3dgeo-heidelberg/helios/blob/main/data/scenes/demo/arbaro_demo.xml):
 
 ```xml
 <param type="string" key="up" value="y" /> <!-- the default is 'z', but if it is not set explicitly, we will print an info message -->
@@ -285,7 +285,7 @@ Fixed mode is activated by passing the value `fixed` to `intersectionMode`:
 <param type="string" key="intersectionMode" value="fixed" />
 ```
 
-The python script [pyhelios/util/voxelizer_write_vox.py](https://github.com/3dgeo-heidelberg/helios/blob/dev/pyhelios/util/voxelizer_write_vox.py) can be used to generate a simple .vox file which can be used for this mode. It voxelizes a point cloud with a given resolution and writes it into the `HELIOS++`-readable voxel file format.
+The python script [python/pyhelios/util/voxelizer_write_vox.py](https://github.com/3dgeo-heidelberg/helios/blob/main/python/pyhelios/util/voxelizer_write_vox.py) can be used to generate a simple .vox file which can be used for this mode. It voxelizes a point cloud with a given resolution and writes it into the `HELIOS++`-readable voxel file format.
 
 ### Material definitions for voxels and GeoTIFFs
 
