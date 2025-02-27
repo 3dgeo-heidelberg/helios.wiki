@@ -15,13 +15,13 @@ The example below shows how to execute the same survey with the standard command
 **Command line**:
 
 ```console
-run\helios data\surveys\toyblocks\als_toyblocks.xml --lasOutput
+helios data/surveys/toyblocks/als_toyblocks.xml --lasOutput
 ```
 
 **Python**:
 
 ```console
-python pyhelios\util\xmlchecker.py data\surveys\toyblocks\als_toyblocks.xml --lasOutput
+python python/pyhelios/util/xmlchecker.py data/surveys/toyblocksals_toyblocks.xml --lasOutput
 ```
 
 ## The archiver
@@ -135,7 +135,7 @@ print(scene)
 </document>
 ```
 
-Check out this [Jupyter Notebook](https://github.com/3dgeo-heidelberg/helios/blob/dev/example_notebooks/arboretum_notebook.ipynb) to see how these functions may be used in a typical workflow.
+Check out this [Jupyter Notebook](https://github.com/3dgeo-heidelberg/helios/blob/main/example_notebooks/arboretum_notebook.ipynb) to see how these functions may be used in a typical workflow.
 
 ## The flight planner
 
@@ -229,4 +229,4 @@ Output:
         </leg>
 ```
 
-Check out this [Jupyter Notebook](https://github.com/3dgeo-heidelberg/helios/blob/dev/example_notebooks/arboretum_notebook.ipynb) to see how the `flight_planner` may be used in a typical workflow.
+Check out this [Jupyter Notebook](https://github.com/3dgeo-heidelberg/helios/blob/main/example_notebooks/arboretum_notebook.ipynb) to see how the `flight_planner` may be used in a typical workflow.
