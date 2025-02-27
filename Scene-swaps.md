@@ -102,4 +102,4 @@ Here is a full example, in which first a sphere is loaded to scene part 1, which
 </part>
 ```
 
-Further examples can be found in the [dyn scene folder](https://github.com/3dgeo-heidelberg/helios/tree/dev/data/scenes/dyn).
+Further examples can be found in the [dyn scene folder](https://github.com/3dgeo-heidelberg/helios/tree/main/data/scenes/dyn).
