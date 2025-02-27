@@ -258,8 +258,8 @@ The XML below yields the same simulation as the previous example but uses a time
 
 
 ## Examples
-Multiple examples for different rigid motions can be found in [the example scene for moving toyblocks](https://github.com/3dgeo-heidelberg/helios/blob/dev/data/scenes/toyblocks/moving_toyblocks_scene.xml) and in the ["dyn" scene folder](https://github.com/3dgeo-heidelberg/helios/tree/dev/data/scenes/dyn).
+Multiple examples for different rigid motions can be found in [the example scene for moving toyblocks](https://github.com/3dgeo-heidelberg/helios/blob/main/data/scenes/toyblocks/moving_toyblocks_scene.xml) and in the ["dyn" scene folder](https://github.com/3dgeo-heidelberg/helios/tree/main/data/scenes/dyn).
 
 See also our notebooks:
-- [14 - MLS Dynamic Scene Demo](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/14-urban_mls_dynamic.ipynb)
-- [15 - TLS Rigid Motion Demo](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/dev/example_notebooks/15-tls_tree_dynamic.ipynb) 
+- [14 - MLS Dynamic Scene Demo](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/main/example_notebooks/14-urban_mls_dynamic.ipynb)
+- [15 - TLS Rigid Motion Demo](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/main/example_notebooks/15-tls_tree_dynamic.ipynb) 
