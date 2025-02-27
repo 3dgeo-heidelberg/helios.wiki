@@ -6,9 +6,7 @@ This page will give an introduction on using `HELIOS++` python bindings with `py
 
 # Importing pyhelios
 
-The package `pyhelios` is contained in the distribution root folder. It consists of different python scripts and the python-helios bindings. These bindings are actually present in the `run`-folder as `_pyhelios.pyd`/`[.so]`, but are imported when you import `pyhelios`. The python scripts contain functions to create and work with simulations (e.g., `SimulationBuilder`) and a `util` subpackage, where tools for scene generation and flight planning are found.
-
-Before importing, make sure that the HELIOS++ root directory is either *the current working folder* or *added to the PATH environment variable*, e.g. using `set PATH=%PATH%;C:\path\to\helios-plusplus-win` (on Windows). Then you can run:
+If you use `helios`>=2.0, then you installed pyhelios using `mamba install -c conda-forge helios` or `conda install -c conda-forge helios`. Importing pyhelios is then as easy as: 
 
 ```python
 # PyHelios import
