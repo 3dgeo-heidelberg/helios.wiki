@@ -1,3 +1,7 @@
+### 2025
+
+López, A., Ogayar, C., Segura, R. J. & Casas-Rosa, J. C. (2025): Enhancing LiDAR point cloud generation with BRDF-based appearance modelling. ISPRS Journal of Photogrammetry and Remote Sensing 222, pp. 79-98. DOI: [10.1016/j.isprsjprs.2025.02.010](https://doi.org/10.1016/j.isprsjprs.2025.02.010).
+
 ### 2024
 
 Chen, Z., Shi, Y., Nan, L., Xiong, Z. & Zhu, X. (2023): PolyGNN: Polyhedron-based Graph Neural Network for 3D Building Reconstruction from Point Clouds. ISPRS Journal of Photogrammetry and Remote Sensing 218(A), pp. 693-706. DOI: [10.1016/j.isprsjprs.2024.09.031](https://doi.org/10.1016/j.isprsjprs.2024.09.031).
