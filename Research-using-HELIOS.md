@@ -1,5 +1,7 @@
 ### 2025
 
+Ali, M., Lohani, B., Hollaus, M. & Pfeifer, N. (2025): A hybrid approach for enhanced tree volume estimation of complex trees using terrestrial LiDAR. GIScience & Remote Sensing, 62(1). DOI: [10.1080/15481603.2025.2474836](https://doi.org/10.1080/15481603.2025.2474836).
+
 López, A., Ogayar, C., Segura, R. J. & Casas-Rosa, J. C. (2025): Enhancing LiDAR point cloud generation with BRDF-based appearance modelling. ISPRS Journal of Photogrammetry and Remote Sensing 222, pp. 79-98. DOI: [10.1016/j.isprsjprs.2025.02.010](https://doi.org/10.1016/j.isprsjprs.2025.02.010).
 
 ### 2024
