@@ -1,4 +1,7 @@
 ### 2025
+
+Weiser, H., Albert, W., Tabernig, R. & Höfle, B. (2025): Virtual Laser Scanning of Dynamic Scenes (VLS-4D): A Novel Opportunity for Advancing 3D Forest Monitoring. In: EGU General Assembly 2025. Vol. EGU25, pp. 1-2. DOI: [10.5194/egusphere-egu25-1560](https://doi.org/10.5194/egusphere-egu25-1560)
+
 Xia, J., Ma, S., Luan, G., Dong, P., Geng, R., Zou, F., Yin, J. & Zhao, Z. (2025): An Improved Method for Single Tree Trunk Extraction Based on LiDAR Data. Remote Sensing, 17(7), 1271. DOI: [10.3390/rs17071271](https://doi.org/10.3390/rs17071271).
 
 Ali, M., Lohani, B., Hollaus, M. & Pfeifer, N. (2025): A hybrid approach for enhanced tree volume estimation of complex trees using terrestrial LiDAR. GIScience & Remote Sensing, 62(1). DOI: [10.1080/15481603.2025.2474836](https://doi.org/10.1080/15481603.2025.2474836).
