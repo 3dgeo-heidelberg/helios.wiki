@@ -59,7 +59,9 @@ Airborne laser scanning (**ALS**) simulations are performed from an airplane (wi
 
 ## Custom platforms
 
-Users can extend the `platform.xml` with custom platforms. For this, the `id`, `name`, and `type` have to be specified. Optionally, a value for the `drag` may be given. 
+Users can extend the `platform.xml` with custom platforms. For this, the `id`, `name`, and `type` have to be specified. Optionally, a value for the `drag` may be given. Note that the `drag` is only used for platform types that use physics, namely the `groundvehicle` and the `quadcopter` platforms and these take more compute and thus time to simulate. The simpler moving platform type `linearpath` only moves in straight lines between waypoints and performs sharp abrupt turns but is considerably faster.
+
+
 ```xml
 <platform id="quadcopter" name="Quadrocopter UAV" type="multicopter" drag="0.01">
 ```
@@ -132,7 +134,7 @@ Note that an **additional rotation** is applied in the [scanner's](Scanners) `be
 | `id` |  | **REQUIRED** |
 | `name` |  |  |
 | `type` | "static" | possible values: "multicopter", "linearpath", "groundvehicle";<br>any other entries will use the default static platform |
-| `drag` |  |  |
+| `drag` | 1.0 | force acting opposite to the direction of motion; only used for multicopter and groundvehicle |
 | `engine_max_force` | 0.1 | specific to multicopter |
 | `speedup_magnitude` | 2.0 | specific to multicopter |
 | `slowdown_magnitude` | 2.0 | specific to multicopter |
