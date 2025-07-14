@@ -2,6 +2,10 @@
 
 Albert, W., Weiser, H., Tabernig, R. & Höfle, B. (2025): Wind during terrestrial laser scanning of trees: Simulation-based assessment of effects on point cloud features and leaf-wood classification. ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences, X-G-2025, pp. 25-32. DOI: [10.5194/isprs-annals-X-G-2025-25-2025](http://dx.doi.org/10.5194/isprs-annals-X-G-2025-25-2025)
 
+Tabernig, R., Albert, W., Weiser, H. & Höfle, B. (2025): Towards in-situ near  real-time 3D environmental monitoring and geospatial point cloud  analysis with open-source software. AGIT Conference 2025. Vol. 1,  pp. 202-202. DOI: [10.25598/agit/2025-48](https://doi.org/10.25598/agit/2025-48)
+
+Tabernig, R., Albert, W., Weiser, H. & Höfle, B. (2025): A hierarchical approach for near real-time 3D surface change analysis of permanent laser scanning point clouds. 6th Joint International Symposium on Deformation Monitoring (JISDM). Vol. 6, pp. 1-9. DOI: [10.5445/IR/1000180377](https://doi.org/10.5445/IR/1000180377)
+
 Weiser, H., Albert, W., Tabernig, R. & Höfle, B. (2025): Virtual Laser Scanning of Dynamic Scenes (VLS-4D): A Novel Opportunity for Advancing 3D Forest Monitoring. EGU General Assembly 2025, EGU25, pp. 1-2. DOI: [10.5194/egusphere-egu25-1560](https://doi.org/10.5194/egusphere-egu25-1560)
 
 Xia, J., Ma, S., Luan, G., Dong, P., Geng, R., Zou, F., Yin, J. & Zhao, Z. (2025): An Improved Method for Single Tree Trunk Extraction Based on LiDAR Data. Remote Sensing, 17(7), 1271. DOI: [10.3390/rs17071271](https://doi.org/10.3390/rs17071271).
