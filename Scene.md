@@ -53,7 +53,7 @@ Note that survey and scene can also be contained in one single XML file as shown
 The loader filters are distinguished by their `type`. Within each loader filter, a parameter specifying the path to the file has to be specified.
 
 ```xml
-<filter type=“objloader”>
+<filter type="objloader">
     <param type="string" key="filepath" value="data/sceneparts/basic/groundplane/groundplane.obj" />
 </filter>
 ```
