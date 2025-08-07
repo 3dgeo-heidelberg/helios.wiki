@@ -1,15 +1,17 @@
 # First steps and examples
 ## Installation
 ### Conda installation
-The recommended way to install Helios++ is via the [conda package manager](https://docs.conda.io/en/latest/).
+The recommended way to install HELIOS++ is via the [conda package manager](https://docs.conda.io/en/latest/).
 
-The following software is required for installation of Helios++:
+The following software is required for installation of HELIOS++:
 
 * a Conda installation, we recommend [mamba](https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html), [micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html), or [miniconda](https://docs.anaconda.com/free/miniconda/).
 
-Helios++ can then be installed with:
+HELIOS++ can then be installed with:
 
 `conda install -c conda-forge helios`
+or 
+`mamba install -c conda-forge helios`
 
 ### Development installation
 
@@ -171,7 +173,7 @@ We have created a number of example jupyter notebooks that show you how to use H
 | [![Example 14](https://github.com/3dgeo-heidelberg/helios/blob/main/img/example14_thumbnail.png?raw=true)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/main/example_notebooks/14-urban_mls_dynamic.ipynb)   | An urban scene with two moving vehicles is scanned using mobile laser scanning (MLS) from a car. The scene is [dynamic](https://github.com/3dgeo-heidelberg/helios/wiki/Dynamic-scenes), which means that the scene parts undergo rigid motion (translation, rotation) during the scan simulation. |
 | [![Example 15](https://github.com/3dgeo-heidelberg/helios/blob/main/img/example15_thumbnail.png?raw=true)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/main/example_notebooks/15-tls_tree_dynamic.ipynb)   |  A tree with fluttering leaves is scanned using terrestrial laser scanning (TLS) from multiple scan positions. Leaf flutter is implemented by rotating the leaves during the virtual scans, see [Dynamic Scenes](https://github.com/3dgeo-heidelberg/helios/wiki/Dynamic-scenes).  |
 | [![Example 16](https://github.com/3dgeo-heidelberg/helios/blob/main/img/example16_thumbnail.png?raw=true)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/main/example_notebooks/16-dyn_geom_swap.ipynb)   |  An ALS simulation over a toyblocks scene is repeated for four epochs ("swaps"). Each scene part undergoes changes between the "swaps", where either the geometry is replaced, the coordinate transformation is modified, or the scene parts disappears, see [Scene Swaps](https://github.com/3dgeo-heidelberg/helios/wiki/Scene-swaps). |
-
+| [![Example 17](https://github.com/3dgeo-heidelberg/helios/blob/main/img/example17_thumbnail.png?raw=true)](https://nbviewer.org/github/3dgeo-heidelberg/helios/blob/main/example_notebooks/17-dji-zenmuse-l2_demo.ipynb)   |  The Risley beam deflector is demonstrated using a model of the popular LiDAR system DJI Zenmuse L2, showcassing both the non-repetitive and the repetitive scanning mode. |
 
 ### pyhelios
 |                                                                                                                                                      |   |
