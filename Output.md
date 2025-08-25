@@ -61,6 +61,19 @@ For example, the waveform from the highlighted example above (`fullwaveIndex=107
 
 ![image](uploads/14e3c5e3ad9e1ab5d0e5ca6881847bda/image.png)
 
+## ASCII Pulse format
+
+Pulse-wise output can be activated using the option `--writePulse`. The output will be one file per leg. Every line corresponds to one outgoing pulse. Also pulses that did not return an echo are recorded.
+The Pulse output format is:
+
+    beamOrigin.x beamOrigin.y beamOrigin.z beamDir.x beamDir.y beamDir.z gpsTime pulseIndex deviceIndex
+
+Here again, the `beamOrigin` is the position of the laser scanner reference center in the global coordinate system and the `beamDir` is a unit vector showing the axis of the beam cone. 
+
+`gpsTime` is the time when the ray was emitted, expressed in nanoseconds, and corresponds to the point cloud and trajectory files.
+
+`pulseIndex` is the index of the ray, and `deviceIndex` the index of the scanning device (which will always be 0 unless you are using a multi-channel scanner - then this corresponds to the channel index).
+
 ## Compressing
 
 The output files can be compressed using the parameter `--zipOutput`. This generates `bin` compressed ASCII files for both the point clouds and the waveform information. If used in combination with `--lasOutput`, the point clouds will be exported in LAZ format. Trajectory information is not compressed.
