@@ -4,13 +4,13 @@ Hanousek, T., Novotný, J., Navrátilová, B., Švik, M., Krejza, J. & Janoutov�
 
 She, Y., Blake, A., Coomes, D. & Keshav, S. (2025): Scaling Up Forest Vision with Synthetic Data. arXiv. DOI: [10.48550/ARXIV.2509.11201](https://doi.org/10.48550/ARXIV.2509.11201)
 
-Tabernig,  R., Albert, W., Weiser, H., Fritzmann, P., Anders, K., Rutzinger, M.  & Höfle, B. (2025): Temporal aggregation of point clouds improves  permanent laser scanning of landslides in forested areas. In: Science of Remote Sensing. Vol. 12, pp. 100254. DOI: [10.1016/j.srs.2025.100254](https://doi.org/10.1016/j.srs.2025.100254)
+Tabernig,  R., Albert, W., Weiser, H., Fritzmann, P., Anders, K., Rutzinger, M.  & Höfle, B. (2025): Temporal aggregation of point clouds improves  permanent laser scanning of landslides in forested areas. Science of Remote Sensing, 12, pp. 100254. DOI: [10.1016/j.srs.2025.100254](https://doi.org/10.1016/j.srs.2025.100254)
 
 Albert, W., Weiser, H., Tabernig, R. & Höfle, B. (2025): Wind during terrestrial laser scanning of trees: Simulation-based assessment of effects on point cloud features and leaf-wood classification. ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences, X-G-2025, pp. 25-32. DOI: [10.5194/isprs-annals-X-G-2025-25-2025](http://dx.doi.org/10.5194/isprs-annals-X-G-2025-25-2025)
 
-Tabernig, R., Albert, W., Weiser, H. & Höfle, B. (2025): Towards in-situ near  real-time 3D environmental monitoring and geospatial point cloud  analysis with open-source software. AGIT Conference 2025. Vol. 1,  pp. 202-202. DOI: [10.25598/agit/2025-48](https://doi.org/10.25598/agit/2025-48)
+Tabernig, R., Albert, W., Weiser, H. & Höfle, B. (2025): Towards in-situ near  real-time 3D environmental monitoring and geospatial point cloud  analysis with open-source software. AGIT Conference 2025,  pp. 202-202. DOI: [10.25598/agit/2025-48](https://doi.org/10.25598/agit/2025-48)
 
-Tabernig, R., Albert, W., Weiser, H. & Höfle, B. (2025): A hierarchical approach for near real-time 3D surface change analysis of permanent laser scanning point clouds. 6th Joint International Symposium on Deformation Monitoring (JISDM). Vol. 6, pp. 1-9. DOI: [10.5445/IR/1000180377](https://doi.org/10.5445/IR/1000180377)
+Tabernig, R., Albert, W., Weiser, H. & Höfle, B. (2025): A hierarchical approach for near real-time 3D surface change analysis of permanent laser scanning point clouds. 6th Joint International Symposium on Deformation Monitoring (JISDM), 6, pp. 1-9. DOI: [10.5445/IR/1000180377](https://doi.org/10.5445/IR/1000180377)
 
 Weiser, H., Albert, W., Tabernig, R. & Höfle, B. (2025): Virtual Laser Scanning of Dynamic Scenes (VLS-4D): A Novel Opportunity for Advancing 3D Forest Monitoring. EGU General Assembly 2025, EGU25, pp. 1-2. DOI: [10.5194/egusphere-egu25-1560](https://doi.org/10.5194/egusphere-egu25-1560)
 
