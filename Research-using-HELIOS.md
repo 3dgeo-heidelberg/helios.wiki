@@ -1,4 +1,6 @@
 ### 2025
+	
+Hanousek, T., Novotný, J., Navrátilová, B., Švik, M., Krejza, J. & Janoutová, R. (2025): Complete workflow for detailed 3D forest reconstruction: From terrestrial laser scanning to complex 3D radiative transfer modelling. In Silico Plants, 7(2), diaf019. DOI: [10.1093/insilicoplants/diaf019](https://doi.org/10.1093/insilicoplants/diaf019)
 
 She, Y., Blake, A., Coomes, D. & Keshav, S. (2025): Scaling Up Forest Vision with Synthetic Data. arXiv. DOI: [10.48550/ARXIV.2509.11201](https://doi.org/10.48550/ARXIV.2509.11201)
 
