@@ -3,6 +3,8 @@
 Yang, T., Zou, Y., Del Rey Castillo, E., Hou, L. & Zhong, J. (2026): Enhancing Scan-to-BIM for reinforced concrete bridges using point cloud completion techniques. Automation in Construction, 181, 106606. DOI: [10.1016/j.autcon.2025.106606](https://doi.org/10.1016/j.autcon.2025.106606).
 
 ### 2025
+
+Agrawal, A. K., Zou, Y., Chen, L., Abdelmegid, M., González, V. A., & Jin, H. (2025): Leveraging linked data for space constraints checking of mobile cranes in modular construction assembly lookahead planning. Advanced Engineering Informatics, 68, 103778. DOI: [10.1016/j.aei.2025.103778](https://doi.org/10.1016/j.aei.2025.103778)
 	
 Hanousek, T., Novotný, J., Navrátilová, B., Švik, M., Krejza, J. & Janoutová, R. (2025): Complete workflow for detailed 3D forest reconstruction: From terrestrial laser scanning to complex 3D radiative transfer modelling. In Silico Plants, 7(2), diaf019. DOI: [10.1093/insilicoplants/diaf019](https://doi.org/10.1093/insilicoplants/diaf019)
 
