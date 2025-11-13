@@ -4,7 +4,9 @@ Yang, T., Zou, Y., Del Rey Castillo, E., Hou, L. & Zhong, J. (2026): Enhancing S
 
 ### 2025
 
-Agrawal, A. K., Zou, Y., Chen, L., Abdelmegid, M., González, V. A., & Jin, H. (2025): Leveraging linked data for space constraints checking of mobile cranes in modular construction assembly lookahead planning. Advanced Engineering Informatics, 68, 103778. DOI: [10.1016/j.aei.2025.103778](https://doi.org/10.1016/j.aei.2025.103778)
+Weiser, H. & Höfle, B. (2025): Advancing vegetation monitoring with virtual laser scanning of dynamic scenes (VLS-4D): Opportunities, implementations and future perspectives. Methods in Ecology and Evolution. DOI:  [10.1111/2041-210x.70189](https://doi.org/10.1111/2041-210x.70189)
+
+Agrawal, A. K., Zou, Y., Chen, L., Abdelmegid, M., González, V. A. & Jin, H. (2025): Leveraging linked data for space constraints checking of mobile cranes in modular construction assembly lookahead planning. Advanced Engineering Informatics, 68, 103778. DOI: [10.1016/j.aei.2025.103778](https://doi.org/10.1016/j.aei.2025.103778)
 	
 Hanousek, T., Novotný, J., Navrátilová, B., Švik, M., Krejza, J. & Janoutová, R. (2025): Complete workflow for detailed 3D forest reconstruction: From terrestrial laser scanning to complex 3D radiative transfer modelling. In Silico Plants, 7(2), diaf019. DOI: [10.1093/insilicoplants/diaf019](https://doi.org/10.1093/insilicoplants/diaf019)
 
@@ -32,7 +34,7 @@ Chen, Z., Shi, Y., Nan, L., Xiong, Z. & Zhu, X. (2023): PolyGNN: Polyhedron-base
 
 Bryson, M., Ravendran, A., Mercier, C., Frickey, T., Jayathunga, S., Pearse, G. & Hartley, R. J. L. (2024): Domain adaptation of deep neural networks for tree part segmentation using synthetic forest trees. ISPRS Open Journal of Photogrammetry and Remote Sensing. DOI: [10.1016/j.ophoto.2024.100078](https://doi.org/10.1016/j.ophoto.2024.100078).
 
-Bornand, A., Abegg, M., Morsdorf, F., & Rehush, N. (2024): Completing 3D point clouds of individual trees using deep learning. Methods in Ecology and Evolution, 00, 1–14. DOI: [10.1111/2041-210X.14412](https://doi.org/10.1111/2041-210X.14412).
+Bornand, A., Abegg, M., Morsdorf, F., & Rehush, N. (2024): Completing 3D point clouds of individual trees using deep learning. Methods in Ecology and Evolution, 15, 2010–2023. DOI: [10.1111/2041-210X.14412](https://doi.org/10.1111/2041-210X.14412).
 
 Schäfer, J., Winiwarter, L., Weiser, H., Höfle, B., Schmidtlein, S., Novotný, J., Krok, G., Stereńczak, K., Hollaus, M. & Fassnacht, F.E. (2024): CNN-based transfer learning for forest aboveground biomass prediction from ALS point cloud tomography. European Journal of Remote Sensing, pp. 1-18. DOI: [10.1080/22797254.2024.2396932](https://doi.org/10.1080/22797254.2024.2396932).
 
