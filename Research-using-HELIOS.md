@@ -6,6 +6,8 @@ Yang, T., Zou, Y., Del Rey Castillo, E., Hou, L. & Zhong, J. (2026): Enhancing S
 
 Weiser, H. & Höfle, B. (2025): Advancing vegetation monitoring with virtual laser scanning of dynamic scenes (VLS-4D): Opportunities, implementations and future perspectives. Methods in Ecology and Evolution. DOI:  [10.1111/2041-210x.70189](https://doi.org/10.1111/2041-210x.70189)
 
+Huang, S., Wang, R. & Wang, X. (2025): BuildingWorld: A Structured 3D Building Dataset for Urban Foundation Models. arXiv. [10.48550/ARXIV.2511.06337](https://doi.org/10.48550/ARXIV.2511.06337)
+
 Agrawal, A. K., Zou, Y., Chen, L., Abdelmegid, M., González, V. A. & Jin, H. (2025): Leveraging linked data for space constraints checking of mobile cranes in modular construction assembly lookahead planning. Advanced Engineering Informatics, 68, 103778. DOI: [10.1016/j.aei.2025.103778](https://doi.org/10.1016/j.aei.2025.103778)
 	
 Hanousek, T., Novotný, J., Navrátilová, B., Švik, M., Krejza, J. & Janoutová, R. (2025): Complete workflow for detailed 3D forest reconstruction: From terrestrial laser scanning to complex 3D radiative transfer modelling. In Silico Plants, 7(2), diaf019. DOI: [10.1093/insilicoplants/diaf019](https://doi.org/10.1093/insilicoplants/diaf019)
