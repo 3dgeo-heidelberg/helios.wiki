@@ -16,7 +16,7 @@ She, Y., Blake, A., Coomes, D. & Keshav, S. (2025): Scaling Up Forest Vision wit
 
 Tabernig,  R., Albert, W., Weiser, H., Fritzmann, P., Anders, K., Rutzinger, M.  & Höfle, B. (2025): Temporal aggregation of point clouds improves  permanent laser scanning of landslides in forested areas. Science of Remote Sensing, 12, pp. 100254. DOI: [10.1016/j.srs.2025.100254](https://doi.org/10.1016/j.srs.2025.100254)
 
-Albert, W., Weiser, H., Tabernig, R. & Höfle, B. (2025): Wind during terrestrial laser scanning of trees: Simulation-based assessment of effects on point cloud features and leaf-wood classification. ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences, X-G-2025, pp. 25-32. DOI: [10.5194/isprs-annals-X-G-2025-25-2025](http://dx.doi.org/10.5194/isprs-annals-X-G-2025-25-2025)
+Albert, W., Weiser, H., Tabernig, R. & Höfle, B. (2025): Wind during terrestrial laser scanning of trees: Simulation-based assessment of effects on point cloud features and leaf-wood classification. ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences, X-G-2025, pp. 25-32. DOI: [10.5194/isprs-annals-X-G-2025-25-2025](https://doi.org/10.5194/isprs-annals-X-G-2025-25-2025)
 
 Tabernig, R., Albert, W., Weiser, H. & Höfle, B. (2025): Towards in-situ near  real-time 3D environmental monitoring and geospatial point cloud  analysis with open-source software. AGIT Conference 2025,  pp. 202-202. DOI: [10.25598/agit/2025-48](https://doi.org/10.25598/agit/2025-48)
 
@@ -62,7 +62,7 @@ Comesaña-Cebral L., Martínez-Sánchez J., Seoane A.N. & Arias P. (2024): Trans
 
 Noichl, F., Collins, F. C., Braun, A. & Borrmann, A. (2024): Enhancing point cloud semantic segmentation in the data-scarce domain of industrial plants through synthetic data. Computer-Aided Civil and Infrastructure Engineering, 1–20. DOI: [10.1111/mice.13153](https://doi.org/10.1111/mice.13153).
 
-Collins, F.C., Braun, A. & Borrmann, A. (2024): [Finding Geometric and Topological Similarities in Building Elements for Large-Scale Pose Updates in Scan-vs-BIM](https://www.researchgate.net/publication/374331585_Finding_Geometric_and_Topological_Similarities_in_Building_Elements_for_Large-Scale_Pose_Updates_in_Scan-vs-BIM). In: Skatulla, S. & Beushausen, H. (eds): Advances in Information Technology in Civil and Building Engineering. ICCCBE 2022. Lecture Notes in Civil Engineering 357, Springer, Cham. DOI: [10.1007/978-3-031-35399-4_37](http://dx.doi.org/10.1007/978-3-031-35399-4_37).
+Collins, F.C., Braun, A. & Borrmann, A. (2024): [Finding Geometric and Topological Similarities in Building Elements for Large-Scale Pose Updates in Scan-vs-BIM](https://www.researchgate.net/publication/374331585_Finding_Geometric_and_Topological_Similarities_in_Building_Elements_for_Large-Scale_Pose_Updates_in_Scan-vs-BIM). In: Skatulla, S. & Beushausen, H. (eds): Advances in Information Technology in Civil and Building Engineering. ICCCBE 2022. Lecture Notes in Civil Engineering 357, Springer, Cham. DOI: [10.1007/978-3-031-35399-4_37](https://doi.org/10.1007/978-3-031-35399-4_37).
 
 ### 2023
 
@@ -124,7 +124,7 @@ Zhu, X., Liu, J., Skidmore, A.K., Premier, J. & Heurich, M. (2020): A voxel matc
 
 ### 2019
 
-Lin, C.-H. & Wang, C.-K. (2019): [Point Density Simulation for ALS Survey](https://www.geog.uni-heidelberg.de/md/chemgeo/geog/gis/mmt2019-lin_and_wang_compr.pdf). Proceedings of the 11th International Conference on Mobile Mapping Technology (MMT2019), Shenzhen, China. pp. 157-160.
+Lin, C.-H. & Wang, C.-K. (2019): [Point Density Simulation for ALS Survey](https://drupal-varnish-703-urz-webkit-webkit56-prd.apps.ocp-west.urz.uni-heidelberg.de/sites/default/files/documents/2025-03/mmt2019-lin_and_wang_compr.pdf). Proceedings of the 11th International Conference on Mobile Mapping Technology (MMT2019), Shenzhen, China. pp. 157-160.
 
 Liu, J., Skidmore, A.K., Wang, T., Zhu, X., Premier, J., Heurich, M., Beudert, B. & Jones, S. (2019): Variation of leaf angle distribution quantified by terrestrial LiDAR in natural European beech forest. ISPRS Journal of Photogrammetry and Remote Sensing, 148, pp. 208-220. DOI: [10.1016/j.isprsjprs.2019.01.005](https://doi.org/10.1016/j.isprsjprs.2019.01.005).
 
@@ -146,4 +146,4 @@ Rebolj, D., Pučko, Z., Babič, N.Č., Bizjak, M. & Mongus, D. (2017): Point clo
 
 ### 2016
 
-Bechtold, S., Hämmerle, M. & Höfle, B. (2016): [Simulated full-waveform laser scanning of outcrops for development of point cloud analysis algorithms and survey planning: An application for the HELIOS lidar simulation framework](https://lvisa.geog.uni-heidelberg.de/papers/2016/Bechtold_et_al_2016.pdf). Proceedings of the 2nd Virtual Geoscience Conference, Bergen, Norway, 21-23 September 2016, pp. 57-58.
+Bechtold, S., Hämmerle, M. & Höfle, B. (2016): [Simulated full-waveform laser scanning of outcrops for development of point cloud analysis algorithms and survey planning: An application for the HELIOS lidar simulation framework](https://drupal-varnish-703-urz-webkit-webkit56-prd.apps.ocp-west.urz.uni-heidelberg.de/sites/default/files/documents/2025-03/bechtold_et_al_2016.pdf). Proceedings of the 2nd Virtual Geoscience Conference, Bergen, Norway, 21-23 September 2016, pp. 57-58.
