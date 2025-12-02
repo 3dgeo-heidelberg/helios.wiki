@@ -4,6 +4,8 @@ Yang, T., Zou, Y., Del Rey Castillo, E., Hou, L. & Zhong, J. (2026): Enhancing S
 
 ### 2025
 
+Kuželka, K. (2025): Trajectory design for handheld mobile laser scanning in complex natural forests: A simulation approach. ISPRS Journal of Photogrammetry and Remote Sensing, 230, 524–546. [10.1016/j.isprsjprs.2025.09.025](https://doi.org/10.1016/j.isprsjprs.2025.09.025)
+
 Park, S., Fei, S. & Habib, A. (2025): UAV-assisted scan planning for improved forest inventory using a mobile backpack LiDAR system. Computers and Electronics in Agriculture, 239, 111147. DOI: [10.1016/j.compag.2025.111147](https://doi.org/10.1016/j.compag.2025.111147)
 
 Weiser, H. & Höfle, B. (2025): Advancing vegetation monitoring with virtual laser scanning of dynamic scenes (VLS-4D): Opportunities, implementations and future perspectives. Methods in Ecology and Evolution. DOI:  [10.1111/2041-210x.70189](https://doi.org/10.1111/2041-210x.70189)
