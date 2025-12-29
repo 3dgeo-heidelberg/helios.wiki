@@ -1,6 +1,8 @@
 ### 2026
 
-Yang, T., Zou, Y., Del Rey Castillo, E., Hou, L. & Zhong, J. (2026): Enhancing Scan-to-BIM for reinforced concrete bridges using point cloud completion techniques. Automation in Construction, 181, 106606. DOI: [10.1016/j.autcon.2025.106606](https://doi.org/10.1016/j.autcon.2025.106606).
+Devereux, T., Lowe, T., Rivory, J., Bohn Reckziegel, R., Calders, K., Aryal, R. R., Eaton, G., Cooper, Z., Levick, S., Phinn, S. & Woodgate, W. (2026): RayExtract: A fast, scalable method for tree volume reconstruction from terrestrial laser scanning. Remote Sensing of Environment, 334, 115162. DOI: [10.1016/j.rse.2025.115162](https://doi.org/10.1016/j.rse.2025.115162)
+
+Yang, T., Zou, Y., Del Rey Castillo, E., Hou, L. & Zhong, J. (2026): Enhancing Scan-to-BIM for reinforced concrete bridges using point cloud completion techniques. Automation in Construction, 181, 106606. DOI: [10.1016/j.autcon.2025.106606](https://doi.org/10.1016/j.autcon.2025.106606)
 
 ### 2025
 
