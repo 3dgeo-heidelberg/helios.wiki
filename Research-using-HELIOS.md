@@ -2,6 +2,8 @@
 
 Devereux, T., Lowe, T., Rivory, J., Bohn Reckziegel, R., Calders, K., Aryal, R. R., Eaton, G., Cooper, Z., Levick, S., Phinn, S. & Woodgate, W. (2026): RayExtract: A fast, scalable method for tree volume reconstruction from terrestrial laser scanning. Remote Sensing of Environment, 334, 115162. DOI: [10.1016/j.rse.2025.115162](https://doi.org/10.1016/j.rse.2025.115162)
 
+Weiser, H. & Höfle, B. (2026): Advancing vegetation monitoring with virtual laser scanning of dynamic scenes (VLS-4D): Opportunities, implementations and future perspectives. Methods in Ecology and Evolution, 17(1), 33–51. DOI:  [10.1111/2041-210x.70189](https://doi.org/10.1111/2041-210x.70189)
+
 Yang, T., Zou, Y., Del Rey Castillo, E., Hou, L. & Zhong, J. (2026): Enhancing Scan-to-BIM for reinforced concrete bridges using point cloud completion techniques. Automation in Construction, 181, 106606. DOI: [10.1016/j.autcon.2025.106606](https://doi.org/10.1016/j.autcon.2025.106606)
 
 ### 2025
@@ -9,8 +11,6 @@ Yang, T., Zou, Y., Del Rey Castillo, E., Hou, L. & Zhong, J. (2026): Enhancing S
 Kuželka, K. (2025): Trajectory design for handheld mobile laser scanning in complex natural forests: A simulation approach. ISPRS Journal of Photogrammetry and Remote Sensing, 230, 524–546. DOI: [10.1016/j.isprsjprs.2025.09.025](https://doi.org/10.1016/j.isprsjprs.2025.09.025)
 
 Park, S., Fei, S. & Habib, A. (2025): UAV-assisted scan planning for improved forest inventory using a mobile backpack LiDAR system. Computers and Electronics in Agriculture, 239, 111147. DOI: [10.1016/j.compag.2025.111147](https://doi.org/10.1016/j.compag.2025.111147)
-
-Weiser, H. & Höfle, B. (2025): Advancing vegetation monitoring with virtual laser scanning of dynamic scenes (VLS-4D): Opportunities, implementations and future perspectives. Methods in Ecology and Evolution, 17(1), 33–51. DOI:  [10.1111/2041-210x.70189](https://doi.org/10.1111/2041-210x.70189)
 
 Huang, S., Wang, R. & Wang, X. (2025): BuildingWorld: A Structured 3D Building Dataset for Urban Foundation Models. arXiv. [10.48550/ARXIV.2511.06337](https://doi.org/10.48550/ARXIV.2511.06337)
 
