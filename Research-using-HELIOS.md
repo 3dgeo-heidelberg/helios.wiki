@@ -8,6 +8,8 @@ Tang, S., Chen, Y., Yu, T., Li, Y., Xie, L., Wang, W. & Guo, R. (2026): Optimize
 
 Weiser, H. & Höfle, B. (2026): Advancing vegetation monitoring with virtual laser scanning of dynamic scenes (VLS-4D): Opportunities, implementations and future perspectives. Methods in Ecology and Evolution, 17(1), 33–51. DOI:  [10.1111/2041-210x.70189](https://doi.org/10.1111/2041-210x.70189)
 
+Wysocki, O., Schwab, B., Biswanath, M. K., Greza, M., Zhang, Q., Zhu, J., Froech, T., Heeramaglore, M., Hijazi, I., Kanna, K., Pechinger, M., Chen, Z., Sun, Y., Segura, A. R., Xu, Z., AbdelGafar, O., Mehranfar, M., Yeshwanth, C., Liu, Y.-C., … Jutzi, B. (2026). TUM2TWIN: Introducing the large-scale multimodal urban digital twin benchmark dataset. ISPRS Journal of Photogrammetry and Remote Sensing, 232, 810–830. DOI: [10.1016/j.isprsjprs.2025.12.013](https://doi.org/10.1016/j.isprsjprs.2025.12.013)
+
 Yang, T., Zou, Y., Del Rey Castillo, E., Hou, L. & Zhong, J. (2026): Enhancing Scan-to-BIM for reinforced concrete bridges using point cloud completion techniques. Automation in Construction, 181, 106606. DOI: [10.1016/j.autcon.2025.106606](https://doi.org/10.1016/j.autcon.2025.106606)
 
 Zou, Y., Liang, T., Chen, W., Ren, Z. & Wen, Y. (2026): A BIM-Derived Synthetic Point Cloud (SPC) Dataset for Construction Scene Component Segmentation. Data, 11(1), 16. DOI: [10.3390/data11010016](https://doi.org/10.3390/data11010016)
