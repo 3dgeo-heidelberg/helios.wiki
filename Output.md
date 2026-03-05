@@ -7,9 +7,9 @@ The output point clouds and (optionally) the full waveform and the trajectory fi
 
 e.g. `helios-plusplus/output/Survey Playback/TLS Arbaro/2016-09-28_15-17-52/points/leg000_points.xyz`
 
-## ASCII point format
+## XYZ point format
 
-By default, the point clouds of each leg are written to separate ASCII XYZ files (.xyz) in the format:
+By default, the point clouds of each leg are written to separate XYZ files (.xyz) in the format:
 
     X Y Z intensity echoWidth returnNumber numberOfReturns fullwaveIndex hitObjectId class gpsTime
 
@@ -17,7 +17,7 @@ The echo width is only computed if the command line attribute `--calcEchowidth` 
 
 `returnNumber` corresponds to the number of the current hit in a single pulse and `numberOfReturns` to the total number of hits in the pulse. In complex scenes, it may be highly influenced by the quality of the [fullwave simulation](Fullwave) - especially when using the [diffuse voxel model](Scene#detailedvoxels).
 
-`fullwaveIndex` is an index that corresponds to the line index in the `fullwave.txt` output file, if such a file was generated. It is the same as a pulse ID, so echos from the same pulse have the same `fullwaveIndex`. Use it to look up the exact waveform of specific points in the simulated point cloud. For example, consider the following highlighted lines (entry 107 starts a line earlier on the right side, and only the fullwave data is highlighted. See section [ASCII FWF](#ascii-fwf-format) for details.):
+`fullwaveIndex` is an index that corresponds to the line index in the `fullwave.txt` output file, if such a file was generated. It is the same as a pulse ID, so echos from the same pulse have the same `fullwaveIndex`. Use it to look up the exact waveform of specific points in the simulated point cloud. For example, consider the following highlighted lines (entry 107 starts a line earlier on the right side, and only the fullwave data is highlighted. See section [FWF](#fwf-format) for details.):
 
 ![image](uploads/7e559c9aa3c9f671eea4654a2071d845/image.png)
 
@@ -31,11 +31,11 @@ Finally, `gpsTime` relates the point to the trajectory, if it is exported. It re
 
 ## LAS point format
 
-With the parameter `--lasOutput`, point clouds can be written to [ASPRS LAS](https://www.asprs.org/divisions-committees/lidar-division/laser-las-file-format-exchange-activities) 1.4 format (Point Data Record Format 6; .las) instead of ASCII. `echo_width`, `fullwaveIndex` and `hitObjectId` are stored as extra bytes, the other fields in the respective fields of the LAS Format.
+With the parameter `--lasOutput`, point clouds can be written to [ASPRS LAS](https://www.asprs.org/divisions-committees/lidar-division/laser-las-file-format-exchange-activities) 1.4 format (Point Data Record Format 6; .las) instead of XYZ. `echo_width`, `fullwaveIndex` and `hitObjectId` are stored as extra bytes, the other fields in the respective fields of the LAS Format.
 
 The coordinates of the point cloud are shifted to the lower-left corner of the bounding box of the scene, and a scale is applied. By default, the scale is `0.0001` (corresponding to 1/10 mm resolution), but can be changed by using the `--lasScale` argument on the command line.
 
-## ASCII trajectory format
+## trajectory format
 
 If a `trajectoryTimeInterval_s` attribute is defined in the **survey XML** file within the `scannerSettings` tag, the trajectory will be written in the format    
 
@@ -43,7 +43,7 @@ If a `trajectoryTimeInterval_s` attribute is defined in the **survey XML** file 
 
 `gpsTime` is given in seconds after the beginning of GPS week + 300,000 and corresponds to the `gpsTime` in the point cloud output. The angles around the aircraft principal axes are provided in degrees, the position and attitude is related to the origin and axes of the `platform` in the global reference frame, and **does not** necessarily show the position and orientation of the scanner. This position/orientation may be changed in the **survey** or **platform XML** by supplying lever arm and misalignment as mounting parameters (see [Platforms](Platforms))
 
-## ASCII FWF format
+## FWF format
 
 Full waveform (FWF) output can be activated using the option `--writeWaveform`. The output will be one file per leg. Every line corresponds to one outgoing pulse. Only pulses that returned an echo are recorded. The link to the point output is established via the `fullwaveIndex`. The FWF output format is:
 
@@ -61,7 +61,7 @@ For example, the waveform from the highlighted example above (`fullwaveIndex=107
 
 ![image](uploads/14e3c5e3ad9e1ab5d0e5ca6881847bda/image.png)
 
-## ASCII Pulse format
+## Pulse format
 
 Pulse-wise output can be activated using the option `--writePulse`. The output will be one file per leg. Every line corresponds to one outgoing pulse. Also pulses that did not return an echo are recorded.
 The Pulse output format is:
@@ -76,7 +76,7 @@ Here again, the `beamOrigin` is the position of the laser scanner reference cent
 
 ## Compressing
 
-The output files can be compressed using the parameter `--zipOutput`. This generates `bin` compressed ASCII files for both the point clouds and the waveform information. If used in combination with `--lasOutput`, the point clouds will be exported in LAZ format. Trajectory information is not compressed.
+The output files can be compressed using the parameter `--zipOutput`. This generates `bin` compressed text files for both the point clouds and the waveform information. If used in combination with `--lasOutput`, the point clouds will be exported in LAZ format. Trajectory information is not compressed.
 
 `HELIOS++` outputs can be unzipped with the `--unzip` parameter:
 
