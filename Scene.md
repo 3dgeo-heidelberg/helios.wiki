@@ -172,10 +172,10 @@ The default behavior for point clouds with normals is to average the normals of 
 <param type="boolean" key="snapNeighborNormal" value="true" />
 ```
 
-HELIOS++ supports two modes of the xyzloader: dense voxel grid vs. sparse voxel grid. At the moment, HELIOS++ uses the dense voxel grid as default. However, using the sparse voxel grid can be considerably faster. It can be enabled with the following XML specification:
+HELIOS++ supports two modes of the xyzloader: dense voxel grid vs. sparse voxel grid. At the moment, HELIOS++ uses the sparse voxel grid as default, which is considerably faster. However, it can be disabled with the following XML specification:
 
 ```xml
-<param type="bool" key="sparse" value="true" />
+<param type="bool" key="sparse" value="false" />
 ```
 
 
