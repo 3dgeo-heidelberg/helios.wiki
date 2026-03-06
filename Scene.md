@@ -396,7 +396,7 @@ Furthermore, voxel material also supports uniform randomization. For this, a num
 
 **HELIOS-specific parameters**
 
-There are three `HELIOS`-specific parameters, that can be added to material files by inserting respective lines in the material definitions.
+There are four `HELIOS`-specific parameters, that can be added to material files by inserting respective lines in the material definitions.
 
 * `helios_reflectance`: This parameter specifies the reflectance of the target surface using values in the range of [0, 100], e.g. `helios_reflectance 70.8`. (default: 50.0)
 * `helios_spectra`: Instead of setting reflectance values of the materials by hand, they can be retrieved from the [ECOSTRESS](https://speclib.jpl.nasa.gov/) spectral library (formally ASTER spectral library).  For each material, this library provides a file specifying its reflectance for different wavelengths in range [0, 100]. HELIOS includes a small set of these spectra in the *python/helios/data/spectra folder*, such as asphalt, grass, wood or gray and red shingles. More spectra can be downloaded from [NASA's JPL](https://speclib.jpl.nasa.gov/download) or users can add their own spectra (resulting from spectrometer measurements). The spectra files contained in *python/helios/data/spectra* can be referenced by their name, e.g. `helios_spectra grass`. Now HELIOS++ will select the appropriate reflectance for the material given the wavelength of the laser. If the selected wavelength is not specified in the library (as they are discrete values) the reflectance will be interpolated. If no spectra is specified in the .mtl, the reflectance will be set to 50 by default and a warning will be displayed.
