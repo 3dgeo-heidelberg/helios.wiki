@@ -6,6 +6,8 @@ Florakis, K., Letort, V., Canals, R., Faÿ, G. & Trevezas, S. (2026): Adaptive l
 
 Jia, S., De Vugt, L., Mayr, A., Anders, K., Liu, C. & Rutzinger, M. (2026): Change tensor: Estimating complex topographic changes from point clouds using Riemann manifold surfaces. ISPRS Journal of Photogrammetry and Remote Sensing, 232, 766–786. DOI: [10.1016/j.isprsjprs.2026.01.009](https://doi.org/10.1016/j.isprsjprs.2026.01.009)
 
+Pourdelan, H., Xiang, Z., Stewart, H., Nicholson, C., Tomko, M. & Khoshelham, K. (2026): Direct estimation of tree volume and aboveground biomass using deep regression with synthetic lidar data. DOI: [10.48550/arXiv.2603.04683](https://doi.org/10.48550/arXiv.2603.04683)
+
 Tang, S., Chen, Y., Yu, T., Li, Y., Xie, L., Wang, W. & Guo, R. (2026): Optimized 3D Building Mapping and Reconstruction via Cross-View Collaboration in Densely Built-Up Areas. Photogrammetric Engineering & Remote Sensing, 92(1), 49–63. DOI: [10.14358/PERS.25-00100R3](https://doi.org/10.14358/PERS.25-00100R3)
 
 Weiser, H. & Höfle, B. (2026): Advancing vegetation monitoring with virtual laser scanning of dynamic scenes (VLS-4D): Opportunities, implementations and future perspectives. Methods in Ecology and Evolution, 17(1), 33–51. DOI:  [10.1111/2041-210x.70189](https://doi.org/10.1111/2041-210x.70189)
