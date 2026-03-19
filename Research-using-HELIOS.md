@@ -4,6 +4,8 @@ Devereux, T., Lowe, T., Rivory, J., Bohn Reckziegel, R., Calders, K., Aryal, R. 
 
 Florakis, K., Letort, V., Canals, R., Faÿ, G. & Trevezas, S. (2026): Adaptive local maxima windows for tree detection: A point process perspective. Spatial Statistics, 72, 100954. DOI: [10.1016/j.spasta.2026.100954](https://doi.org/10.1016/j.spasta.2026.100954)
 
+Huang, S., Wang, R., & Wang, X. (2026): BuildingWorld: A Structured 3D Building Dataset for Urban Foundation Models. Proceedings of the AAAI Conference on Artificial Intelligence, 40(7), 5085–5094. DOI: [10.1609/aaai.v40i7.37422](https://doi.org/10.1609/aaai.v40i7.37422)
+
 Jia, S., De Vugt, L., Mayr, A., Anders, K., Liu, C. & Rutzinger, M. (2026): Change tensor: Estimating complex topographic changes from point clouds using Riemann manifold surfaces. ISPRS Journal of Photogrammetry and Remote Sensing, 232, 766–786. DOI: [10.1016/j.isprsjprs.2026.01.009](https://doi.org/10.1016/j.isprsjprs.2026.01.009)
 
 Pourdelan, H., Xiang, Z., Stewart, H., Nicholson, C., Tomko, M. & Khoshelham, K. (2026): Direct estimation of tree volume and aboveground biomass using deep regression with synthetic lidar data. DOI: [10.48550/arXiv.2603.04683](https://doi.org/10.48550/arXiv.2603.04683)
@@ -23,8 +25,6 @@ Zou, Y., Liang, T., Chen, W., Ren, Z. & Wen, Y. (2026): A BIM-Derived Synthetic 
 Kuželka, K. (2025): Trajectory design for handheld mobile laser scanning in complex natural forests: A simulation approach. ISPRS Journal of Photogrammetry and Remote Sensing, 230, 524–546. DOI: [10.1016/j.isprsjprs.2025.09.025](https://doi.org/10.1016/j.isprsjprs.2025.09.025)
 
 Park, S., Fei, S. & Habib, A. (2025): UAV-assisted scan planning for improved forest inventory using a mobile backpack LiDAR system. Computers and Electronics in Agriculture, 239, 111147. DOI: [10.1016/j.compag.2025.111147](https://doi.org/10.1016/j.compag.2025.111147)
-
-Huang, S., Wang, R. & Wang, X. (2025): BuildingWorld: A Structured 3D Building Dataset for Urban Foundation Models. arXiv. [10.48550/ARXIV.2511.06337](https://doi.org/10.48550/ARXIV.2511.06337)
 
 Agrawal, A. K., Zou, Y., Chen, L., Abdelmegid, M., González, V. A. & Jin, H. (2025): Leveraging linked data for space constraints checking of mobile cranes in modular construction assembly lookahead planning. Advanced Engineering Informatics, 68, 103778. DOI: [10.1016/j.aei.2025.103778](https://doi.org/10.1016/j.aei.2025.103778)
 	
