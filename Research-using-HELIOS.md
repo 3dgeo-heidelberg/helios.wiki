@@ -1,5 +1,7 @@
 ### 2026
 
+Weiser, H., & Höfle, B. (2026). [Neue Möglichkeiten im 3D-Umweltmonitoring durch virtuelles Laserscanning von dynamischen Szenen (VLS-4D)](https://dgpf.de/src/tagung/jt2026/proceedings/paper/33_dgpf2026_Weiser_Hoefle.pdf). 46. Wissenschaftlich-Technische Jahrestagung der DGPF, 25.-27. März in Darmstadt. Publikationen der Deutschen Gesellschaft für Photogrammetrie, Fernerkundung und Geoinformation e.V., Vol. 34, pp. 348–356.
+
 Devereux, T., Lowe, T., Rivory, J., Bohn Reckziegel, R., Calders, K., Aryal, R. R., Eaton, G., Cooper, Z., Levick, S., Phinn, S. & Woodgate, W. (2026): RayExtract: A fast, scalable method for tree volume reconstruction from terrestrial laser scanning. Remote Sensing of Environment, 334, 115162. DOI: [10.1016/j.rse.2025.115162](https://doi.org/10.1016/j.rse.2025.115162)
 
 Florakis, K., Letort, V., Canals, R., Faÿ, G. & Trevezas, S. (2026): Adaptive local maxima windows for tree detection: A point process perspective. Spatial Statistics, 72, 100954. DOI: [10.1016/j.spasta.2026.100954](https://doi.org/10.1016/j.spasta.2026.100954)
