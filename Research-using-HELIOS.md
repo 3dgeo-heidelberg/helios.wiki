@@ -24,6 +24,8 @@ Zou, Y., Liang, T., Chen, W., Ren, Z. & Wen, Y. (2026): A BIM-Derived Synthetic 
 
 ### 2025
 
+Park, S., Fei, S. & Habib, A. (2025): Forest Scan Planning for an Under-Canopy Mobile LiDAR Platform using Airborne Point Cloud. IGARSS 2025 - 2025 IEEE International Geoscience and Remote Sensing Symposium, 1727–1731. DOI: [10.1109/IGARSS55030.2025.11243961](https://doi.org/10.1109/IGARSS55030.2025.11243961)
+
 Kuželka, K. (2025): Trajectory design for handheld mobile laser scanning in complex natural forests: A simulation approach. ISPRS Journal of Photogrammetry and Remote Sensing, 230, 524–546. DOI: [10.1016/j.isprsjprs.2025.09.025](https://doi.org/10.1016/j.isprsjprs.2025.09.025)
 
 Park, S., Fei, S. & Habib, A. (2025): UAV-assisted scan planning for improved forest inventory using a mobile backpack LiDAR system. Computers and Electronics in Agriculture, 239, 111147. DOI: [10.1016/j.compag.2025.111147](https://doi.org/10.1016/j.compag.2025.111147)
