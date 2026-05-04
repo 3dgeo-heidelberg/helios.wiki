@@ -1,6 +1,6 @@
 ### 2026
 
-Weiser, H. & Höfle, B. (2026): [Neue Möglichkeiten im 3D-Umweltmonitoring durch virtuelles Laserscanning von dynamischen Szenen (VLS-4D)](https://dgpf.de/src/tagung/jt2026/proceedings/paper/33_dgpf2026_Weiser_Hoefle.pdf). 46. Wissenschaftlich-Technische Jahrestagung der DGPF, 25.-27. März in Darmstadt. Publikationen der Deutschen Gesellschaft für Photogrammetrie, Fernerkundung und Geoinformation e.V., Vol. 34, pp. 348–356.
+Arnal–Anger, L., Lejemble, T., Coeurjolly, D., Barthe, L. & Mellado, N. (2026): Survey on differential estimators for 3d point clouds. Computer Graphics Forum, e70394. DOI: [10.1111/cgf.70394](https://doi.org/10.1111/cgf.70394).
 
 Devereux, T., Lowe, T., Rivory, J., Bohn Reckziegel, R., Calders, K., Aryal, R. R., Eaton, G., Cooper, Z., Levick, S., Phinn, S. & Woodgate, W. (2026): RayExtract: A fast, scalable method for tree volume reconstruction from terrestrial laser scanning. Remote Sensing of Environment, 334, 115162. DOI: [10.1016/j.rse.2025.115162](https://doi.org/10.1016/j.rse.2025.115162)
 
@@ -10,11 +10,15 @@ Huang, S., Wang, R. & Wang, X. (2026): BuildingWorld: A Structured 3D Building D
 
 Jia, S., De Vugt, L., Mayr, A., Anders, K., Liu, C. & Rutzinger, M. (2026): Change tensor: Estimating complex topographic changes from point clouds using Riemann manifold surfaces. ISPRS Journal of Photogrammetry and Remote Sensing, 232, 766–786. DOI: [10.1016/j.isprsjprs.2026.01.009](https://doi.org/10.1016/j.isprsjprs.2026.01.009)
 
+Kempf, D., Weiser, H., Kapitan, D. & Höfle, B. (2026): Teaming up as domain scientists and research software engineers for a sustainable HELIOS++ scientific software. EGU General Assembly 2026, EGU26, 1–2. DOI: [10.5194/egusphere-egu26-1088](https://doi.org/10.5194/egusphere-egu26-1088)
+
 Pourdelan, H., Xiang, Z., Stewart, H., Nicholson, C., Tomko, M. & Khoshelham, K. (2026): Direct estimation of tree volume and aboveground biomass using deep regression with synthetic lidar data. DOI: [10.48550/arXiv.2603.04683](https://doi.org/10.48550/arXiv.2603.04683)
 
 Tang, S., Chen, Y., Yu, T., Li, Y., Xie, L., Wang, W. & Guo, R. (2026): Optimized 3D Building Mapping and Reconstruction via Cross-View Collaboration in Densely Built-Up Areas. Photogrammetric Engineering & Remote Sensing, 92(1), 49–63. DOI: [10.14358/PERS.25-00100R3](https://doi.org/10.14358/PERS.25-00100R3)
 
 Weiser, H. & Höfle, B. (2026): Advancing vegetation monitoring with virtual laser scanning of dynamic scenes (VLS-4D): Opportunities, implementations and future perspectives. Methods in Ecology and Evolution, 17(1), 33–51. DOI:  [10.1111/2041-210x.70189](https://doi.org/10.1111/2041-210x.70189)
+
+Weiser, H. & Höfle, B. (2026): [Neue Möglichkeiten im 3D-Umweltmonitoring durch virtuelles Laserscanning von dynamischen Szenen (VLS-4D)](https://dgpf.de/src/tagung/jt2026/proceedings/paper/33_dgpf2026_Weiser_Hoefle.pdf). 46. Wissenschaftlich-Technische Jahrestagung der DGPF, 25.-27. März in Darmstadt. Publikationen der Deutschen Gesellschaft für Photogrammetrie, Fernerkundung und Geoinformation e.V., Vol. 34, pp. 348–356.
 
 Wysocki, O., Schwab, B., Biswanath, M. K., Greza, M., Zhang, Q., Zhu, J., Froech, T., Heeramaglore, M., Hijazi, I., Kanna, K., Pechinger, M., Chen, Z., Sun, Y., Segura, A. R., Xu, Z., AbdelGafar, O., Mehranfar, M., Yeshwanth, C., Liu, Y.-C., … Jutzi, B. (2026): TUM2TWIN: Introducing the large-scale multimodal urban digital twin benchmark dataset. ISPRS Journal of Photogrammetry and Remote Sensing, 232, 810–830. DOI: [10.1016/j.isprsjprs.2025.12.013](https://doi.org/10.1016/j.isprsjprs.2025.12.013)
 
