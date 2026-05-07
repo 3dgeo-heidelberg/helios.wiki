@@ -274,8 +274,16 @@ The argument `--splitByChannel` can be used to make multi-channel scanners write
 | `opticalEfficiency` | 0.99 |  |
 | `atmosphericVisibility_km` | 23.0 |  |
 | `headRotatePerSecMax_deg` | 0.0 |  |
-| `rotorFreq_1_Hz` | 7294 | specific to "risley" deflector |
-| `rotorFreq_2_Hz` | -4664 | specific to "risley" deflector |
+| `rotorFreq_1_Hz` | 0 | specific to "risley" deflector |
+| `rotorFreq_2_Hz` | 0 | specific to "risley" deflector |
+| `rotorFreq_3_Hz` | 0 | specific to "risley" deflector |
+| `angle1_deg` | 0.0 | specific to "risley" deflector |
+| `angle2_deg` | 0.0 | specific to "risley" deflector |
+| `angle3_deg` | 0.0 | specific to "risley" deflector |
+| `refrIndex1` | 1.0 | specific to "risley" deflector |
+| `refrIndex2` | 1.0 | specific to "risley" deflector |
+| `refrIndex3` | 1.0 | specific to "risley" deflector |
+| `refrIndex_air` | 1.0 | specific to "risley" deflector |
 
 ### `<FWFSettings [...]>` tag within the `<scanner>` tag
 
