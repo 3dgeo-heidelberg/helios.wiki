@@ -6,6 +6,8 @@ Devereux, T., Lowe, T., Rivory, J., Bohn Reckziegel, R., Calders, K., Aryal, R. 
 
 Florakis, K., Letort, V., Canals, R., Faÿ, G. & Trevezas, S. (2026): Adaptive local maxima windows for tree detection: A point process perspective. Spatial Statistics, 72, 100954. DOI: [10.1016/j.spasta.2026.100954](https://doi.org/10.1016/j.spasta.2026.100954)
 
+Liu, J., Wang, D., Gong, H., Wang, C., Zhu, J. & Wang, D. (2026): A synthetic data generation framework for deep learning-based LiDAR forest structure analysis. Remote Sensing of Environment, 341, 115436. [10.1016/j.rse.2026.115436](https://doi.org/10.1016/j.rse.2026.115436)
+
 Huang, S., Wang, R. & Wang, X. (2026): BuildingWorld: A Structured 3D Building Dataset for Urban Foundation Models. Proceedings of the AAAI Conference on Artificial Intelligence, 40(7), 5085–5094. DOI: [10.1609/aaai.v40i7.37422](https://doi.org/10.1609/aaai.v40i7.37422)
 
 Jia, S., De Vugt, L., Mayr, A., Anders, K., Liu, C. & Rutzinger, M. (2026): Change tensor: Estimating complex topographic changes from point clouds using Riemann manifold surfaces. ISPRS Journal of Photogrammetry and Remote Sensing, 232, 766–786. DOI: [10.1016/j.isprsjprs.2026.01.009](https://doi.org/10.1016/j.isprsjprs.2026.01.009)
