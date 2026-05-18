@@ -12,6 +12,8 @@ Huang, S., Wang, R. & Wang, X. (2026): BuildingWorld: A Structured 3D Building D
 
 Jia, S., De Vugt, L., Mayr, A., Anders, K., Liu, C. & Rutzinger, M. (2026): Change tensor: Estimating complex topographic changes from point clouds using Riemann manifold surfaces. ISPRS Journal of Photogrammetry and Remote Sensing, 232, 766–786. DOI: [10.1016/j.isprsjprs.2026.01.009](https://doi.org/10.1016/j.isprsjprs.2026.01.009)
 
+Jiang, J., Shen, Y., Wang, J., Kissling, W. D., Hollaus, M., Su, H., Wang, J., Ferreira, V. & Pfeifer, N. (2026): Cross-platform forest understanding: A multi-platform synergistic training framework for generalized forest point cloud segmentation. Remote Sensing of Environment, 342, 115467. [10.1016/j.rse.2026.115467](https://doi.org/10.1016/j.rse.2026.115467)
+
 Kempf, D., Weiser, H., Kapitan, D. & Höfle, B. (2026): Teaming up as domain scientists and research software engineers for a sustainable HELIOS++ scientific software. EGU General Assembly 2026, EGU26, 1–2. DOI: [10.5194/egusphere-egu26-1088](https://doi.org/10.5194/egusphere-egu26-1088)
 
 Pourdelan, H., Xiang, Z., Stewart, H., Nicholson, C., Tomko, M. & Khoshelham, K. (2026): Direct estimation of tree volume and aboveground biomass using deep regression with synthetic lidar data. DOI: [10.48550/arXiv.2603.04683](https://doi.org/10.48550/arXiv.2603.04683)
