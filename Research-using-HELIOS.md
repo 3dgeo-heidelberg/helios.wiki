@@ -18,6 +18,8 @@ Kempf, D., Weiser, H., Kapitan, D. & Höfle, B. (2026): Teaming up as domain sci
 
 Pourdelan, H., Xiang, Z., Stewart, H., Nicholson, C., Tomko, M. & Khoshelham, K. (2026): Direct estimation of tree volume and aboveground biomass using deep regression with synthetic lidar data. DOI: [10.48550/arXiv.2603.04683](https://doi.org/10.48550/arXiv.2603.04683)
 
+Stocker, O., Kouhi, R. M., Gahrouei, O. R., Badard, T. & Guilbert, E. (2026). QC-SF: Improving Computer Vision for Airborne LiDAR Point Clouds of Boreal Forests with Quebec Simulated Forest Dataset. 2026 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 5026–5036. DOI: [10.1109/WACV61042.2026.00488](https://doi.org/10.1109/WACV61042.2026.00488)
+
 Tang, S., Chen, Y., Yu, T., Li, Y., Xie, L., Wang, W. & Guo, R. (2026): Optimized 3D Building Mapping and Reconstruction via Cross-View Collaboration in Densely Built-Up Areas. Photogrammetric Engineering & Remote Sensing, 92(1), 49–63. DOI: [10.14358/PERS.25-00100R3](https://doi.org/10.14358/PERS.25-00100R3)
 
 Weiser, H. & Höfle, B. (2026): Advancing vegetation monitoring with virtual laser scanning of dynamic scenes (VLS-4D): Opportunities, implementations and future perspectives. Methods in Ecology and Evolution, 17(1), 33–51. DOI:  [10.1111/2041-210x.70189](https://doi.org/10.1111/2041-210x.70189)
