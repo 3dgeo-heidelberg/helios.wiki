@@ -6,6 +6,8 @@ Devereux, T., Lowe, T., Rivory, J., Bohn Reckziegel, R., Calders, K., Aryal, R. 
 
 Florakis, K., Letort, V., Canals, R., Faÿ, G. & Trevezas, S. (2026): Adaptive local maxima windows for tree detection: A point process perspective. Spatial Statistics, 72, 100954. DOI: [10.1016/j.spasta.2026.100954](https://doi.org/10.1016/j.spasta.2026.100954)
 
+Gao, Y., Liang, W., Li, M., Chen, L., Zou, X. & Zhan, J. (2026): DBE-Net: A dual-branch bounding box-embedding network for individual tree segmentation from LiDAR. International Journal of Applied Earth Observation and Geoinformation, 151, 105381. DOI: [10.1016/j.jag.2026.105381](https://doi.org/10.1016/j.jag.2026.105381)
+
 Liu, J., Wang, D., Gong, H., Wang, C., Zhu, J. & Wang, D. (2026): A synthetic data generation framework for deep learning-based LiDAR forest structure analysis. Remote Sensing of Environment, 341, 115436. DOI: [10.1016/j.rse.2026.115436](https://doi.org/10.1016/j.rse.2026.115436)
 
 Lee, J. K., Lee, U. C. & Ma, J. W. (2026): A Systematic Study on Instance-Level Bridge Point Cloud Segmentation under Cross-Type and Synthetic-Real Training Conditions. In Proceedings of the 43rd ISARC, Singapore, 1984–1991. DOI: [10.22260/ISARC2026/0253](https://doi.org/10.22260/ISARC2026/0253).
