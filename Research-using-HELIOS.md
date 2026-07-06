@@ -8,6 +8,8 @@ Florakis, K., Letort, V., Canals, R., Faÿ, G. & Trevezas, S. (2026): Adaptive l
 
 Gao, Y., Liang, W., Li, M., Chen, L., Zou, X. & Zhan, J. (2026): DBE-Net: A dual-branch bounding box-embedding network for individual tree segmentation from LiDAR. International Journal of Applied Earth Observation and Geoinformation, 151, 105381. DOI: [10.1016/j.jag.2026.105381](https://doi.org/10.1016/j.jag.2026.105381)
 
+González-Quiñones, J. J., Ariza-López, F. J., Rodríguez-Avi, J., Ureña-Cámara, M. A. & Reinoso-Gordo, J. F. (2026): Optimización basada en simulación de la geometría piramidal truncada de Dianas de Control para el control de calidad de nubes de puntos generadas por LiDAR a bordo de VANT. Revista Cartográfica, (113), 71–88. [10.35424/rcarto.i113.6112](https://doi.org/10.35424/rcarto.i113.6112)
+
 Hulskemper, D., Weiser, H., Tabernig, R., Höfle, B., De Jong, T. & Lindenbergh, R. (2026): Low-cost Terrestrial Laser Scanners for Permanent Monitoring of Beach-Dune Systems. ISPRS Annals of the Photogrammetry, Remote Sensing and Spatial Information Sciences, XI-1–2026, 91–99. DOI [10.5194/isprs-annals-XI-1-2026-91-2026](https://doi.org/10.5194/isprs-annals-XI-1-2026-91-2026)
 
 Liu, J., Wang, D., Gong, H., Wang, C., Zhu, J. & Wang, D. (2026): A synthetic data generation framework for deep learning-based LiDAR forest structure analysis. Remote Sensing of Environment, 341, 115436. DOI: [10.1016/j.rse.2026.115436](https://doi.org/10.1016/j.rse.2026.115436)
